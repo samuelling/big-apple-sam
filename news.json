@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-11-28",
+"day": "2026-11-29",
 "history": [
 {
 "d": "2026-10-31",
@@ -262,6 +262,15 @@
 "posts": 3,
 "bytes": 1026604175,
 "lines": 5
+},
+{
+"d": "2026-11-29",
+"users": 6,
+"callers": 48,
+"files": 146,
+"posts": 3,
+"bytes": 1026604175,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -283,15 +292,15 @@
 "link": "https://megazine.org/?issue=02"
 },
 {
-"d": "2026-11-28",
+"d": "2026-11-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 116 visits in the past week.",
+"text": "megaZINE's website had 125 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-11-28",
+"d": "2026-11-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -299,7 +308,7 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-11-28",
+"d": "2026-11-29",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -314,15 +323,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-11-28",
+"d": "2026-11-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 116 visits in the past week.",
+"text": "megaZINE's website had 125 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-11-28",
+"d": "2026-11-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -330,12 +339,26 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-11-28",
+"d": "2026-11-29",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-11-28",
+"cat": "business",
+"topic": "",
+"text": "United Fidelity Bank of Indiana, United States, is shut down by the Office of the Comptroller of the Currency, after regulators found the bank likely to default on its debts. With around $5.9 billion in assets, it is the largest bank failure in the U.S. since Republic First Bancorp's in 2024.",
+"link": "https://en.wikipedia.org/wiki/United_Fidelity_Bank"
+},
+{
+"d": "2026-11-28",
+"cat": "sports",
+"topic": "2026 Copa Libertadores",
+"text": "In association football, Brazilian team Palmeiras defeats the Argentine team Estudiantes de La Plata 1–0 to win their fourth Copa Libertadores title, becoming, with Flamengo, the most successful Brazilian clubs in the continental competition.",
+"link": "https://en.wikipedia.org/wiki/Association_football"
 },
 {
 "d": "2026-11-27",
@@ -623,34 +646,6 @@
 "topic": "",
 "text": "In college football, the College Football Playoff announces it will expand from 12 to 24 teams starting in the 2027 season.",
 "link": "https://en.wikipedia.org/wiki/College_football"
-},
-{
-"d": "2026-11-08",
-"cat": "sports",
-"topic": "2026 Formula One World Championship, 2026 São Paulo Grand Prix",
-"text": "In Formula racing, Mercedes-Benz wins its ninth World Constructors' Championship after drivers George Russell and Kimi Antonelli finished fourth and fifth, respectively, at the São Paulo Grand Prix in Brazil.",
-"link": "https://en.wikipedia.org/wiki/Formula_racing"
-},
-{
-"d": "2026-11-08",
-"cat": "sports",
-"topic": "2026 Major League Soccer season",
-"text": "In association football, Inter Miami player Lionel Messi is awarded the 2026 Golden Boot Award after scoring 26 goals in one season, becoming the first player in league history to win the award in consecutive years.",
-"link": "https://en.wikipedia.org/wiki/Association_football"
-},
-{
-"d": "2026-11-08",
-"cat": "sports",
-"topic": "2026 NASCAR Cup Series",
-"text": "In stock car racing, Hendrick Motorsports' driver Kyle Larson wins his third career NASCAR Cup Series championship, becoming the first driver to win two consecutive championships since 2010.",
-"link": "https://en.wikipedia.org/wiki/Stock_car_racing"
-},
-{
-"d": "2026-11-08",
-"cat": "sports",
-"topic": "2026 PGA Tour",
-"text": "In golf, Blades Brown wins the 2026 World Wide Technology Championship in Los Cabos, Mexico, at 19 years and five months, becoming the youngest PGA Tour winner since 1931 and the fourth-youngest in its history.",
-"link": "https://en.wikipedia.org/wiki/Golf"
 },
 {
 "d": "2026-11-01",
