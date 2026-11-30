@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-11-29",
+"day": "2026-11-30",
 "history": [
 {
 "d": "2026-10-31",
@@ -271,6 +271,15 @@
 "posts": 3,
 "bytes": 1026604175,
 "lines": 5
+},
+{
+"d": "2026-11-30",
+"users": 6,
+"callers": 48,
+"files": 146,
+"posts": 3,
+"bytes": 1026604175,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -292,15 +301,15 @@
 "link": "https://megazine.org/?issue=02"
 },
 {
-"d": "2026-11-29",
+"d": "2026-11-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 125 visits in the past week.",
+"text": "megaZINE's website had 108 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-11-29",
+"d": "2026-11-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -308,7 +317,7 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-11-29",
+"d": "2026-11-30",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -323,15 +332,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-11-29",
+"d": "2026-11-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 125 visits in the past week.",
+"text": "megaZINE's website had 108 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-11-29",
+"d": "2026-11-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -339,7 +348,7 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-11-29",
+"d": "2026-11-30",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -347,10 +356,17 @@
 "link": "https://linglab.org/bbs/"
 },
 {
+"d": "2026-11-29",
+"cat": "sports",
+"topic": "",
+"text": "In athletics, Brazilian 400-metre hurdler Alison dos Santos and American 100-metre hurdler Masai Russell are named Athletes of the Year by World Athletics, following their unbeaten seasons and world-record performances.",
+"link": "https://en.wikipedia.org/wiki/Sport_of_athletics"
+},
+{
 "d": "2026-11-28",
 "cat": "business",
 "topic": "",
-"text": "United Fidelity Bank of Indiana, United States, is shut down by the Office of the Comptroller of the Currency, after regulators found the bank likely to default on its debts. With around $5.9 billion in assets, it is the largest bank failure in the U.S. since Republic First Bancorp's in 2024.",
+"text": "United Fidelity Bank of Indiana, United States, is shut down by the Office of the Comptroller of the Currency, after regulators found the bank likely to default on its debts. With around $5.9 billion in assets, it is the largest bank failure in the U.S. since First Republic Bank's in 2023.",
 "link": "https://en.wikipedia.org/wiki/United_Fidelity_Bank"
 },
 {
@@ -618,34 +634,6 @@
 "topic": "",
 "text": "The United States Food and Drug Administration orders manufacturers of GLP-1 medicines such as semaglutide and tirzepatide, originally intended for the treatment of type 2 diabetes but also commonly used for weight loss, to add warnings that use of such drugs may increase the risk of developing non-arteritic anterior ischemic optic neuropathy, an optic nerve disorder that can cause permanent blindness.",
 "link": "https://en.wikipedia.org/wiki/United_States"
-},
-{
-"d": "2026-11-09",
-"cat": "culture",
-"topic": "2026 Booker Prize",
-"text": "English author M. John Harrison wins the 2026 Booker Prize for his post-apocalyptic novel The End of Everything.",
-"link": "https://en.wikipedia.org/wiki/M._John_Harrison"
-},
-{
-"d": "2026-11-09",
-"cat": "culture",
-"topic": "",
-"text": "The Pitt Rivers Museum in Oxford, England, United Kingdom, returns the remains of 39 Naga people, collected during the British Raj, to a delegation from Nagaland, India, following six years of discussions over repatriation.",
-"link": "https://en.wikipedia.org/wiki/Pitt_Rivers_Museum"
-},
-{
-"d": "2026-11-09",
-"cat": "business",
-"topic": "",
-"text": "The South Korean Fair Trade Commission issues fines of ₩331.1 billion (US$247 million) for Woowa Brothers and ₩300.8 billion ($222 million) for Coupang, finding that their food-delivery platforms restricted competition by requiring restaurants to match rival platforms' terms.",
-"link": "https://en.wikipedia.org/wiki/South_Korea"
-},
-{
-"d": "2026-11-09",
-"cat": "sports",
-"topic": "",
-"text": "In college football, the College Football Playoff announces it will expand from 12 to 24 teams starting in the 2027 season.",
-"link": "https://en.wikipedia.org/wiki/College_football"
 },
 {
 "d": "2026-11-01",
