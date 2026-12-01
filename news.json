@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-11-30",
+"day": "2026-12-01",
 "history": [
 {
 "d": "2026-10-31",
@@ -280,6 +280,15 @@
 "posts": 3,
 "bytes": 1026604175,
 "lines": 5
+},
+{
+"d": "2026-12-01",
+"users": 6,
+"callers": 48,
+"files": 146,
+"posts": 3,
+"bytes": 1026604175,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -301,15 +310,23 @@
 "link": "https://megazine.org/?issue=02"
 },
 {
-"d": "2026-11-30",
+"d": "2026-12-01",
+"cat": "local",
+"src": "zine",
+"topic": "megaZINE Issue 03",
+"text": "megaZINE Issue 03 is out: one sheet of paper folded into an 8-page mini-zine, with 24 pieces, including Fingergun Captcha, Splatterhaus and MEGA·CV.",
+"link": "https://megazine.org/?issue=03"
+},
+{
+"d": "2026-12-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 108 visits in the past week.",
+"text": "megaZINE's website had 74 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-11-30",
+"d": "2026-12-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -317,7 +334,7 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-11-30",
+"d": "2026-12-01",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -332,15 +349,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-11-30",
+"d": "2026-12-01",
+"cat": "local",
+"src": "zine",
+"topic": "megaZINE Issue 03",
+"text": "megaZINE Issue 03 is out: one sheet of paper folded into an 8-page mini-zine, with 24 pieces, including Fingergun Captcha, Splatterhaus and MEGA·CV.",
+"link": "https://megazine.org/?issue=03"
+},
+{
+"d": "2026-12-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 108 visits in the past week.",
+"text": "megaZINE's website had 74 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-11-30",
+"d": "2026-12-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -348,7 +373,7 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-11-30",
+"d": "2026-12-01",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -356,24 +381,31 @@
 "link": "https://linglab.org/bbs/"
 },
 {
+"d": "2026-11-30",
+"cat": "environment",
+"topic": "",
+"text": "The U.S. Food and Drug Administration issues an emergency use authorization for Roche's Lesion panel, a novel test to detect syphilis, HSV-1 and HSV-2, and Mpox in humans, becoming the first FDA-authorized molecular test for syphilis.",
+"link": "https://en.wikipedia.org/wiki/Food_and_Drug_Administration"
+},
+{
 "d": "2026-11-29",
 "cat": "sports",
 "topic": "",
-"text": "In athletics, Brazilian 400-metre hurdler Alison dos Santos and American 100-metre hurdler Masai Russell are named Athletes of the Year by World Athletics, following their unbeaten seasons and world-record performances.",
+"text": "In athletics, Brazilian 400-metre hurdler Alison dos Santos and American 100-metre hurdler Masai Russell are named Athletes of the Year by World Athletics, following their undefeated seasons and world-record performances.",
 "link": "https://en.wikipedia.org/wiki/Sport_of_athletics"
 },
 {
 "d": "2026-11-28",
 "cat": "business",
 "topic": "",
-"text": "United Fidelity Bank of Indiana, United States, is shut down by the Office of the Comptroller of the Currency, after regulators found the bank likely to default on its debts. With around $5.9 billion in assets, it is the largest bank failure in the U.S. since First Republic Bank's in 2023.",
-"link": "https://en.wikipedia.org/wiki/United_Fidelity_Bank"
+"text": "The Office of the Comptroller of the Currency shuts down United Fidelity Bank in Indiana, United States, after regulators found the bank likely to default on its debts. With around $5.9 billion in assets, it is the largest bank failure in the U.S. since First Republic Bank in 2023.",
+"link": "https://en.wikipedia.org/wiki/Office_of_the_Comptroller_of_the_Currency"
 },
 {
 "d": "2026-11-28",
 "cat": "sports",
 "topic": "2026 Copa Libertadores",
-"text": "In association football, Brazilian team Palmeiras defeats the Argentine team Estudiantes de La Plata 1–0 to win their fourth Copa Libertadores title, becoming, with Flamengo, the most successful Brazilian clubs in the continental competition.",
+"text": "In association football, Brazilian team Palmeiras defeats the Argentine team Estudiantes de La Plata 1–0 to win their fourth Copa Libertadores title to become the most successful Brazilian club in the South American competition.",
 "link": "https://en.wikipedia.org/wiki/Association_football"
 },
 {
@@ -403,6 +435,13 @@
 "topic": "",
 "text": "The European Union and United Kingdom impose fines totalling more than €570 million (US$626 million) on fragrance manufacturers Firmenich, Givaudan, and International Flavors & Fragrances for exchanging commercially sensitive information and cartel behavior between 2019 and 2023.",
 "link": "https://en.wikipedia.org/wiki/European_Union"
+},
+{
+"d": "2026-11-25",
+"cat": "business",
+"topic": "",
+"text": "British variety store Poundland collapses into administation, putting around 600 of stores at risk of closure along with 11,000 job losses after failing to secure a new buyer from the Gordon Brothers.",
+"link": "https://en.wikipedia.org/wiki/United_Kingdom"
 },
 {
 "d": "2026-11-25",
@@ -619,20 +658,6 @@
 "cat": "environment",
 "topic": "",
 "text": "The American ocean liner SS United States is sunk off the coast of Destin–Fort Walton Beach, Florida, United States, to become the world's largest artificial reef.",
-"link": "https://en.wikipedia.org/wiki/United_States"
-},
-{
-"d": "2026-11-10",
-"cat": "environment",
-"topic": "AI boom",
-"text": "The Thai cabinet approves new environmental regulations for data centers, including limits on noise and temperature increases, requirements for cooling-water recycling and testing, and industrial zoning for facilities consuming more than 20 megawatts.",
-"link": "https://en.wikipedia.org/wiki/Thailand"
-},
-{
-"d": "2026-11-10",
-"cat": "environment",
-"topic": "",
-"text": "The United States Food and Drug Administration orders manufacturers of GLP-1 medicines such as semaglutide and tirzepatide, originally intended for the treatment of type 2 diabetes but also commonly used for weight loss, to add warnings that use of such drugs may increase the risk of developing non-arteritic anterior ischemic optic neuropathy, an optic nerve disorder that can cause permanent blindness.",
 "link": "https://en.wikipedia.org/wiki/United_States"
 },
 {
