@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-01",
+"day": "2026-12-02",
 "history": [
 {
 "d": "2026-10-31",
@@ -289,6 +289,15 @@
 "posts": 3,
 "bytes": 1026604175,
 "lines": 5
+},
+{
+"d": "2026-12-02",
+"users": 6,
+"callers": 48,
+"files": 146,
+"posts": 3,
+"bytes": 1026604175,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -318,15 +327,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-01",
+"d": "2026-12-02",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 74 visits in the past week.",
+"text": "megaZINE's website had 77 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-01",
+"d": "2026-12-02",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -334,11 +343,11 @@
 "link": "https://megazine.org/?go=subtext"
 },
 {
-"d": "2026-12-01",
+"d": "2026-12-02",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
+"text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 3 new callers.",
 "link": "https://linglab.org/bbs/"
 }
 ]
@@ -349,6 +358,37 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
+"d": "2026-12-02",
+"cat": "local",
+"src": "zine",
+"topic": "megaZINE readership",
+"text": "megaZINE's website had 77 visits in the past week.",
+"link": "https://megazine.org/"
+},
+{
+"d": "2026-12-02",
+"cat": "local",
+"src": "zine",
+"topic": "megaZINE's most popular piece",
+"text": "The most-clicked piece in megaZINE over the past two weeks is subtext, with 4 clicks.",
+"link": "https://megazine.org/?go=subtext"
+},
+{
+"d": "2026-12-02",
+"cat": "local",
+"src": "bbs",
+"topic": "MEGAzine BBS",
+"text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 3 new callers.",
+"link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-01",
+"cat": "sports",
+"topic": "",
+"text": "Commissioner of Baseball Rob Manfred announces that Major League Baseball will lock out its players once the collective bargaining agreement between the league and its players' union expires at the end of the day.",
+"link": "https://en.wikipedia.org/wiki/Commissioner_of_Baseball"
+},
+{
 "d": "2026-12-01",
 "cat": "local",
 "src": "zine",
@@ -357,35 +397,102 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-01",
-"cat": "local",
-"src": "zine",
-"topic": "megaZINE readership",
-"text": "megaZINE's website had 74 visits in the past week.",
-"link": "https://megazine.org/"
-},
-{
-"d": "2026-12-01",
-"cat": "local",
-"src": "zine",
-"topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is subtext, with 4 clicks.",
-"link": "https://megazine.org/?go=subtext"
-},
-{
-"d": "2026-12-01",
-"cat": "local",
-"src": "bbs",
-"topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
-"link": "https://linglab.org/bbs/"
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "Iran–United States peace negotiations",
+"link": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iran%E2%80%93United_States_negotiations#2026_negotiations"
 },
 {
 "d": "2026-11-30",
-"cat": "environment",
+"cat": "science",
 "topic": "",
-"text": "The U.S. Food and Drug Administration issues an emergency use authorization for Roche's Lesion panel, a novel test to detect syphilis, HSV-1 and HSV-2, and Mpox in humans, becoming the first FDA-authorized molecular test for syphilis.",
-"link": "https://en.wikipedia.org/wiki/Food_and_Drug_Administration"
+"text": "Polish Constitutional Tribunal crisis",
+"link": "https://en.wikipedia.org/wiki/2026_Polish_Constitutional_Tribunal_crisis"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "06: Northern Cyprus, Assembly of the Republic",
+"link": "https://en.wikipedia.org/wiki/Elections_in_Northern_Cyprus"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "09: Fiji, Constitutional referendum",
+"link": "https://en.wikipedia.org/wiki/Elections_in_Fiji"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "09: Switzerland, Federal Council (indirect)",
+"link": "https://en.wikipedia.org/wiki/Elections_in_Switzerland"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "16: Dominica, House of Assembly",
+"link": "https://en.wikipedia.org/wiki/Elections_in_Dominica"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "2026 NCAA Division I FBS season",
+"link": "https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "2026–27 UEFA Women's Champions League",
+"link": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Women%27s_Champions_League"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "2026–27 UEFA Women's Europa Cup",
+"link": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Women%27s_Europa_Cup"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "2027 WBSC Premier12 qualification",
+"link": "https://en.wikipedia.org/wiki/2027_WBSC_Premier12_qualification"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "2025–27 ICC World Test Championship",
+"link": "https://en.wikipedia.org/wiki/2025%E2%80%932027_World_Test_Championship"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "2026 Formula One World Championship",
+"link": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "15: Miguel Ángel Félix Gallardo",
+"link": "https://en.wikipedia.org/wiki/Miguel_%C3%81ngel_F%C3%A9lix_Gallardo"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "Music (Classical, Country, Hip hop, Jazz, Latin, Metal, Rock, UK, US, Korea)",
+"link": "https://en.wikipedia.org/wiki/2026_in_music"
 },
 {
 "d": "2026-11-29",
@@ -440,7 +547,7 @@
 "d": "2026-11-25",
 "cat": "business",
 "topic": "",
-"text": "British variety store Poundland collapses into administation, putting around 600 of stores at risk of closure along with 11,000 job losses after failing to secure a new buyer from the Gordon Brothers.",
+"text": "British variety store Poundland collapses into administation, putting around 600 of its stores at risk of closure along with 11,000 job losses after failing to secure a new buyer from the Gordon Brothers.",
 "link": "https://en.wikipedia.org/wiki/United_Kingdom"
 },
 {
@@ -645,20 +752,6 @@
 "topic": "",
 "text": "A major outage impacts multiple Microsoft services, including Microsoft 365, Copilot and Teams, worldwide.",
 "link": "https://en.wikipedia.org/wiki/2026_Microsoft_outage"
-},
-{
-"d": "2026-11-11",
-"cat": "business",
-"topic": "2026 Paraguay banking crisis",
-"text": "The Central Bank of Paraguay reports providing partial refunds to 1,812,348 eligible Ueno Bank depositors following the bank's collapse.",
-"link": "https://en.wikipedia.org/wiki/Central_Bank_of_Paraguay"
-},
-{
-"d": "2026-11-11",
-"cat": "environment",
-"topic": "",
-"text": "The American ocean liner SS United States is sunk off the coast of Destin–Fort Walton Beach, Florida, United States, to become the world's largest artificial reef.",
-"link": "https://en.wikipedia.org/wiki/United_States"
 },
 {
 "d": "2026-11-01",
