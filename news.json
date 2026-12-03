@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-02",
+"day": "2026-12-03",
 "history": [
 {
 "d": "2026-10-31",
@@ -298,6 +298,15 @@
 "posts": 3,
 "bytes": 1026604175,
 "lines": 5
+},
+{
+"d": "2026-12-03",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -327,7 +336,7 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-02",
+"d": "2026-12-03",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
@@ -335,19 +344,19 @@
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-02",
+"d": "2026-12-03",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is subtext, with 4 clicks.",
-"link": "https://megazine.org/?go=subtext"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
+"link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-02",
+"d": "2026-12-03",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 3 new callers.",
+"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
 "link": "https://linglab.org/bbs/"
 }
 ]
@@ -358,7 +367,7 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-02",
+"d": "2026-12-03",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
@@ -366,25 +375,39 @@
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-02",
+"d": "2026-12-03",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is subtext, with 4 clicks.",
-"link": "https://megazine.org/?go=subtext"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
+"link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-02",
+"d": "2026-12-03",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 48 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 3 new callers.",
+"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-02",
+"cat": "sports",
+"topic": "2026 Major League Baseball lockout",
+"text": "The ownership of Major League Baseball begins a lockout of their players association after the parties fail to reach a new collective bargaining agreement the day prior over a salary cap dispute.",
+"link": "https://en.wikipedia.org/wiki/Major_League_Baseball"
+},
+{
+"d": "2026-12-01",
+"cat": "science",
+"topic": "2026 FAA nationwide ground stop",
+"text": "United States Federal Aviation Administration administrator Bryan Bedford reports to the House Committee on Transportation and Infrastructure that the installation of a network router on a faulty fiber-optic line in Arkansas caused the November 13 nationwide ground stop.",
+"link": "https://en.wikipedia.org/wiki/United_States"
 },
 {
 "d": "2026-12-01",
 "cat": "sports",
-"topic": "",
+"topic": "2026 Major League Baseball lockout",
 "text": "Commissioner of Baseball Rob Manfred announces that Major League Baseball will lock out its players once the collective bargaining agreement between the league and its players' union expires at the end of the day.",
 "link": "https://en.wikipedia.org/wiki/Commissioner_of_Baseball"
 },
@@ -409,34 +432,6 @@
 "topic": "",
 "text": "Polish Constitutional Tribunal crisis",
 "link": "https://en.wikipedia.org/wiki/2026_Polish_Constitutional_Tribunal_crisis"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "06: Northern Cyprus, Assembly of the Republic",
-"link": "https://en.wikipedia.org/wiki/Elections_in_Northern_Cyprus"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "09: Fiji, Constitutional referendum",
-"link": "https://en.wikipedia.org/wiki/Elections_in_Fiji"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "09: Switzerland, Federal Council (indirect)",
-"link": "https://en.wikipedia.org/wiki/Elections_in_Switzerland"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "16: Dominica, House of Assembly",
-"link": "https://en.wikipedia.org/wiki/Elections_in_Dominica"
 },
 {
 "d": "2026-11-30",
@@ -495,6 +490,34 @@
 "link": "https://en.wikipedia.org/wiki/2026_in_music"
 },
 {
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "Television (Australia, Canada, Ireland, UK, Scotland, US)",
+"link": "https://en.wikipedia.org/wiki/2026_in_television"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "Quantum computing and communication",
+"link": "https://en.wikipedia.org/wiki/2026_in_quantum_computing_and_communication"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "Saint Vincent and the Grenadines",
+"link": "https://en.wikipedia.org/wiki/2026_in_Saint_Vincent_and_the_Grenadines"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "Works entering the public domain",
+"link": "https://en.wikipedia.org/wiki/2026_in_public_domain"
+},
+{
 "d": "2026-11-29",
 "cat": "sports",
 "topic": "",
@@ -547,7 +570,7 @@
 "d": "2026-11-25",
 "cat": "business",
 "topic": "",
-"text": "British variety store Poundland collapses into administation, putting around 600 of its stores at risk of closure along with 11,000 job losses after failing to secure a new buyer from the Gordon Brothers.",
+"text": "British variety store Poundland collapses into administration, putting around 600 of its stores at risk of closure along with 11,000 job losses after failing to secure a new buyer from the Gordon Brothers.",
 "link": "https://en.wikipedia.org/wiki/United_Kingdom"
 },
 {
@@ -563,6 +586,13 @@
 "topic": "Miss Universe 2026",
 "text": "Jennifer Barreto of Puerto Rico is crowned Miss Universe in San Juan, Puerto Rico, becoming the sixth Puerto-Rican woman, the first mother and married woman to win the title.",
 "link": "https://en.wikipedia.org/wiki/Jennifer_Barreto"
+},
+{
+"d": "2026-11-24",
+"cat": "business",
+"topic": "",
+"text": "Laos officially graduates from Least Developed Country status, as confirmed by the United Nations Conference on Trade and Development.",
+"link": "https://en.wikipedia.org/wiki/Laos"
 },
 {
 "d": "2026-11-23",
@@ -745,13 +775,6 @@
 "topic": "Eurovision Song Contest Asia",
 "text": "The Philippines wins the inaugural Eurovision Song Contest Asia held in Bangkok, Thailand with the song \"Sobra-Sobra\" by Carmelle.",
 "link": "https://en.wikipedia.org/wiki/Philippines_in_the_Eurovision_Song_Contest_Asia"
-},
-{
-"d": "2026-11-12",
-"cat": "science",
-"topic": "",
-"text": "A major outage impacts multiple Microsoft services, including Microsoft 365, Copilot and Teams, worldwide.",
-"link": "https://en.wikipedia.org/wiki/2026_Microsoft_outage"
 },
 {
 "d": "2026-11-01",
