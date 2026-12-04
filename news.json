@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-03",
+"day": "2026-12-04",
 "history": [
 {
 "d": "2026-10-31",
@@ -307,6 +307,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-04",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -336,27 +345,27 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-03",
+"d": "2026-12-04",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 77 visits in the past week.",
+"text": "megaZINE's website had 60 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-03",
+"d": "2026-12-04",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 6 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-03",
+"d": "2026-12-04",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
+"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
 "link": "https://linglab.org/bbs/"
 }
 ]
@@ -367,28 +376,35 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-03",
+"d": "2026-12-04",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 77 visits in the past week.",
+"text": "megaZINE's website had 60 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-03",
+"d": "2026-12-04",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 6 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-03",
+"d": "2026-12-04",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 4 new callers.",
+"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-02",
+"cat": "environment",
+"topic": "",
+"text": "The Wallis Annenberg Wildlife Crossing opens on the Ventura Freeway in Los Angeles, California, U.S., making it the world's largest wildlife crossing.",
+"link": "https://en.wikipedia.org/wiki/Wallis_Annenberg_Wildlife_Crossing"
 },
 {
 "d": "2026-12-02",
@@ -396,6 +412,13 @@
 "topic": "2026 Major League Baseball lockout",
 "text": "The ownership of Major League Baseball begins a lockout of their players association after the parties fail to reach a new collective bargaining agreement the day prior over a salary cap dispute.",
 "link": "https://en.wikipedia.org/wiki/Major_League_Baseball"
+},
+{
+"d": "2026-12-01",
+"cat": "culture",
+"topic": "",
+"text": "Pantone selects \"Aqua Splash\", a blend of blue and green, as its Color of the Year for 2027.",
+"link": "https://en.wikipedia.org/wiki/Pantone"
 },
 {
 "d": "2026-12-01",
