@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-04",
+"day": "2026-12-05",
 "history": [
 {
 "d": "2026-10-31",
@@ -316,6 +316,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-05",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -345,23 +354,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-04",
+"d": "2026-12-05",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 60 visits in the past week.",
+"text": "megaZINE's website had 80 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-04",
+"d": "2026-12-05",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 6 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-04",
+"d": "2026-12-05",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -376,28 +385,35 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-04",
+"d": "2026-12-05",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 60 visits in the past week.",
+"text": "megaZINE's website had 80 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-04",
+"d": "2026-12-05",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 6 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-04",
+"d": "2026-12-05",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-04",
+"cat": "sports",
+"topic": "International cricket in 2026–27",
+"text": "In cricket, South African batsman Lhuan-dre Pretorius becomes the youngest male cricketer to record centuries in all three international formats at 20 years and 252 days, scoring 124 runs in a One Day International against Bangladesh.",
+"link": "https://en.wikipedia.org/wiki/Cricket"
 },
 {
 "d": "2026-12-02",
@@ -791,13 +807,6 @@
 "topic": "2026–27 UEFA Nations League",
 "text": "In association football, England defeats Spain 3–2 in the group stage of UEFA Nations League A to end Spain's 43-match unbeaten streak, the longest by a national team.",
 "link": "https://en.wikipedia.org/wiki/Association_football"
-},
-{
-"d": "2026-11-14",
-"cat": "culture",
-"topic": "Eurovision Song Contest Asia",
-"text": "The Philippines wins the inaugural Eurovision Song Contest Asia held in Bangkok, Thailand with the song \"Sobra-Sobra\" by Carmelle.",
-"link": "https://en.wikipedia.org/wiki/Philippines_in_the_Eurovision_Song_Contest_Asia"
 },
 {
 "d": "2026-11-01",
