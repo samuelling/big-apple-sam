@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-06",
+"day": "2026-12-07",
 "history": [
 {
 "d": "2026-10-31",
@@ -334,6 +334,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-07",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -363,23 +372,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-06",
+"d": "2026-12-07",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 112 visits in the past week.",
+"text": "megaZINE's website had 121 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-06",
+"d": "2026-12-07",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 10 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 11 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-06",
+"d": "2026-12-07",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -394,28 +403,56 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-06",
+"d": "2026-12-07",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 112 visits in the past week.",
+"text": "megaZINE's website had 121 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-06",
+"d": "2026-12-07",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 10 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 11 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-06",
+"d": "2026-12-07",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-06",
+"cat": "sports",
+"topic": "2026 Formula One World Championship",
+"text": "In Formula One racing, Red Bull Racing driver Max Verstappen wins the 2026 Abu Dhabi Grand Prix for the sixth time, breaking Lewis Hamilton's world record of five wins at the Yas Marina Circuit in Yas Island, Abu Dhabi, United Arab Emirates.",
+"link": "https://en.wikipedia.org/wiki/Formula_One_racing"
+},
+{
+"d": "2026-12-06",
+"cat": "sports",
+"topic": "2026 Formula One World Championship",
+"text": "The 2026 Formula One World Championship concludes, with Mercedes driver Kimi Antonelli winning the World Drivers' Championship in his second season, the first Italian to do so since Alberto Ascari in 1953. Mercedes also wins the World Constructors' Championship, with Ferrari placing second, and Red Bull Racing in third.",
+"link": "https://en.wikipedia.org/wiki/Formula_One_World_Championship"
+},
+{
+"d": "2026-12-06",
+"cat": "sports",
+"topic": "2026–27 FIS Alpine Ski World Cup",
+"text": "In alpine skiing, Switzerland's Marco Odermatt wins the men's giant slalom in Beaver Creek, Colorado, United States, defeating Brazil's Lucas Pinheiro Braathen and setting a Swiss record with his 56th career World Cup victory.",
+"link": "https://en.wikipedia.org/wiki/Alpine_skiing"
+},
+{
+"d": "2026-12-06",
+"cat": "sports",
+"topic": "2026 World Aquatics Swimming Championships (25 m)",
+"text": "In competitive swimming, American and Hungarian swimmers break five world records in women's 50-metre freestyle, men's and women's 200-metre backstroke, and men's and women's 4×100-metre medley relays at the World Aquatics Swimming Championships (25m) in Beijing, China.",
+"link": "https://en.wikipedia.org/wiki/Competitive_swimming"
 },
 {
 "d": "2026-12-04",
@@ -753,20 +790,6 @@
 "topic": "2026 Melbourne Cup",
 "text": "Racing NSW launches an investigation after the body of losing horse So You Are is found in a skip bin in Sydney, Australia.",
 "link": "https://en.wikipedia.org/wiki/Racing_NSW"
-},
-{
-"d": "2026-11-16",
-"cat": "culture",
-"topic": "",
-"text": "English actor Robert Pattinson is cast as James Bond in the ongoing film series starring the character.",
-"link": "https://en.wikipedia.org/wiki/England"
-},
-{
-"d": "2026-11-16",
-"cat": "business",
-"topic": "",
-"text": "The European Commission (EC) and the United States Federal Reserve approve Italian bank UniCredit's proposed €45 billion (US$49 billion) acquisition of Germany's Commerzbank, following the European Central Bank's approval in October. The EC grants unconditional antitrust clearance.",
-"link": "https://en.wikipedia.org/wiki/European_Commission"
 },
 {
 "d": "2026-11-01",
