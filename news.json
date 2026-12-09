@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-08",
+"day": "2026-12-09",
 "history": [
 {
 "d": "2026-10-31",
@@ -352,6 +352,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-09",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -381,15 +390,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-08",
+"d": "2026-12-09",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 112 visits in the past week.",
+"text": "megaZINE's website had 123 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-08",
+"d": "2026-12-09",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -397,7 +406,7 @@
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-08",
+"d": "2026-12-09",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -412,22 +421,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-08",
-"cat": "environment",
-"topic": "",
-"text": "The Japan Meteorological Agency reports central Tokyo's highest annual rainfall since measurements began in 1875, reaching 2,230 millimetres in 2026 and exceeding the previous record set in 1938.",
-"link": "https://en.wikipedia.org/wiki/Japan_Meteorological_Agency"
-},
-{
-"d": "2026-12-08",
+"d": "2026-12-09",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 112 visits in the past week.",
+"text": "megaZINE's website had 123 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-08",
+"d": "2026-12-09",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -435,12 +437,19 @@
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-08",
+"d": "2026-12-09",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-08",
+"cat": "environment",
+"topic": "2026–2027 El Niño event",
+"text": "The Japan Meteorological Agency reports central Tokyo's highest annual rainfall since measurements began in 1875, reaching 2,230 mm (88 in) in 2026 and exceeding the previous record set in 1938.",
+"link": "https://en.wikipedia.org/wiki/Japan_Meteorological_Agency"
 },
 {
 "d": "2026-12-07",
@@ -545,15 +554,29 @@
 "d": "2026-11-30",
 "cat": "science",
 "topic": "",
-"text": "Iran–United States peace negotiations",
-"link": "https://en.wikipedia.org/wiki/2025%E2%80%932026_Iran%E2%80%93United_States_negotiations#2026_negotiations"
+"text": "Polish Constitutional Tribunal crisis",
+"link": "https://en.wikipedia.org/wiki/2026_Polish_Constitutional_Tribunal_crisis"
 },
 {
 "d": "2026-11-30",
 "cat": "science",
 "topic": "",
-"text": "Polish Constitutional Tribunal crisis",
-"link": "https://en.wikipedia.org/wiki/2026_Polish_Constitutional_Tribunal_crisis"
+"text": "03: United States, Senate, House of Representatives",
+"link": "https://en.wikipedia.org/wiki/Elections_in_the_United_States"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "05: Grenada, House of Representatives",
+"link": "https://en.wikipedia.org/wiki/Elections_in_Grenada"
+},
+{
+"d": "2026-11-30",
+"cat": "science",
+"topic": "",
+"text": "07: New Zealand, House of Representatives",
+"link": "https://en.wikipedia.org/wiki/Elections_in_New_Zealand"
 },
 {
 "d": "2026-11-30",
@@ -624,20 +647,6 @@
 "topic": "",
 "text": "Quantum computing and communication",
 "link": "https://en.wikipedia.org/wiki/2026_in_quantum_computing_and_communication"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "Saint Vincent and the Grenadines",
-"link": "https://en.wikipedia.org/wiki/2026_in_Saint_Vincent_and_the_Grenadines"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "Works entering the public domain",
-"link": "https://en.wikipedia.org/wiki/2026_in_public_domain"
 },
 {
 "d": "2026-11-29",
@@ -785,34 +794,6 @@
 "topic": "",
 "text": "The release of American video game Grand Theft Auto VI becomes the biggest launch of an entertainment product in the world with more than $2.3 billion in sales, surpassing the previous record holder, video game Call of Duty: Modern Warfare II (2022), by more than $600 million.",
 "link": "https://en.wikipedia.org/wiki/Video_games_in_the_United_States"
-},
-{
-"d": "2026-11-18",
-"cat": "culture",
-"topic": "",
-"text": "Vincent van Gogh's 1890 painting Blossoming Chestnut Trees sells for US$190.4 million at Sotheby's in New York City, United States, setting a new auction record for Van Gogh and surpassing the $117.2 million paid for Orchard with Cypresses (1888) in 2022.",
-"link": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
-},
-{
-"d": "2026-11-18",
-"cat": "science",
-"topic": "",
-"text": "NASA's space probe Voyager 1 reaches the distance of one light-day from Earth, being the first man-made object to reach that distance, after it launched in 1977.",
-"link": "https://en.wikipedia.org/wiki/NASA"
-},
-{
-"d": "2026-11-18",
-"cat": "science",
-"topic": "",
-"text": "PlayStation reports a major outage ahead of the release of Grand Theft Auto VI.",
-"link": "https://en.wikipedia.org/wiki/PlayStation"
-},
-{
-"d": "2026-11-18",
-"cat": "sports",
-"topic": "Bangladeshi cricket team in South Africa in 2026–27",
-"text": "In Test cricket, Bangladeshi wicketkeeper Litton Das sets a world record for the most dismissals in a single Test innings, recording six catches and two stumpings against South Africa in Johannesburg.",
-"link": "https://en.wikipedia.org/wiki/Test_cricket"
 },
 {
 "d": "2026-11-01",
