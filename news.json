@@ -431,6 +431,13 @@
 "items": [
 {
 "d": "2026-12-10",
+"cat": "sports",
+"topic": "World Chess Championship 2026",
+"text": "Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship with the score 7½-5½, becoming the 19th undisputed chess world champion.",
+"link": "https://en.wikipedia.org/wiki/Javokhir_Sindarov"
+},
+{
+"d": "2026-12-10",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
