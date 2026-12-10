@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-09",
+"day": "2026-12-10",
 "history": [
 {
 "d": "2026-10-31",
@@ -361,6 +361,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-10",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -390,15 +399,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-09",
+"d": "2026-12-10",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 123 visits in the past week.",
+"text": "megaZINE's website had 120 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-09",
+"d": "2026-12-10",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -406,11 +415,11 @@
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-09",
+"d": "2026-12-10",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
+"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
 }
 ]
@@ -421,15 +430,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-09",
+"d": "2026-12-10",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 123 visits in the past week.",
+"text": "megaZINE's website had 120 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-09",
+"d": "2026-12-10",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -437,11 +446,11 @@
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-09",
+"d": "2026-12-10",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
-"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal. This week: 1 new caller.",
+"text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
 },
 {
@@ -780,20 +789,6 @@
 "topic": "Mathematics and artificial intelligence",
 "text": "Anthropic employee and mathematician Levent Alpöge releases a claimed proof of the Riemann hypothesis, created with assistance from Claude.",
 "link": "https://en.wikipedia.org/wiki/Anthropic"
-},
-{
-"d": "2026-11-19",
-"cat": "business",
-"topic": "AI boom, Initial public offering of Anthropic",
-"text": "Anthropic holds its initial public offering, raising roughly US$81 billion and becoming the largest IPO in history by amount raised.",
-"link": "https://en.wikipedia.org/wiki/Anthropic"
-},
-{
-"d": "2026-11-19",
-"cat": "business",
-"topic": "",
-"text": "The release of American video game Grand Theft Auto VI becomes the biggest launch of an entertainment product in the world with more than $2.3 billion in sales, surpassing the previous record holder, video game Call of Duty: Modern Warfare II (2022), by more than $600 million.",
-"link": "https://en.wikipedia.org/wiki/Video_games_in_the_United_States"
 },
 {
 "d": "2026-11-01",
