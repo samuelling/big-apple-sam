@@ -458,6 +458,13 @@
 "items": [
 {
 "d": "2026-12-13",
+"cat": "sports",
+"topic": "2026 BWF World Tour Finals",
+"text": "In badminton, Danish player Anders Antonsen and Chinese player Wang Zhiyi win their second BWF World Tour Finals men's and women's singles titles, respectively, in Hangzhou, China, defeating Indonesian player Alwi Farhan and Chinese player Chen Yufei.",
+"link": "https://en.wikipedia.org/wiki/Badminton"
+},
+{
+"d": "2026-12-13",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
@@ -486,6 +493,13 @@
 "topic": "2026–27 ISU Grand Prix of Figure Skating",
 "text": "In figure skating, Japanese skater Mao Shimada wins her first senior ISU Grand Prix Final women's singles title in Chongqing, China, with a personal best of 247.42 points, ahead of compatriots Ami Nakai and Mone Chiba.",
 "link": "https://en.wikipedia.org/wiki/Figure_skating"
+},
+{
+"d": "2026-12-12",
+"cat": "sports",
+"topic": "",
+"text": "In American football, Ohio State Buckeyes wide receiver Jeremiah Smith wins the Heisman Trophy.",
+"link": "https://en.wikipedia.org/wiki/American_football"
 },
 {
 "d": "2026-12-11",
