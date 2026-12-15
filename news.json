@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-14",
+"day": "2026-12-15",
 "history": [
 {
 "d": "2026-10-31",
@@ -406,6 +406,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-15",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -435,7 +444,7 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-14",
+"d": "2026-12-15",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
@@ -443,15 +452,15 @@
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-14",
+"d": "2026-12-15",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 10 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 9 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-14",
+"d": "2026-12-15",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -466,7 +475,7 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-14",
+"d": "2026-12-15",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
@@ -474,20 +483,34 @@
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-14",
+"d": "2026-12-15",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 10 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 9 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-14",
+"d": "2026-12-15",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-14",
+"cat": "culture",
+"topic": "",
+"text": "Merriam-Webster declares the word \"agency\" their word of the year for 2026.",
+"link": "https://en.wikipedia.org/wiki/Merriam-Webster"
+},
+{
+"d": "2026-12-14",
+"cat": "business",
+"topic": "Third series euro redesign",
+"text": "A survey has selected a new design for the Euro banknote that features birds and rivers. It is expected to enter circulation by 2030 or 2031.",
+"link": "https://en.wikipedia.org/wiki/Euro_banknote"
 },
 {
 "d": "2026-12-13",
@@ -804,20 +827,6 @@
 "topic": "Shenzhou 24",
 "text": "Pakistani astronaut Muhammad Zeeshan Ali becomes the first Pakistani to reach orbit and the first foreign national to board China's Tiangong space station, arriving aboard the Shenzhou-24 spacecraft alongside two Chinese astronauts to conduct scientific experiments during a five-day mission.",
 "link": "https://en.wikipedia.org/wiki/Pakistan"
-},
-{
-"d": "2026-11-24",
-"cat": "culture",
-"topic": "Miss Universe 2026",
-"text": "Jennifer Barreto of Puerto Rico is crowned Miss Universe in San Juan, Puerto Rico, becoming the sixth Puerto-Rican woman, the first mother and married woman to win the title.",
-"link": "https://en.wikipedia.org/wiki/Jennifer_Barreto"
-},
-{
-"d": "2026-11-24",
-"cat": "business",
-"topic": "",
-"text": "Laos officially graduates from Least Developed Country status, as confirmed by the United Nations Conference on Trade and Development.",
-"link": "https://en.wikipedia.org/wiki/Laos"
 },
 {
 "d": "2026-11-01",
