@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-15",
+"day": "2026-12-16",
 "history": [
 {
 "d": "2026-10-31",
@@ -415,6 +415,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-16",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -444,23 +453,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-15",
+"d": "2026-12-16",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 55 visits in the past week.",
+"text": "megaZINE's website had 60 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-15",
+"d": "2026-12-16",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 9 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-15",
+"d": "2026-12-16",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -475,23 +484,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-15",
+"d": "2026-12-16",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 55 visits in the past week.",
+"text": "megaZINE's website had 60 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-15",
+"d": "2026-12-16",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 9 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-15",
+"d": "2026-12-16",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -508,8 +517,15 @@
 {
 "d": "2026-12-14",
 "cat": "business",
+"topic": "Mining industry of Malawi",
+"text": "Australian company Lindian Resources opens the first rare earth mine in Malawi, the Kangankunde mine in Balaka District, with initial exports of monazite concentrate to Kazakhstan scheduled for January 2027.",
+"link": "https://en.wikipedia.org/wiki/Australia"
+},
+{
+"d": "2026-12-14",
+"cat": "business",
 "topic": "Third series euro redesign",
-"text": "A survey has selected a new design for the Euro banknote that features birds and rivers. It is expected to enter circulation by 2030 or 2031.",
+"text": "A survey selects a new design for the Euro banknote that features birds and rivers. It is expected to enter circulation by 2030–2031.",
 "link": "https://en.wikipedia.org/wiki/Euro_banknote"
 },
 {
@@ -806,27 +822,6 @@
 "topic": "AI boom, Space policy of the United States",
 "text": "The United States Federal Communications Commission authorizes SpaceX to deploy up to one million satellites for its Starmind space-based data center network, despite concerns about space debris and interference with astronomical objects.",
 "link": "https://en.wikipedia.org/wiki/United_States"
-},
-{
-"d": "2026-11-25",
-"cat": "business",
-"topic": "",
-"text": "The European Union and United Kingdom impose fines totalling more than €570 million (US$626 million) on fragrance manufacturers Firmenich, Givaudan, and International Flavors & Fragrances for exchanging commercially sensitive information and cartel behavior between 2019 and 2023.",
-"link": "https://en.wikipedia.org/wiki/European_Union"
-},
-{
-"d": "2026-11-25",
-"cat": "business",
-"topic": "",
-"text": "British variety store Poundland collapses into administration, putting around 600 of its stores at risk of closure along with 11,000 job losses after failing to secure a new buyer from the Gordon Brothers.",
-"link": "https://en.wikipedia.org/wiki/United_Kingdom"
-},
-{
-"d": "2026-11-25",
-"cat": "science",
-"topic": "Shenzhou 24",
-"text": "Pakistani astronaut Muhammad Zeeshan Ali becomes the first Pakistani to reach orbit and the first foreign national to board China's Tiangong space station, arriving aboard the Shenzhou-24 spacecraft alongside two Chinese astronauts to conduct scientific experiments during a five-day mission.",
-"link": "https://en.wikipedia.org/wiki/Pakistan"
 },
 {
 "d": "2026-11-01",
