@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-16",
+"day": "2026-12-17",
 "history": [
 {
 "d": "2026-10-31",
@@ -424,6 +424,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-17",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -453,23 +462,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 60 visits in the past week.",
+"text": "megaZINE's website had 56 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 8 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -484,28 +493,49 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
+"cat": "business",
+"topic": "",
+"text": "Asiana Airlines merges with Korean Air after taking its final flight.",
+"link": "https://en.wikipedia.org/wiki/Asiana_Airlines"
+},
+{
+"d": "2026-12-17",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 60 visits in the past week.",
+"text": "megaZINE's website had 56 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 8 clicks.",
 "link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-16",
+"d": "2026-12-17",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-16",
+"cat": "business",
+"topic": "India–European Union relations",
+"text": "India and the European Union sign a free trade agreement in Brussels, Belgium, following nearly two decades of negotiations.",
+"link": "https://en.wikipedia.org/wiki/India"
+},
+{
+"d": "2026-12-16",
+"cat": "sports",
+"topic": "2026 FIFA Intercontinental Cup",
+"text": "In association football, French club Paris Saint-Germain win their second consecutive FIFA Intercontinental Cup after defeating South African club Mamelodi Sundowns 2–0 in the final at the Ahmad bin Ali Stadium in Al Rayyan, Qatar.",
+"link": "https://en.wikipedia.org/wiki/Association_football"
 },
 {
 "d": "2026-12-14",
@@ -815,13 +845,6 @@
 "topic": "2026–27 ISU Grand Prix of Figure Skating",
 "text": "In figure skating, Ilia Malinin of the United States sets a men's short programme world record with 114.81 points at the NHK Trophy in Tokyo, Japan, surpassing compatriot Nathan Chen's previous record of 113.97 points set at the 2022 Winter Olympics.",
 "link": "https://en.wikipedia.org/wiki/Figure_skating"
-},
-{
-"d": "2026-11-26",
-"cat": "science",
-"topic": "AI boom, Space policy of the United States",
-"text": "The United States Federal Communications Commission authorizes SpaceX to deploy up to one million satellites for its Starmind space-based data center network, despite concerns about space debris and interference with astronomical objects.",
-"link": "https://en.wikipedia.org/wiki/United_States"
 },
 {
 "d": "2026-11-01",
