@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-18",
+"day": "2026-12-19",
 "history": [
 {
 "d": "2026-10-31",
@@ -442,6 +442,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-19",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -471,23 +480,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 43 visits in the past week.",
+"text": "megaZINE's website had 44 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
-"link": "https://megazine.org/?go=splatterhouse"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Rightmare, with 5 clicks.",
+"link": "https://megazine.org/?go=rightmare"
 },
 {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -502,23 +511,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 43 visits in the past week.",
+"text": "megaZINE's website had 44 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 7 clicks.",
-"link": "https://megazine.org/?go=splatterhouse"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Rightmare, with 5 clicks.",
+"link": "https://megazine.org/?go=rightmare"
 },
 {
-"d": "2026-12-18",
+"d": "2026-12-19",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -847,20 +856,6 @@
 "topic": "",
 "text": "In athletics, Brazilian 400-metre hurdler Alison dos Santos and American 100-metre hurdler Masai Russell are named Athletes of the Year by World Athletics, following their undefeated seasons and world-record performances.",
 "link": "https://en.wikipedia.org/wiki/Sport_of_athletics"
-},
-{
-"d": "2026-11-28",
-"cat": "business",
-"topic": "",
-"text": "The Office of the Comptroller of the Currency shuts down United Fidelity Bank in Indiana, United States, after regulators found the bank likely to default on its debts. With around $5.9 billion in assets, it is the largest bank failure in the U.S. since First Republic Bank in 2023.",
-"link": "https://en.wikipedia.org/wiki/Office_of_the_Comptroller_of_the_Currency"
-},
-{
-"d": "2026-11-28",
-"cat": "sports",
-"topic": "2026 Copa Libertadores",
-"text": "In association football, Brazilian team Palmeiras defeats the Argentine team Estudiantes de La Plata 1–0 to win their fourth Copa Libertadores title to become the most successful Brazilian club in the South American competition.",
-"link": "https://en.wikipedia.org/wiki/Association_football"
 },
 {
 "d": "2026-11-01",
