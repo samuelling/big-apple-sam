@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-19",
+"day": "2026-12-20",
 "history": [
 {
 "d": "2026-10-31",
@@ -451,6 +451,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-20",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -480,15 +489,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-19",
+"d": "2026-12-20",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 44 visits in the past week.",
+"text": "megaZINE's website had 38 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-19",
+"d": "2026-12-20",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -496,7 +505,7 @@
 "link": "https://megazine.org/?go=rightmare"
 },
 {
-"d": "2026-12-19",
+"d": "2026-12-20",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -511,15 +520,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-19",
+"d": "2026-12-20",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 44 visits in the past week.",
+"text": "megaZINE's website had 38 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-19",
+"d": "2026-12-20",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -527,7 +536,7 @@
 "link": "https://megazine.org/?go=rightmare"
 },
 {
-"d": "2026-12-19",
+"d": "2026-12-20",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -856,13 +865,6 @@
 "topic": "",
 "text": "Quantum computing and communication",
 "link": "https://en.wikipedia.org/wiki/2026_in_quantum_computing_and_communication"
-},
-{
-"d": "2026-11-29",
-"cat": "sports",
-"topic": "",
-"text": "In athletics, Brazilian 400-metre hurdler Alison dos Santos and American 100-metre hurdler Masai Russell are named Athletes of the Year by World Athletics, following their undefeated seasons and world-record performances.",
-"link": "https://en.wikipedia.org/wiki/Sport_of_athletics"
 },
 {
 "d": "2026-11-01",
