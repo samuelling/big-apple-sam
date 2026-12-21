@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-20",
+"day": "2026-12-21",
 "history": [
 {
 "d": "2026-10-31",
@@ -460,6 +460,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-21",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -489,23 +498,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-20",
+"d": "2026-12-21",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 38 visits in the past week.",
+"text": "megaZINE's website had 54 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-20",
+"d": "2026-12-21",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Rightmare, with 5 clicks.",
-"link": "https://megazine.org/?go=rightmare"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 4 clicks.",
+"link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-20",
+"d": "2026-12-21",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -520,23 +529,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-20",
+"d": "2026-12-21",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 38 visits in the past week.",
+"text": "megaZINE's website had 54 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-20",
+"d": "2026-12-21",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Rightmare, with 5 clicks.",
-"link": "https://megazine.org/?go=rightmare"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 4 clicks.",
+"link": "https://megazine.org/?go=splatterhouse"
 },
 {
-"d": "2026-12-20",
+"d": "2026-12-21",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -767,104 +776,6 @@
 "topic": "megaZINE Issue 03",
 "text": "megaZINE Issue 03 is out: one sheet of paper folded into an 8-page mini-zine, with 25 pieces, including Fingergun Captcha, Splatterhaus and MEGA·CV.",
 "link": "https://megazine.org/?issue=03"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "Polish Constitutional Tribunal crisis",
-"link": "https://en.wikipedia.org/wiki/2026_Polish_Constitutional_Tribunal_crisis"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "03: United States, Senate, House of Representatives",
-"link": "https://en.wikipedia.org/wiki/Elections_in_the_United_States"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "05: Grenada, House of Representatives",
-"link": "https://en.wikipedia.org/wiki/Elections_in_Grenada"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "07: New Zealand, House of Representatives",
-"link": "https://en.wikipedia.org/wiki/Elections_in_New_Zealand"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "2026 NCAA Division I FBS season",
-"link": "https://en.wikipedia.org/wiki/2026_NCAA_Division_I_FBS_football_season"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "2026–27 UEFA Women's Champions League",
-"link": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Women%27s_Champions_League"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "2026–27 UEFA Women's Europa Cup",
-"link": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Women%27s_Europa_Cup"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "2027 WBSC Premier12 qualification",
-"link": "https://en.wikipedia.org/wiki/2027_WBSC_Premier12_qualification"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "2025–27 ICC World Test Championship",
-"link": "https://en.wikipedia.org/wiki/2025%E2%80%932027_World_Test_Championship"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "2026 Formula One World Championship",
-"link": "https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "15: Miguel Ángel Félix Gallardo",
-"link": "https://en.wikipedia.org/wiki/Miguel_%C3%81ngel_F%C3%A9lix_Gallardo"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "Music (Classical, Country, Hip hop, Jazz, Latin, Metal, Rock, UK, US, Korea)",
-"link": "https://en.wikipedia.org/wiki/2026_in_music"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "Television (Australia, Canada, Ireland, UK, Scotland, US)",
-"link": "https://en.wikipedia.org/wiki/2026_in_television"
-},
-{
-"d": "2026-11-30",
-"cat": "science",
-"topic": "",
-"text": "Quantum computing and communication",
-"link": "https://en.wikipedia.org/wiki/2026_in_quantum_computing_and_communication"
 },
 {
 "d": "2026-11-01",
