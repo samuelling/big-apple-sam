@@ -539,6 +539,20 @@
 "items": [
 {
 "d": "2026-12-22",
+"cat": "science",
+"topic": "",
+"text": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first ever fully recovered superheavy rocket mission.",
+"link": "https://en.wikipedia.org/wiki/SpaceX_Starship"
+},
+{
+"d": "2026-12-22",
+"cat": "sports",
+"topic": "",
+"text": "The National Basketball Association announces that its Board of Governors approved an expansion team in Las Vegas to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
+"link": "https://en.wikipedia.org/wiki/National_Basketball_Association"
+},
+{
+"d": "2026-12-22",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
@@ -565,7 +579,7 @@
 "d": "2026-12-21",
 "cat": "science",
 "topic": "",
-"text": "SpaceX Starship launches Flight 16 from the Boca Chica, Texas spaceport and successfully recovers the booster by propulsive landing tower catch, with a planned Starship catch the following day.",
+"text": "SpaceX Starship launches Flight 16 from the Boca Chica spaceport in Texas, United States, and successfully recovers the booster by propulsive landing tower catch, with a planned Starship catch the following day.",
 "link": "https://en.wikipedia.org/wiki/SpaceX_Starship"
 },
 {
