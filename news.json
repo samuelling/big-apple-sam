@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-21",
+"day": "2026-12-22",
 "history": [
 {
 "d": "2026-10-31",
@@ -469,6 +469,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-22",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -498,23 +507,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-21",
+"d": "2026-12-22",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 54 visits in the past week.",
+"text": "megaZINE's website had 50 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-21",
+"d": "2026-12-22",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 4 clicks.",
-"link": "https://megazine.org/?go=splatterhouse"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 5 clicks.",
+"link": "https://megazine.org/?go=mining-the-natural-world"
 },
 {
-"d": "2026-12-21",
+"d": "2026-12-22",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -529,23 +538,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-21",
+"d": "2026-12-22",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 54 visits in the past week.",
+"text": "megaZINE's website had 50 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-21",
+"d": "2026-12-22",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Splatterhaus, with 4 clicks.",
-"link": "https://megazine.org/?go=splatterhouse"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 5 clicks.",
+"link": "https://megazine.org/?go=mining-the-natural-world"
 },
 {
-"d": "2026-12-21",
+"d": "2026-12-22",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -747,27 +756,6 @@
 "topic": "2026 Major League Baseball lockout",
 "text": "The ownership of Major League Baseball begins a lockout of their players association after the parties fail to reach a new collective bargaining agreement the day prior over a salary cap dispute.",
 "link": "https://en.wikipedia.org/wiki/Major_League_Baseball"
-},
-{
-"d": "2026-12-01",
-"cat": "culture",
-"topic": "",
-"text": "Pantone selects \"Aqua Splash\", a blend of blue and green, as its Color of the Year for 2027.",
-"link": "https://en.wikipedia.org/wiki/Pantone"
-},
-{
-"d": "2026-12-01",
-"cat": "science",
-"topic": "2026 FAA nationwide ground stop",
-"text": "United States Federal Aviation Administration administrator Bryan Bedford reports to the House Committee on Transportation and Infrastructure that the installation of a network router on a faulty fiber-optic line in Arkansas caused the November 13 nationwide ground stop.",
-"link": "https://en.wikipedia.org/wiki/United_States"
-},
-{
-"d": "2026-12-01",
-"cat": "sports",
-"topic": "2026 Major League Baseball lockout",
-"text": "Commissioner of Baseball Rob Manfred announces that Major League Baseball will lock out its players once the collective bargaining agreement between the league and its players' union expires at the end of the day.",
-"link": "https://en.wikipedia.org/wiki/Commissioner_of_Baseball"
 },
 {
 "d": "2026-12-01",
