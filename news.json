@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-22",
+"day": "2026-12-23",
 "history": [
 {
 "d": "2026-10-31",
@@ -478,6 +478,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-23",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -507,23 +516,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-22",
+"d": "2026-12-23",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 50 visits in the past week.",
+"text": "megaZINE's website had 47 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-22",
+"d": "2026-12-23",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 5 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 4 clicks.",
 "link": "https://megazine.org/?go=mining-the-natural-world"
 },
 {
-"d": "2026-12-22",
+"d": "2026-12-23",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -538,42 +547,42 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-22",
-"cat": "science",
-"topic": "",
-"text": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first ever fully recovered superheavy rocket mission.",
-"link": "https://en.wikipedia.org/wiki/SpaceX_Starship"
-},
-{
-"d": "2026-12-22",
-"cat": "sports",
-"topic": "",
-"text": "The National Basketball Association announces that its Board of Governors approved an expansion team in Las Vegas to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
-"link": "https://en.wikipedia.org/wiki/National_Basketball_Association"
-},
-{
-"d": "2026-12-22",
+"d": "2026-12-23",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 50 visits in the past week.",
+"text": "megaZINE's website had 47 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-22",
+"d": "2026-12-23",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 5 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 4 clicks.",
 "link": "https://megazine.org/?go=mining-the-natural-world"
 },
 {
-"d": "2026-12-22",
+"d": "2026-12-23",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-22",
+"cat": "science",
+"topic": "",
+"text": "SpaceX Starship lands Flight 16 at the Boca Chica spaceport in Texas, United States, successfully by propulsive landing tower catch, marking the first fully recovered superheavy rocket mission.",
+"link": "https://en.wikipedia.org/wiki/SpaceX_Starship"
+},
+{
+"d": "2026-12-22",
+"cat": "sports",
+"topic": "Expansion of the NBA",
+"text": "The National Basketball Association approves an expansion team in Las Vegas, Nevada, U.S., to an ownership group led by Nancy Walton Laurie and her husband Bill, to begin play in the 2029–30 season.",
+"link": "https://en.wikipedia.org/wiki/National_Basketball_Association"
 },
 {
 "d": "2026-12-21",
@@ -763,20 +772,6 @@
 "topic": "International cricket in 2026–27",
 "text": "In cricket, South African batsman Lhuan-dre Pretorius becomes the youngest male cricketer to record centuries in all three international formats at 20 years and 252 days, scoring 124 runs in a One Day International against Bangladesh.",
 "link": "https://en.wikipedia.org/wiki/Cricket"
-},
-{
-"d": "2026-12-02",
-"cat": "environment",
-"topic": "",
-"text": "The Wallis Annenberg Wildlife Crossing opens on the Ventura Freeway in Los Angeles, California, U.S., making it the world's largest wildlife crossing.",
-"link": "https://en.wikipedia.org/wiki/Wallis_Annenberg_Wildlife_Crossing"
-},
-{
-"d": "2026-12-02",
-"cat": "sports",
-"topic": "2026 Major League Baseball lockout",
-"text": "The ownership of Major League Baseball begins a lockout of their players association after the parties fail to reach a new collective bargaining agreement the day prior over a salary cap dispute.",
-"link": "https://en.wikipedia.org/wiki/Major_League_Baseball"
 },
 {
 "d": "2026-12-01",
