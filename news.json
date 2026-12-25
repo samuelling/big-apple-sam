@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-24",
+"day": "2026-12-25",
 "history": [
 {
 "d": "2026-10-31",
@@ -496,6 +496,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-25",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -525,23 +534,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-24",
+"d": "2026-12-25",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 75 visits in the past week.",
+"text": "megaZINE's website had 86 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-24",
+"d": "2026-12-25",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 4 clicks.",
-"link": "https://megazine.org/?go=mining-the-natural-world"
+"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 5 clicks.",
+"link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-24",
+"d": "2026-12-25",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -556,23 +565,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-24",
+"d": "2026-12-25",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 75 visits in the past week.",
+"text": "megaZINE's website had 86 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-24",
+"d": "2026-12-25",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is Mining the Natural World, with 4 clicks.",
-"link": "https://megazine.org/?go=mining-the-natural-world"
+"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 5 clicks.",
+"link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-24",
+"d": "2026-12-25",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -781,13 +790,6 @@
 "topic": "2026 World Aquatics Swimming Championships (25 m)",
 "text": "In competitive swimming, American and Hungarian swimmers break five world records in women's 50-metre freestyle, men's and women's 200-metre backstroke, and men's and women's 4×100-metre medley relays at the World Aquatics Swimming Championships (25m) in Beijing, China.",
 "link": "https://en.wikipedia.org/wiki/Competitive_swimming"
-},
-{
-"d": "2026-12-04",
-"cat": "sports",
-"topic": "International cricket in 2026–27",
-"text": "In cricket, South African batsman Lhuan-dre Pretorius becomes the youngest male cricketer to record centuries in all three international formats at 20 years and 252 days, scoring 124 runs in a One Day International against Bangladesh.",
-"link": "https://en.wikipedia.org/wiki/Cricket"
 },
 {
 "d": "2026-12-01",
