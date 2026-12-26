@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-25",
+"day": "2026-12-26",
 "history": [
 {
 "d": "2026-10-31",
@@ -505,6 +505,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-26",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -534,15 +543,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 86 visits in the past week.",
+"text": "megaZINE's website had 91 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -550,7 +559,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -565,15 +574,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 86 visits in the past week.",
+"text": "megaZINE's website had 91 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -581,7 +590,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-25",
+"d": "2026-12-26",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
