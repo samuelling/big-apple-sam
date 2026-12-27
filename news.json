@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-26",
+"day": "2026-12-27",
 "history": [
 {
 "d": "2026-10-31",
@@ -514,6 +514,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-27",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -543,23 +552,23 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-26",
+"d": "2026-12-27",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 91 visits in the past week.",
+"text": "megaZINE's website had 89 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-26",
+"d": "2026-12-27",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 5 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 6 clicks.",
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-26",
+"d": "2026-12-27",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -574,23 +583,23 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-26",
+"d": "2026-12-27",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 91 visits in the past week.",
+"text": "megaZINE's website had 89 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-26",
+"d": "2026-12-27",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 5 clicks.",
+"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 6 clicks.",
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-26",
+"d": "2026-12-27",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -771,34 +780,6 @@
 "topic": "",
 "text": "NASA releases the first science images taken by the Nancy Grace Roman Space Telescope.",
 "link": "https://en.wikipedia.org/wiki/NASA"
-},
-{
-"d": "2026-12-06",
-"cat": "sports",
-"topic": "2026 Formula One World Championship",
-"text": "In Formula One racing, Red Bull Racing driver Max Verstappen wins the 2026 Abu Dhabi Grand Prix for the sixth time, breaking Lewis Hamilton's world record of five wins at the Yas Marina Circuit in Yas Island, Abu Dhabi, United Arab Emirates.",
-"link": "https://en.wikipedia.org/wiki/Formula_One_racing"
-},
-{
-"d": "2026-12-06",
-"cat": "sports",
-"topic": "2026 Formula One World Championship",
-"text": "The 2026 Formula One World Championship concludes, with Mercedes driver Kimi Antonelli winning the World Drivers' Championship in his second season, the first Italian to do so since Alberto Ascari in 1953. Mercedes also wins the World Constructors' Championship, with Ferrari placing second, and Red Bull Racing in third.",
-"link": "https://en.wikipedia.org/wiki/Formula_One_World_Championship"
-},
-{
-"d": "2026-12-06",
-"cat": "sports",
-"topic": "2026–27 FIS Alpine Ski World Cup",
-"text": "In alpine skiing, Switzerland's Marco Odermatt wins the men's giant slalom in Beaver Creek, Colorado, U.S., defeating Brazil's Lucas Pinheiro Braathen and setting a Swiss record with his 56th career World Cup victory.",
-"link": "https://en.wikipedia.org/wiki/Alpine_skiing"
-},
-{
-"d": "2026-12-06",
-"cat": "sports",
-"topic": "2026 World Aquatics Swimming Championships (25 m)",
-"text": "In competitive swimming, American and Hungarian swimmers break five world records in women's 50-metre freestyle, men's and women's 200-metre backstroke, and men's and women's 4×100-metre medley relays at the World Aquatics Swimming Championships (25m) in Beijing, China.",
-"link": "https://en.wikipedia.org/wiki/Competitive_swimming"
 },
 {
 "d": "2026-12-01",
