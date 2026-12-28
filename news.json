@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-27",
+"day": "2026-12-28",
 "history": [
 {
 "d": "2026-10-31",
@@ -523,6 +523,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-28",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -552,15 +561,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-27",
+"d": "2026-12-28",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 89 visits in the past week.",
+"text": "megaZINE's website had 87 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-27",
+"d": "2026-12-28",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -568,7 +577,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-27",
+"d": "2026-12-28",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -583,15 +592,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-27",
+"d": "2026-12-28",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 89 visits in the past week.",
+"text": "megaZINE's website had 87 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-27",
+"d": "2026-12-28",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -599,7 +608,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-27",
+"d": "2026-12-28",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -759,27 +768,6 @@
 "topic": "2026–2027 El Niño event",
 "text": "The Japan Meteorological Agency reports central Tokyo's highest annual rainfall since measurements began in 1875, reaching 2,230 mm (88 in) in 2026 and exceeding the previous record set in 1938.",
 "link": "https://en.wikipedia.org/wiki/Japan_Meteorological_Agency"
-},
-{
-"d": "2026-12-07",
-"cat": "business",
-"topic": "",
-"text": "American mass media corporation The New York Times agrees to acquire the New Zealand-based online social cataloguing platform Letterboxd for US$330 million (NZ$610 million). The transaction is expected to conclude in early 2027.",
-"link": "https://en.wikipedia.org/wiki/United_States"
-},
-{
-"d": "2026-12-07",
-"cat": "science",
-"topic": "",
-"text": "Brazilian researchers publish a study in Current Biology identifying what they describe as the world's largest tropical marine forest, an underwater ecosystem covering at least 14,500 square kilometres (5,600 sq mi) off the coasts of Bahia and Espírito Santo, Brazil.",
-"link": "https://en.wikipedia.org/wiki/Science_and_technology_in_Brazil"
-},
-{
-"d": "2026-12-07",
-"cat": "science",
-"topic": "",
-"text": "NASA releases the first science images taken by the Nancy Grace Roman Space Telescope.",
-"link": "https://en.wikipedia.org/wiki/NASA"
 },
 {
 "d": "2026-12-01",
