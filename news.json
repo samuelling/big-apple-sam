@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-28",
+"day": "2026-12-29",
 "history": [
 {
 "d": "2026-10-31",
@@ -532,6 +532,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-29",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -561,15 +570,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-28",
+"d": "2026-12-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 87 visits in the past week.",
+"text": "megaZINE's website had 90 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-28",
+"d": "2026-12-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -577,7 +586,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-28",
+"d": "2026-12-29",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -592,15 +601,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-28",
+"d": "2026-12-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 87 visits in the past week.",
+"text": "megaZINE's website had 90 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-28",
+"d": "2026-12-29",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -608,7 +617,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-28",
+"d": "2026-12-29",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -761,13 +770,6 @@
 "topic": "World Chess Championship 2026",
 "text": "In chess, Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship with the score 7½-5½, becoming the 19th undisputed chess world champion.",
 "link": "https://en.wikipedia.org/wiki/Chess"
-},
-{
-"d": "2026-12-08",
-"cat": "environment",
-"topic": "2026–2027 El Niño event",
-"text": "The Japan Meteorological Agency reports central Tokyo's highest annual rainfall since measurements began in 1875, reaching 2,230 mm (88 in) in 2026 and exceeding the previous record set in 1938.",
-"link": "https://en.wikipedia.org/wiki/Japan_Meteorological_Agency"
 },
 {
 "d": "2026-12-01",
