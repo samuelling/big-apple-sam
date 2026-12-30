@@ -611,6 +611,13 @@
 "items": [
 {
 "d": "2026-12-30",
+"cat": "environment",
+"topic": "",
+"text": "The European Union's regulation on deforestation takes effect for large and medium-sized companies, prohibiting trade in specified commodities sourced from land deforested after December 31, 2020.",
+"link": "https://en.wikipedia.org/wiki/European_Union"
+},
+{
+"d": "2026-12-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
