@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-29",
+"day": "2026-12-30",
 "history": [
 {
 "d": "2026-10-31",
@@ -541,6 +541,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-30",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -570,15 +579,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 90 visits in the past week.",
+"text": "megaZINE's website had 70 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -586,7 +595,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -601,22 +610,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-29",
-"cat": "business",
-"topic": "",
-"text": "The Philippine labor and employment department, announcing its jurisdiction over a dispute involving AirAsia Philippines, suspends the airline's planned layoff of 235 employees on January 1, 2027, as well as a labor strike by the pilots' union scheduled on December 31.",
-"link": "https://en.wikipedia.org/wiki/Philippines"
-},
-{
-"d": "2026-12-29",
+"d": "2026-12-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 90 visits in the past week.",
+"text": "megaZINE's website had 70 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -624,12 +626,19 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-29",
+"d": "2026-12-30",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-29",
+"cat": "business",
+"topic": "",
+"text": "The Philippine labor and employment department, announcing its jurisdiction over a dispute involving AirAsia Philippines, suspends the airline's planned layoff of 235 employees on January 1, 2027, as well as a labor strike by the pilots' union scheduled on December 31.",
+"link": "https://en.wikipedia.org/wiki/Philippines"
 },
 {
 "d": "2026-12-23",
