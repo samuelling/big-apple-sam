@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-30",
+"day": "2026-12-31",
 "history": [
 {
 "d": "2026-10-31",
@@ -550,6 +550,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2026-12-31",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -579,15 +588,15 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 70 visits in the past week.",
+"text": "megaZINE's website had 60 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -595,7 +604,7 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -610,22 +619,15 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-30",
-"cat": "environment",
-"topic": "",
-"text": "The European Union's regulation on deforestation takes effect for large and medium-sized companies, prohibiting trade in specified commodities sourced from land deforested after December 31, 2020.",
-"link": "https://en.wikipedia.org/wiki/European_Union"
-},
-{
-"d": "2026-12-30",
+"d": "2026-12-31",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 70 visits in the past week.",
+"text": "megaZINE's website had 60 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
@@ -633,12 +635,33 @@
 "link": "https://megazine.org/?go=megabirth"
 },
 {
-"d": "2026-12-30",
+"d": "2026-12-31",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-30",
+"cat": "culture",
+"topic": "2026–2027 El Niño event",
+"text": "The Rose Parade in Pasadena, California, United States, is postponed for the first time in its history due to bad weather.",
+"link": "https://en.wikipedia.org/wiki/Rose_Parade"
+},
+{
+"d": "2026-12-30",
+"cat": "business",
+"topic": "Energy crisis in Venezuela, Turkey–Venezuela relations",
+"text": "The Filiz Sultan barge carrying the first of two floating power plants from the Turkish Karpowership energy company arrives in Lake Maracaibo in Zulia, Venezuela, to help ease daily blackouts, including major nationwide events in 2019 and 2024. It will start supplying energy to the Venezuelan national grid in one week.",
+"link": "https://en.wikipedia.org/wiki/Barge"
+},
+{
+"d": "2026-12-30",
+"cat": "environment",
+"topic": "",
+"text": "The European Union's regulation on deforestation takes effect for large and medium-sized companies, prohibiting trade in specified commodities sourced from land deforested after December 31, 2020.",
+"link": "https://en.wikipedia.org/wiki/European_Union"
 },
 {
 "d": "2026-12-29",
@@ -772,27 +795,6 @@
 "topic": "2026–27 ISU Grand Prix of Figure Skating",
 "text": "In figure skating, American skater Ilia Malinin wins his fourth consecutive ISU Grand Prix Final men's singles title in Chongqing, China, with 298.23 points, equalling compatriot Nathan Chen's record of ten consecutive Grand Prix victories.",
 "link": "https://en.wikipedia.org/wiki/Figure_skating"
-},
-{
-"d": "2026-12-10",
-"cat": "culture",
-"topic": "The Game Awards 2026",
-"text": "The Game Awards takes place at the Peacock Theater in Los Angeles, California, United States, with Rockstar Games' Grand Theft Auto VI winning eight awards, including Game of the Year, from nine nominations.",
-"link": "https://en.wikipedia.org/wiki/The_Game_Awards"
-},
-{
-"d": "2026-12-10",
-"cat": "environment",
-"topic": "",
-"text": "The Brazilian state of Mato Grosso establishes the 45,000-hectare (170 sq mi) jaguar wildlife reserve in the Pantanal wetlands, connecting existing protected areas to form a 3.5-million-hectare wildlife corridor between Bolivia and Brazil.",
-"link": "https://en.wikipedia.org/wiki/Brazilian_state"
-},
-{
-"d": "2026-12-10",
-"cat": "sports",
-"topic": "World Chess Championship 2026",
-"text": "In chess, Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship with the score 7½-5½, becoming the 19th undisputed chess world champion.",
-"link": "https://en.wikipedia.org/wiki/Chess"
 },
 {
 "d": "2026-12-01",
