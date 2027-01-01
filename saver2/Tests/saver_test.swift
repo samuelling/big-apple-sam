@@ -63,10 +63,13 @@ func changed(_ a: NSBitmapImageRep?, _ b: NSBitmapImageRep?) -> Double {
     return n > 0 ? Double(d) / Double(n) : -1
 }
 let tmp = NSTemporaryDirectory() + "probe.png"
-var first = -1.0, moving = -1.0, last: NSBitmapImageRep?, report: [String] = ["\(Int(rect.width))x\(Int(rect.height))"]
+// A picture can take seconds on a busy virtual Mac, so what counts is when the screen was last seen dark, not when it was first seen lit.
+var first = -1.0, moving = -1.0, dark = 0.0, slowest = 0.0, last: NSBitmapImageRep?, report: [String] = ["\(Int(rect.width))x\(Int(rect.height))"]
 while since() < 25 && moving < 0 {
     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.15))
     let at = since(), now = shot(tmp)
+    slowest = max(slowest, since() - at)
+    if first < 0, lit(now) <= 0.03 { dark = at }
     if first < 0, lit(now) > 0.03 {
         first = at
         try? FileManager.default.removeItem(atPath: out.replacingOccurrences(of: ".png", with: "-first.png"))
@@ -84,7 +87,7 @@ if let wv = view.subviews.compactMap({ $0 as? WKWebView }).first {
         report.append(String(format: "page opened at %.1f s, read by %.1f s, valley grown by %.1f s", (v[0] - wall) / 1000, (v[0] + v[1] - wall) / 1000, (v[0] + v[2] - wall) / 1000))
     }
 }
-report.append(String(format: "something to see after %.1f s, moving by %.1f s", first, moving))
+report.append(String(format: "something to see after %.1f s, last dark at %.1f s, moving by %.1f s (taking a picture took up to %.1f s)", first, dark, moving, slowest))
 /// Runs a line of JavaScript in the page, which may be in the view or, for snapshots, in a window of its own.
 func ask(_ js: String) -> String {
     let web = view.subviews.compactMap({ $0 as? WKWebView }).first
