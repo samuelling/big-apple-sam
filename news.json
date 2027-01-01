@@ -1,6 +1,6 @@
 {
 "scene": {
-"day": "2026-12-31",
+"day": "2027-01-01",
 "history": [
 {
 "d": "2026-10-31",
@@ -559,6 +559,15 @@
 "posts": 3,
 "bytes": 1032375627,
 "lines": 5
+},
+{
+"d": "2027-01-01",
+"users": 6,
+"callers": 49,
+"files": 146,
+"posts": 3,
+"bytes": 1032375627,
+"lines": 5
 }
 ],
 "milestones": [],
@@ -588,23 +597,31 @@
 "link": "https://megazine.org/?issue=03"
 },
 {
-"d": "2026-12-31",
+"d": "2027-01-01",
+"cat": "local",
+"src": "zine",
+"topic": "megaZINE Issue 04",
+"text": "megaZINE Issue 04 is out: one sheet of paper folded into an 8-page mini-zine, with 20 pieces, including MEGAjam, LiveSkratch and GlassHouse.",
+"link": "https://megazine.org/?issue=04"
+},
+{
+"d": "2027-01-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 60 visits in the past week.",
+"text": "megaZINE's website had 62 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-31",
+"d": "2027-01-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 6 clicks.",
-"link": "https://megazine.org/?go=megabirth"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Gold Infinity & Hot Tastes, with 7 clicks.",
+"link": "https://megazine.org/?go=gold-infinity"
 },
 {
-"d": "2026-12-31",
+"d": "2027-01-01",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
@@ -619,35 +636,50 @@
 "portal": "https://en.wikipedia.org/wiki/Portal:Current_events",
 "items": [
 {
-"d": "2026-12-31",
-"cat": "business",
-"topic": "Economy of Bangladesh",
-"text": "Bangladesh Bank announces the liquidation of Padma Bank after roughly 89% of its loans defaulted, the first closure of a commercial bank in the country.",
-"link": "https://en.wikipedia.org/wiki/Bangladesh_Bank"
+"d": "2027-01-01",
+"cat": "environment",
+"topic": "Smoking in the United Kingdom",
+"text": "The Tobacco and Vapes Act 2026 enters into force in the United Kingdom, banning the sale of cigarettes and tobacco products to anyone born in 2009 or later.",
+"link": "https://en.wikipedia.org/wiki/Tobacco_and_Vapes_Act_2026"
 },
 {
-"d": "2026-12-31",
+"d": "2027-01-01",
+"cat": "local",
+"src": "zine",
+"topic": "megaZINE Issue 04",
+"text": "megaZINE Issue 04 is out: one sheet of paper folded into an 8-page mini-zine, with 20 pieces, including MEGAjam, LiveSkratch and GlassHouse.",
+"link": "https://megazine.org/?issue=04"
+},
+{
+"d": "2027-01-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE readership",
-"text": "megaZINE's website had 60 visits in the past week.",
+"text": "megaZINE's website had 62 visits in the past week.",
 "link": "https://megazine.org/"
 },
 {
-"d": "2026-12-31",
+"d": "2027-01-01",
 "cat": "local",
 "src": "zine",
 "topic": "megaZINE's most popular piece",
-"text": "The most-clicked piece in megaZINE over the past two weeks is MEGAbirth, with 6 clicks.",
-"link": "https://megazine.org/?go=megabirth"
+"text": "The most-clicked piece in megaZINE over the past two weeks is Gold Infinity & Hot Tastes, with 7 clicks.",
+"link": "https://megazine.org/?go=gold-infinity"
 },
 {
-"d": "2026-12-31",
+"d": "2027-01-01",
 "cat": "local",
 "src": "bbs",
 "topic": "MEGAzine BBS",
 "text": "The MEGAzine BBS has had 49 callers so far. It has 6 users, 146 files (1.0 GB) in its file areas and 5 phone lines; when they're all busy, callers get a busy signal.",
 "link": "https://linglab.org/bbs/"
+},
+{
+"d": "2026-12-31",
+"cat": "business",
+"topic": "Economy of Bangladesh",
+"text": "Bangladesh Bank announces the liquidation of Padma Bank after roughly 89% of its loans defaulted, the first closure of a commercial bank in the country.",
+"link": "https://en.wikipedia.org/wiki/Bangladesh_Bank"
 },
 {
 "d": "2026-12-30",
@@ -788,13 +820,6 @@
 "topic": "",
 "text": "In college football, Ohio State Buckeyes wide receiver Jeremiah Smith wins the 2026 Heisman Trophy.",
 "link": "https://en.wikipedia.org/wiki/College_football"
-},
-{
-"d": "2026-12-11",
-"cat": "sports",
-"topic": "2026–27 ISU Grand Prix of Figure Skating",
-"text": "In figure skating, American skater Ilia Malinin wins his fourth consecutive ISU Grand Prix Final men's singles title in Chongqing, China, with 298.23 points, equalling compatriot Nathan Chen's record of ten consecutive Grand Prix victories.",
-"link": "https://en.wikipedia.org/wiki/Figure_skating"
 },
 {
 "d": "2026-12-01",
