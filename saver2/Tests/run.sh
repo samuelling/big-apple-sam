@@ -29,6 +29,17 @@ run skyline 24 '{"valley":"#5.neon.steady.1930","people":false}' || bad=1
 run ega 9 '{"valley":"#5.neon.steady.1850","gfx":"ega"}' || bad=1
 run 1990-snapshot 36 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot || { echo "::error::the fallback draws nothing on macOS $os"; bad=1; }
 run 1990-watched 30 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
+# Going black once is no reason to stay with snapshots: it starts out smooth again. After three times in a row it is.
+if [ "${os%%.*}" -ge 26 ]; then
+  black() { defaults -currentHost read $id snapshotFallbackCount 2>/dev/null || echo 0; }
+  echo "gone black $(black) time(s) so far"; defaults -currentHost write $id snapshotFallbackOS -string "$(swift -e 'import Foundation; print(ProcessInfo.processInfo.operatingSystemVersionString)')"
+  defaults -currentHost write $id snapshotFallbackCount -int 1
+  run after-one 9 '{}' || bad=1
+  grep -q "snapshots shown" "$T/said" && ! grep -q "watchdog" "$T/said" && { echo "::error::gave up on the smooth way after one bad time"; bad=1; }
+  defaults -currentHost write $id snapshotFallbackCount -int 3
+  run after-three 9 '{}' || bad=1
+  grep -q "snapshots shown" "$T/said" || { echo "::error::tried the smooth way again after three bad times"; bad=1; }
+fi
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
 defaults -currentHost read $id 2>/dev/null | grep -v state | head -20
 grep -q . "$T/late" 2>/dev/null && { echo "::error::slow to show something: $(cat "$T/late")"; bad=1; }
