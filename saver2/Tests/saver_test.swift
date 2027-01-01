@@ -106,6 +106,7 @@ if let d = ask("JSON.stringify(BAS2_TIMES.run)").data(using: .utf8), let v = (tr
    let f = v["f"], let s = v["s"], let w = v["w"], let own = v["own"], let asked = v["asked"] {
     report.append(s > 0 ? String(format: "%.0f frames a second while the camera moved (%.0f of them, the longest wait %.0f ms)", f / s, f, w * 1000) : "the camera didn't move")
     report.append(String(format: "WebKit gave it %.0f frames, and %.0f had to be asked for", own, asked))
+    if ask("reduce ? 'yes' : 'no'") == "yes" { report.append("this Mac asks for less movement") }
 }
 if view.responds(to: NSSelectorFromString("fellBack")), view.value(forKey: "fellBack") as? Bool == true { report.append("the watchdog moved it to snapshots") }
 if let n = view.value(forKey: "framesShown") as? Int, n > 0, let ms = view.value(forKey: "snapMillis") as? Double {

@@ -22,11 +22,12 @@ echo "remembered: $(defaults -currentHost read $id state0 2>&1 | sed -E 's/"i":"
 seed() { sed -E 's/.*"s":([0-9]+).*/\1/' "$1"; }
 defaults -currentHost read $id state0 > "$T/b" 2>/dev/null
 [ "$(seed "$T/a")" = "$(seed "$T/b")" ] || { echo "::error::it did not go on in the same valley"; bad=1; }
-run 1990 26 '{"valley":"#5.neon.steady.1990"}' || bad=1
-run tide-svga 26 '{"valley":"#5.tide.steady.2115","gfx":"svga"}' || bad=1
+# GitHub's Macs ask for less movement, and then the camera cuts instead of flying. "motion" makes it fly anyway.
+run 1990 36 '{"valley":"#5.neon.steady.1990","motion":true}' || bad=1
+run tide-svga 36 '{"valley":"#5.tide.steady.2115","gfx":"svga","motion":true}' || bad=1
 run skyline 24 '{"valley":"#5.neon.steady.1930","people":false}' || bad=1
 run ega 9 '{"valley":"#5.neon.steady.1850","gfx":"ega"}' || bad=1
-run 1990-snapshot 26 '{"valley":"#5.neon.steady.1990"}' snapshot || { echo "::error::the fallback draws nothing on macOS $os"; bad=1; }
+run 1990-snapshot 36 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot || { echo "::error::the fallback draws nothing on macOS $os"; bad=1; }
 run 1990-watched 30 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
 defaults -currentHost read $id 2>/dev/null | grep -v state | head -20
