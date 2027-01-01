@@ -1,0 +1,29 @@
+name: Try the Big Apple Sam 2 options in System Settings
+on:
+  push:
+    branches: [saver2]
+permissions:
+  contents: read
+jobs:
+  settings:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        working-directory: saver2
+        run: |
+          brew install xcodegen > /dev/null 2>&1; xcodegen generate
+          xcodebuild -project BigAppleSam2.xcodeproj -target BigAppleSam2 -configuration Release SYMROOT="$PWD/build" SWIFT_ACTIVE_COMPILATION_CONDITIONS=TALK build | tail -n 3
+      - name: Go through System Settings
+        working-directory: saver2
+        run: bash Tests/settings.sh "build/Release/Big Apple Sam 2.saver" "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settings-${{ matrix.os }}
+          path: ${{ runner.temp }}/shots

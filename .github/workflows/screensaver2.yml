@@ -8,7 +8,7 @@ name: Build the Big Apple Sam 2 screen saver
 
 on:
   push:
-    branches: [main, saver2]
+    branches: [main]
     paths: ["saver2/**", ".github/workflows/screensaver2.yml"]
   workflow_dispatch:
 
