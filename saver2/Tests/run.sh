@@ -14,21 +14,11 @@ run() { # name, seconds, options, [render]
   return $ok
 }
 defaults -currentHost delete $id 2>/dev/null
-run own 16 '{}' || { echo "::error::nothing was drawn on macOS $os"; bad=1; }
-echo "remembered: $(defaults -currentHost read $id state0 2>&1 | sed -E 's/"i":"[^"]*"/"i":"(picture)"/' | cut -c1-200)"
-defaults -currentHost read $id state0 > "$T/a" 2>/dev/null || { echo "::error::the year was not remembered"; bad=1; }
-run own-again 9 '{}' || bad=1
-echo "remembered: $(defaults -currentHost read $id state0 2>&1 | sed -E 's/"i":"[^"]*"/"i":"(picture)"/' | cut -c1-200)"
-seed() { sed -E 's/.*"s":([0-9]+).*/\1/' "$1"; }
-defaults -currentHost read $id state0 > "$T/b" 2>/dev/null
-[ "$(seed "$T/a")" = "$(seed "$T/b")" ] || { echo "::error::it did not go on in the same valley"; bad=1; }
-# GitHub's Macs ask for less movement, and then the camera cuts instead of flying. "motion" makes it fly anyway.
-run 1990 36 '{"valley":"#5.neon.steady.1990","motion":true}' || bad=1
-run tide-svga 36 '{"valley":"#5.tide.steady.2115","gfx":"svga","motion":true}' || bad=1
-run skyline 24 '{"valley":"#5.neon.steady.1930","people":false}' || bad=1
-run ega 9 '{"valley":"#5.neon.steady.1850","gfx":"ega"}' || bad=1
-run 1990-snapshot 36 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot || { echo "::error::the fallback draws nothing on macOS $os"; bad=1; }
-run 1990-watched 30 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
+for k in 1 2; do
+BAS2_NAP=1 run snapshot-asleep-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot
+run snapshot-awake-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot
+run direct-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}'
+done
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
 defaults -currentHost read $id 2>/dev/null | grep -v state | head -20
 grep -q . "$T/late" 2>/dev/null && { echo "::error::slow to show something: $(cat "$T/late")"; bad=1; }

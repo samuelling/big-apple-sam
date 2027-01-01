@@ -416,6 +416,14 @@ final class BigAppleSam2View: ScreenSaverView {
         stillUp = true
     }
 
+    /// Switches off things in WebKit that have no public name, if this macOS has them.
+    private static func turnOff(_ setters: [String], in o: NSObject) {
+        typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
+        for sel in setters.map(NSSelectorFromString) where o.responds(to: sel) {
+            unsafeBitCast(o.method(for: sel), to: Setter.self)(o, sel, false)
+        }
+    }
+
     private func loadPage() {
         display = {
             guard let screen = window?.screen else { return 0 }
@@ -447,6 +455,10 @@ final class BigAppleSam2View: ScreenSaverView {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent() // what matters is kept in the defaults
         config.mediaTypesRequiringUserActionForPlayback = .all
+        // WebKit puts a page it takes for hidden half to sleep: it still draws when asked, but much more slowly.
+        if ProcessInfo.processInfo.environment["BAS2_NAP"] == nil {
+            BigAppleSam2View.turnOff(["_setPageVisibilityBasedProcessSuppressionEnabled:", "_setHiddenPageDOMTimerThrottlingEnabled:"], in: config.preferences)
+        }
         config.userContentController.addUserScript(
             WKUserScript(source: "window.BAS2_SAVER=\(json);" + BigAppleSam2View.seeThroughScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.userContentController.addUserScript(
@@ -459,11 +471,7 @@ final class BigAppleSam2View: ScreenSaverView {
         let plan = renderPlan
         if plan.noOcclusion {
             // Keep WebKit from deciding the screen saver's window is covered up and blanking the page.
-            let sel = NSSelectorFromString("_setWindowOcclusionDetectionEnabled:")
-            if wv.responds(to: sel) {
-                typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
-                unsafeBitCast(wv.method(for: sel), to: Setter.self)(wv, sel, false)
-            }
+            BigAppleSam2View.turnOff(["_setWindowOcclusionDetectionEnabled:"], in: wv)
         }
         if plan.snapshot {
             hostWindow = makeHostWindow(wv, size: size)
