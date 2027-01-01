@@ -4,7 +4,7 @@ set -u
 saver=$1; out=$2; os=$(sw_vers -productVersion); cd "$(dirname "$0")"; bad=0
 id=com.samuelling.BigAppleSam2
 T=$(mktemp -d); mkdir -p "$out"
-swiftc -O ../../saver/Tests/saver_test.swift -framework ScreenSaver -o "$T/saver_test" || exit 1
+swiftc -O saver_test.swift -framework ScreenSaver -o "$T/saver_test" || exit 1
 swiftc -O sheet_test.swift -framework ScreenSaver -o "$T/sheet_test" || exit 1
 saver=$(cd .. && cd "$(dirname "$saver")" && pwd)/$(basename "$saver")
 run() { # name, seconds, options, [render]
@@ -12,19 +12,20 @@ run() { # name, seconds, options, [render]
   BAS2_OPTIONS="$3" "$T/saver_test" "$saver" "$out/$os-$1.png" "$2"
 }
 defaults -currentHost delete $id 2>/dev/null
-run own 12 '{}' || { echo "::error::nothing was drawn on macOS $os"; bad=1; }
-echo "remembered: $(defaults -currentHost read $id state0 2>&1 | cut -c1-160)"
+run own 16 '{}' || { echo "::error::nothing was drawn on macOS $os"; bad=1; }
+echo "remembered: $(defaults -currentHost read $id state0 2>&1 | sed -E 's/"i":"[^"]*"/"i":"(picture)"/' | cut -c1-200)"
 defaults -currentHost read $id state0 > "$T/a" 2>/dev/null || { echo "::error::the year was not remembered"; bad=1; }
-run own-again 8 '{}' || bad=1
-echo "remembered: $(defaults -currentHost read $id state0 2>&1 | cut -c1-160)"
+run own-again 9 '{}' || bad=1
+echo "remembered: $(defaults -currentHost read $id state0 2>&1 | sed -E 's/"i":"[^"]*"/"i":"(picture)"/' | cut -c1-200)"
 seed() { sed -E 's/.*"s":([0-9]+).*/\1/' "$1"; }
 defaults -currentHost read $id state0 > "$T/b" 2>/dev/null
 [ "$(seed "$T/a")" = "$(seed "$T/b")" ] || { echo "::error::it did not go on in the same valley"; bad=1; }
 run 1990 26 '{"valley":"#5.neon.steady.1990"}' || bad=1
 run tide-svga 26 '{"valley":"#5.tide.steady.2115","gfx":"svga"}' || bad=1
-run ega 8 '{"valley":"#5.neon.steady.1850","gfx":"ega"}' || bad=1
+run skyline 24 '{"valley":"#5.neon.steady.1930","people":false}' || bad=1
+run ega 9 '{"valley":"#5.neon.steady.1850","gfx":"ega"}' || bad=1
 run 1990-snapshot 26 '{"valley":"#5.neon.steady.1990"}' snapshot || { echo "::error::the fallback draws nothing on macOS $os"; bad=1; }
-run 1990-watched 14 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
+run 1990-watched 30 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
 defaults -currentHost read $id 2>/dev/null | grep -v state | head -20
 exit $bad

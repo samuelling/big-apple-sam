@@ -9837,7 +9837,7 @@ function syncPal(t,quiet){framePal(t);if(!PALNEW)return;PALNEW=0;PICC.clear();AR
 function pickCard(k,quiet){if(!CARDS[k])return;const go=()=>{setCard(k);store('gfx',k);cardMarks()};if(quiet||reduce){go();return}document.body.classList.add('sw');setTimeout(()=>{go();setTimeout(()=>document.body.classList.remove('sw'),110)},60)}
 const cardMarks=()=>document.querySelectorAll('[data-card]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',b.dataset.card===CARD.k?'true':'false')});
 /* hand the finished picture to the screen */
-function showLow(){const im=loX.getImageData(0,0,VW,VH);const m=v=>((Math.round(v)%4)+4)%4;dipData(new Uint32Array(im.data.buffer),VW,VH,m(cam.x*cam.s),m(cam.y*cam.s));scrX.putImageData(im,0,0)}
+function showLow(){const im=loX.getImageData(0,0,VW,VH);const m=v=>((Math.round(v)%4)+4)%4;const D=new Uint32Array(im.data.buffer);dipData(D,VW,VH,m(cam.x*cam.s),m(cam.y*cam.s));if(SAVER)saverDots(D,NOW);scrX.putImageData(im,0,0)}
 
 /* ============================================================
    The windows and the papers, on an old card.
@@ -10787,7 +10787,7 @@ function ensureBuf(t,now,f8){const z=LOW?cam.s*3:cam.s/DPR,want=z>=9?3:z>=5?2:1,
 function drawScene(t,now){frameN++;if(LOW)syncPal(t);ctx.imageSmoothingEnabled=false;const f8=Math.floor(now*9);refreshLive(t);R2=R2ov;FAR=true;drawSky(now,t);drawRidge(t,now);drawAir(t,now);
   if(!isNear())outdoors(t,now,f8);else if(ensureBuf(t,now,f8))ctx.drawImage(bufCv,0,0,BW*S,BH*S,(BX-cam.x)*cam.s,(BY-cam.y)*cam.s,BW*cam.s,BH*cam.s);
   R2=R2ov;FAR=true;const dk=dimK();if(dk>0){const gy=(SHORE-cam.y)*cam.s;ctx.globalAlpha=.82*dk;ctx.fillStyle='#04050c';ctx.fillRect(0,0,VW,Math.max(0,gy));ctx.globalAlpha=1}
-  drawForest(2,t,now);drawSea(now,t);if(seaAt(t)<-4)drawTraffic(t,now);drawFx(now,t);drawWeather(t,now);if(SAVER)saverFade(now);if(LOW)showLow()}
+  drawForest(2,t,now);drawSea(now,t);if(seaAt(t)<-4)drawTraffic(t,now);drawFx(now,t);drawWeather(t,now);if(SAVER&&!LOW)saverFade(now);if(LOW)showLow()}
 /* ---------- what is under the pointer ---------- */
 function pick(sx,sy){const x=cam.x+sx/cam.s;let y=cam.y+sy/cam.s;const t=T,far=!isNear();for(const r of[0,1]){if(r)y+=HILL;for(const b of G.B){if(!b||b.row!==r||b.y0>t||b.y1<=t||!far&&CUT.has(b.id))continue;const v=floorsAt(b,t);if(x<b.x-2||x>b.x+b.w+2||y<-v*CH-(v<4?12:4)||y>1)continue;const f=clamp(Math.floor(-y/CH),0,v-1),c=clamp(Math.floor((x-b.x-SIDEW(b.cw))/CW),0,b.cw-1),q=cellsOf(b)[f*b.cw+c];
       if(!far&&q&&q.u._life){let best=null,bd=7;for(const k in q.u._life){const s=q.u._life[k];if(s.f!==f||!s.p)continue;const d=Math.abs(b.x+SIDEW(b.cw)+s.x-x);if(d<bd&&y>-(f+1)*CH+4){bd=d;best=s.p}}if(best&&bd<4)return{k:'person',p:best,b,u:q.u}}
@@ -10810,7 +10810,7 @@ const WAITING=[],after=(sec,f)=>{WAITING.push([NOW+sec,f])};
 function runWaiting(){if(!WAITING.length)return;const due=WAITING.filter(w=>NOW>=w[0]);if(!due.length)return;for(const w of due)WAITING.splice(WAITING.indexOf(w),1);for(const w of due)w[1]()}
 let SPD=.3,PAUSE=false,READING=false,GROWING=null,NEXT=null,WSEED=5,WPATH='',WPACE='';
 /* the history is worked out a few years at a time, so the page never freezes */
-function grow(seed,cyc,prev,opt,onYear,done,budget=26){let stop=false;const W=newWorld(seed,cyc,prev,opt);const it=annals(W),later=SAVER?f=>after(0,f):setTimeout;if(SAVER)budget=budget>12?160:5;const step=()=>{if(stop)return;const a=performance.now();let z;do{z=it.next()}while(!z.done&&performance.now()-a<budget);if(z.done){W.ET=W.E.filter(Boolean).map(e=>e.id).sort((p,q)=>W.E[p].t-W.E[q].t);done(W);return}if(onYear)onYear(W,z.value);later(step,budget>12?0:24)};later(step,10);return{stop(){stop=true}}}
+function grow(seed,cyc,prev,opt,onYear,done,budget=26){let stop=false;const W=newWorld(seed,cyc,prev,opt);const it=annals(W),later=SAVER?f=>after(0,f):setTimeout;if(SAVER)budget=budget>12?400:5;const step=()=>{if(stop)return;const a=performance.now();let z;do{z=it.next()}while(!z.done&&performance.now()-a<budget);if(z.done){W.ET=W.E.filter(Boolean).map(e=>e.id).sort((p,q)=>W.E[p].t-W.E[q].t);done(W);return}if(onYear)onYear(W,z.value);later(step,budget>12?0:24)};later(step,10);return{stop(){stop=true}}}
 function showLoad(W,y,before){$('ldy').textContent=Math.floor(y||W.EB[0]);$('ldb').style.width=Math.round(clamp((y-W.EB[1])/(W.EB[8]-W.EB[1]),0,1)*100)+'%';$('ldt').textContent=`${before?'The valley before this one · ':''}${ERANAME[eraK(W,y||W.EB[0])]}${W.P.length>40?` · ${W.P.length.toLocaleString('en-US')} lives so far`:''}`}
 /* put a finished valley on the screen */
 function enter_(W,t){G=W;T=t;WSEED=W.seed;WPATH=W.path;WPACE=W.pace;makeSky(W.seed);FXS=[];liveAt=-1e9;extAt=-1e9;CCOL.clear();LOOKS.clear();ARTC.clear();bufF=-1;bufBox=null;seekEvents(t);DIR.reset();tlDirty=1}
@@ -10975,7 +10975,7 @@ function hands(){const c=$('c'),P=new Map();let moved=0,pd=0,t0=0;const pt=ev=>(
 let hov=null,hovAt=0,pokeT=0;function poke(){pokeT=NOW;document.body.classList.remove('idle')}
 /* one frame, and the loop that asks for them */
 let lastF=0,FRAMES=0;
-function frame_(ms){const now=ms/1000,dt=clamp(now-lastF,0,.1);if(SAVER&&now-lastF<.024)return;lastF=NOW=now;FRAMES++;runWaiting();if(!G)return;tick(now,dt);seasonStep(dt,T);DIR.step();unsnap();stepCam(dt,T);snapCam();drawScene(T,now);capStep();if(SAVER){saverStep();return}drawHud(now);soundStep(now);
+function frame_(ms){const now=ms/1000+saverOff,dt=clamp(now-lastF,0,.1);if(SAVER&&Math.abs(now-lastF)<.024)return;lastF=NOW=now;FRAMES++;const off=saverOff;runWaiting();if(!G||off!==saverOff)return;tick(now,dt);seasonStep(dt,T);DIR.step();unsnap();stepCam(dt,T);snapCam();drawScene(T,now);capStep();if(SAVER){saverStep();return}drawHud(now);soundStep(now);
   if(hov&&now-hovAt>.08){hovAt=now;const z=hitAt(hov.x,hov.y);scr.classList.toggle('hit',!!z)}if(now-pokeT>14&&DIR.on&&!READING&&$('dlg').hidden&&document.hasFocus())document.body.classList.add('idle')}
 function run_(){const loop=ms=>{requestAnimationFrame(loop);frame_(ms)};requestAnimationFrame(loop)}
 function start(){scr=cv=$('c');scrX=ctx=cv.getContext('2d');bufCv=document.createElement('canvas');resize();if(SAVER){saverStart();return}const q=new URLSearchParams(location.search),cd=q.get('card')||store('gfx'),ck=CARDS[cd]?cd:'vga';if(ck!=='svga')setCard(ck);cardMarks();addEventListener('resize',()=>{resize();if(LOW){skinOn();tlDirty=1}});hands();readerEvents();const h=readHash(),l=last_(h),at=sess('at');if(h&&l)h.prev=l.prev;if(h&&at&&at.h===location.hash&&at.t)h.t=at.t;MARG=store('marg')===0?0:1;$('cMarg').checked=!!MARG;const sp=store('spd');if(sp)setSpeed(sp);
@@ -10997,8 +10997,14 @@ const HOME={seed:5,path:'neon',pace:'steady'};
      state     what BAS2_STATE said last time
    There is no window, no pointer, no sound and no network here, and nothing waits for the browser's timers (see after()): the
    Mac calls BAS2_TICK 30 times a second. Fades are drawn in the picture, because CSS ones can stop too.
+
+   Growing the valley takes a second or two. Rather than wait in the dark, an old card starts with the last picture of the whole
+   valley from last time, and goes on from exactly there: the same year, season, stars and lights. That picture is part of
+   what BAS2_STATE gives (`i`), with the clock it was taken at (`n`).
    ============================================================ */
-let saverT0=-1,saverY='',saverV='',saverU='';
+let saverT0=-1,saverY='',saverV='',saverU='',saverOff=0,saverPic=null,saverPicAt=-1e9;
+/* the whole valley, and nothing else going on */
+const saverWide=()=>!fly&&(LOW?cam.s<=.26:cam.s/DPR<1.35);
 function saverStart(){const S=SAVER,k=S.display|0;document.body.classList.add('saver');setCard(CARDS[S.gfx]?S.gfx:'vga');SPD=[.04,.3,1.5,8].includes(+S.speed)?+S.speed:.3;addEventListener('resize',()=>{resize();if(LOW)skinOn()});
   saverV=String(S.valley||'').trim();saverU=PATHS[S.future]?S.future:'';const h=saverV?readHash(saverV.includes('#')?saverV.slice(saverV.indexOf('#')):'#'+saverV):null;
   let st=S.state;if(typeof st==='string')try{st=JSON.parse(st)}catch(e){st=null}
@@ -11007,11 +11013,18 @@ function saverStart(){const S=SAVER,k=S.display|0;document.body.classList.add('s
   else o={seed:1+Math.floor(Math.random()*999998),path:saverU,pace:'',t:null};
   const yr=document.createElement('div');yr.id='yr';yr.hidden=!S.year;document.body.appendChild(yr);
   window.BAS2_TICK=()=>{frame_(performance.now());return FRAMES};
-  window.BAS2_STATE=()=>G?JSON.stringify({s:G.seed,f:G.path,p:G.pace,t:Math.round(T*100)/100,c:G.cyc,b:G.prev||undefined,v:saverV,u:saverU}):'';
-  begin(o.seed,o,o.t);run_()}
-/* up out of the black, when there is something to see */
-function saverFade(now){if(saverT0<0)saverT0=now;const q=(now-saverT0)/1.6;if(q>=1)return;ctx.globalAlpha=1-smooth(q);ctx.fillStyle='#000000';ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
-function saverStep(){if(!SAVER.year)return;const s=`${Math.floor(T)}<small>${ERANAME[eraK(G,T)]}</small>`;if(s!==saverY)$('yr').innerHTML=saverY=s}
+  window.BAS2_STATE=()=>{if(!G)return'';if(LOW&&!S.preview&&NOW-saverPicAt>9&&saverT0<NOW-2&&saverWide()&&!FXS.some(f=>f.k!=='pop')){saverPicAt=NOW;try{saverPic={i:scr.toDataURL('image/png'),n:Math.round(NOW*100)/100,z:SEAP}}catch(e){}}
+    return JSON.stringify({s:G.seed,f:G.path,p:G.pace,t:Math.round(T*100)/100,c:G.cyc,b:G.prev||undefined,v:saverV,u:saverU,z:Math.round((LOW&&saverPic&&saverPic.z||SEAP)*1000)/1000,...(LOW&&saverPic?{i:saverPic.i,n:saverPic.n,w:VW,h:VH,g:CARD.k,y:saverLabel()}:{})})};
+  /* the last picture, while there is nothing new to see */
+  let shown=0;if(LOW&&st&&o.seed===st.s&&st.i&&st.w===VW&&st.h===VH&&st.g===CARD.k){const im=new Image();im.onload=()=>{if(!G){scrX.drawImage(im,0,0);shown=1;if(S.year&&st.y)yr.innerHTML=saverY=st.y}};im.src=st.i;saverPic={i:st.i,n:st.n,z:st.z}}
+  if(st&&st.z>=0&&st.z<1)SEAP=st.z;
+  begin(o.seed,o,o.t,()=>{if(shown){saverT0=-99;/* and now it moves */saverOff=st.n-performance.now()/1000;NOW=lastF=st.n-.033;DIR.hold=NOW+16;DIR.last=NOW-3}});run_()}
+/* up out of the black, when there is something to see: as a fade, or on the old cards dot by dot */
+function saverFade(now){if(saverT0===-1)saverT0=now;const q=(now-saverT0)/1.6;if(q>=1)return;ctx.globalAlpha=1-smooth(q);ctx.fillStyle='#000000';ctx.fillRect(0,0,VW,VH);ctx.globalAlpha=1}
+function saverDots(D,now){if(saverT0===-1)saverT0=now;const q=(now-saverT0)/1.1*17;if(q>=17)return;const k=few()?PAL32[0]:0xff000000;for(let y=0,i=0;y<VH;y++){const r=(y&3)<<2;for(let x=0;x<VW;x++,i++)if(D44[r|(x&3)]>=q)D[i]=k}}
+/* the year, while the whole valley is in view; the captions have their own */
+const saverLabel=()=>`${Math.floor(T)}<small>${ERANAME[eraK(G,T)]}</small>`;
+function saverStep(){if(!SAVER.year)return;const s=(LOW?cam.s<=.5:cam.s/DPR<1.35)?saverLabel():'';if(s!==saverY)$('yr').innerHTML=saverY=s}
 
 if(typeof document!=='undefined')start();
 
