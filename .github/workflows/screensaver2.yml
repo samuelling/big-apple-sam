@@ -1,0 +1,143 @@
+name: Build the Big Apple Sam 2 screen saver
+
+# The Mac screen saver of samuelling/bigapplesam2. It is built here because this is where the signing keys are
+# (see SIGNING.md). saver2/index.html is a copy of that repo's index.html: to bring the screen saver up to date,
+# copy the new page over it and push.
+#
+# Builds on any other branch are tested but not signed.
+
+on:
+  push:
+    branches: [main, saver2]
+    paths: ["saver2/**", ".github/workflows/screensaver2.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    env:
+      MAC_SIGNING: ${{ secrets.MACOS_CERT_P12 != '' && secrets.NOTARY_KEY_P8 != '' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build universal .saver
+        working-directory: saver2
+        run: |
+          xcodegen generate
+          xcodebuild -project BigAppleSam2.xcodeproj -target BigAppleSam2 -configuration Release \
+            SYMROOT="$PWD/build" ONLY_ACTIVE_ARCH=NO MARKETING_VERSION="1.0.${{ github.run_number }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" build | tail -n 40
+          lipo -info "build/Release/Big Apple Sam 2.saver/Contents/MacOS/Big Apple Sam 2"
+          cmp index.html "build/Release/Big Apple Sam 2.saver/Contents/Resources/index.html"
+          plutil -p "build/Release/Big Apple Sam 2.saver/Contents/Info.plist"
+
+      - name: Test that it draws the valley, goes in, and remembers the year
+        working-directory: saver2
+        run: bash Tests/run.sh "build/Release/Big Apple Sam 2.saver" "$RUNNER_TEMP/shots"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saver2-test-mac
+          path: ${{ runner.temp }}/shots
+
+      - name: Import Developer ID certificate
+        if: env.MAC_SIGNING == 'true'
+        env:
+          CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+        run: |
+          KC="$RUNNER_TEMP/signing.keychain-db"; KCPW="$(uuidgen)"
+          security create-keychain -p "$KCPW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KCPW" "$KC"
+          echo "$CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KC" -P "$CERT_PASSWORD" -T /usr/bin/codesign
+          rm -f "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KCPW" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          ID=$(security find-identity -v -p codesigning "$KC" | awk '/Developer ID Application/ {print $2; exit}')
+          if [ -z "$ID" ]; then echo "::error::No 'Developer ID Application' identity in MACOS_CERT_P12"; exit 1; fi
+          echo "SIGN_ID=$ID" >> "$GITHUB_ENV"
+          echo "KC=$KC" >> "$GITHUB_ENV"
+
+      - name: Sign, notarize and staple the .saver
+        if: env.MAC_SIGNING == 'true'
+        working-directory: saver2/build/Release
+        env:
+          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          printf '%s\n' "$NOTARY_KEY_P8" > "$RUNNER_TEMP/notary.p8"
+          notarize() {
+            xcrun notarytool submit "$1" --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" \
+              --issuer "$NOTARY_ISSUER_ID" --wait --timeout 30m --output-format json > "$RUNNER_TEMP/notary.json" || true
+            cat "$RUNNER_TEMP/notary.json"; echo
+            if [ "$(jq -r .status "$RUNNER_TEMP/notary.json")" != "Accepted" ]; then
+              SUB=$(jq -r .id "$RUNNER_TEMP/notary.json")
+              [ -n "$SUB" ] && [ "$SUB" != "null" ] && xcrun notarytool log "$SUB" --key "$RUNNER_TEMP/notary.p8" \
+                --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID"
+              echo "::error::Notarization of $1 failed"; exit 1
+            fi
+          }
+          codesign --force --timestamp --options runtime --keychain "$KC" --sign "$SIGN_ID" "Big Apple Sam 2.saver"
+          codesign --verify --strict --verbose=2 "Big Apple Sam 2.saver"
+          ditto -c -k --keepParent "Big Apple Sam 2.saver" "$RUNNER_TEMP/saver.zip"
+          notarize "$RUNNER_TEMP/saver.zip"
+          for k in 1 2 3 4; do xcrun stapler staple "Big Apple Sam 2.saver" && break; [ $k = 4 ] && exit 1; echo "Stapling failed, retrying in 20s"; sleep 20; done
+          for k in 1 2 3 4; do xcrun stapler validate "Big Apple Sam 2.saver" && break; [ $k = 4 ] && exit 1; sleep 20; done
+
+      - name: Package (.dmg and .zip)
+        run: |
+          mkdir -p dmg && cp -R "saver2/build/Release/Big Apple Sam 2.saver" dmg/
+          hdiutil create -volname "Big Apple Sam 2" -srcfolder dmg -ov -format UDZO Big-Apple-Sam-2-Mac.dmg
+          ditto -c -k --sequesterRsrc --keepParent "saver2/build/Release/Big Apple Sam 2.saver" Big-Apple-Sam-2-saver.zip
+
+      - name: Sign, notarize and staple the .dmg
+        if: env.MAC_SIGNING == 'true'
+        env:
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          codesign --force --timestamp --keychain "$KC" --sign "$SIGN_ID" Big-Apple-Sam-2-Mac.dmg
+          xcrun notarytool submit Big-Apple-Sam-2-Mac.dmg --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" \
+            --issuer "$NOTARY_ISSUER_ID" --wait --timeout 30m
+          for k in 1 2 3 4; do xcrun stapler staple Big-Apple-Sam-2-Mac.dmg && break; [ $k = 4 ] && exit 1; echo "Stapling failed, retrying in 20s"; sleep 20; done
+          spctl -a -vvv -t open --context context:primary-signature Big-Apple-Sam-2-Mac.dmg
+
+      - name: Clean up signing material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/notary.p8"
+          [ -n "${KC:-}" ] && security delete-keychain "$KC" || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac2
+          path: |
+            Big-Apple-Sam-2-Mac.dmg
+            Big-Apple-Sam-2-saver.zip
+
+  mac-newest:
+    # The same test on macOS 26, where web views in screen savers started going blank.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        working-directory: saver2
+        run: |
+          sw_vers
+          brew install xcodegen && xcodegen generate
+          xcodebuild -project BigAppleSam2.xcodeproj -target BigAppleSam2 -configuration Release SYMROOT="$PWD/build" build | tail -n 5
+          bash Tests/run.sh "build/Release/Big Apple Sam 2.saver" "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: saver2-test-mac-newest
+          path: ${{ runner.temp }}/shots
