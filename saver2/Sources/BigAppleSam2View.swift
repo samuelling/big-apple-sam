@@ -120,7 +120,9 @@ final class BigAppleSam2View: ScreenSaverView {
 
     override init?(frame: NSRect, isPreview: Bool) {
         super.init(frame: frame, isPreview: isPreview)
-        animationTimeInterval = 1.0 / 30.0
+        // The page draws 30 frames a second by itself, and 60 while the camera moves, so a zoom is smooth even when
+        // WebKit gives it no frames of its own and every one has to be asked for from here.
+        animationTimeInterval = 1.0 / 60.0
         wantsLayer = true
         layer?.backgroundColor = NSColor.black.cgColor
         layer?.addSublayer(imageLayer)

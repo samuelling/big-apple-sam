@@ -85,11 +85,28 @@ if let wv = view.subviews.compactMap({ $0 as? WKWebView }).first {
     }
 }
 report.append(String(format: "something to see after %.1f s, moving by %.1f s", first, moving))
+/// Runs a line of JavaScript in the page, which may be in the view or, for snapshots, in a window of its own.
+func ask(_ js: String) -> String {
+    let web = view.subviews.compactMap({ $0 as? WKWebView }).first
+        ?? app.windows.compactMap({ w in (w.contentView as? WKWebView) ?? w.contentView?.subviews.compactMap({ $0 as? WKWebView }).first }).first
+    var said = "", done = false
+    web?.evaluateJavaScript(js) { r, _ in said = r as? String ?? ""; done = true }
+    let until = since() + 3
+    while web != nil && !done && since() < until { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05)) }
+    return said
+}
+_ = ask("(BAS2_TIMES.run.f=BAS2_TIMES.run.s=BAS2_TIMES.run.w=0)+''")
 if since() < seconds { RunLoop.main.run(until: Date(timeIntervalSinceNow: seconds - since())) }
 let a = shot(out), l = lit(a)
 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
 let moved = changed(a, shot(tmp))
 report.append(String(format: "at %.0f s: %.0f%% of the screen lit, %.2f%% of it changed in the next moment", seconds, l * 100, moved * 100))
+// How smooth the camera was: taking pictures of the screen gets in the way, so this leaves out the start.
+if let d = ask("JSON.stringify(BAS2_TIMES.run)").data(using: .utf8), let v = (try? JSONSerialization.jsonObject(with: d)) as? [String: Double],
+   let f = v["f"], let s = v["s"], let w = v["w"], let own = v["own"], let asked = v["asked"] {
+    report.append(s > 0 ? String(format: "%.0f frames a second while the camera moved (%.0f of them, the longest wait %.0f ms)", f / s, f, w * 1000) : "the camera didn't move")
+    report.append(String(format: "WebKit gave it %.0f frames, and %.0f had to be asked for", own, asked))
+}
 if view.responds(to: NSSelectorFromString("fellBack")), view.value(forKey: "fellBack") as? Bool == true { report.append("the watchdog moved it to snapshots") }
 if let n = view.value(forKey: "framesShown") as? Int, n > 0, let ms = view.value(forKey: "snapMillis") as? Double {
     report.append(String(format: "%d snapshots shown, %.0f ms each", n, ms))
