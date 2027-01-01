@@ -1,3 +1,5 @@
 saver/build/
 saver/*.xcodeproj/
 .DS_Store
+saver2/build/
+saver2/*.xcodeproj/

@@ -78,6 +78,8 @@ Once the build is signed with a Developer ID and notarized by Apple (see [SIGNIN
 
 **Windows 10 and 11.** Run `Big-Apple-Sam-Windows-Setup.exe`. It installs Big Apple Sam into the system's screen saver list and opens Screen Saver Settings with it selected; **Settings…** has the same options as on the Mac. (Or unzip `Big-Apple-Sam-Windows-scr.zip`, right-click `BigAppleSam.scr` and choose **Install**.) It uses Microsoft Edge WebView2, which comes with Windows 10 and 11. It isn't code-signed, so Windows may say "Windows protected your PC": choose **More info**, then **Run anyway**.
 
+**Big Apple Sam 2** has a Mac screen saver as well. It is built here too, from `saver2/`, because this is where the signing keys are ([screensaver2.yml](.github/workflows/screensaver2.yml)).
+
 **Linux.** There's no common screen saver system to plug into, so use the web version in a full-screen browser and press `S`.
 
 To build them yourself: on a Mac, `brew install xcodegen`, then in `saver/` run `xcodegen generate` and open `BigAppleSam.xcodeproj`. On Windows, from a Developer PowerShell in `windows/`, run `nuget install Microsoft.Web.WebView2 -Version 1.0.4258.31 -OutputDirectory packages`, then `.\build.ps1`.
