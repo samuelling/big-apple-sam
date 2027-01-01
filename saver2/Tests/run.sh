@@ -14,10 +14,9 @@ run() { # name, seconds, options, [render]
   return $ok
 }
 defaults -currentHost delete $id 2>/dev/null
-for k in 1 2; do
-run snapshot-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot
-run snapshot-svga-$k 34 '{"valley":"#5.tide.steady.2115","gfx":"svga","motion":true}' snapshot
-run direct-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}'
+for k in 0 1 2 0 1 2; do
+run snapshot-soft$k 34 '{"valley":"#5.neon.steady.1990","motion":true,"soft":'$k'}' snapshot
+run direct-soft$k 34 '{"valley":"#5.neon.steady.1990","motion":true,"soft":'$k'}'
 done
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
 defaults -currentHost read $id 2>/dev/null | grep -v state | head -20

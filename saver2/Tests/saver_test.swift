@@ -100,7 +100,7 @@ func ask(_ js: String) -> String {
 }
 _ = ask("(BAS2_TIMES.run.f=BAS2_TIMES.run.s=BAS2_TIMES.run.w=0)+''")
 // how long the page itself works on a frame while the camera moves, and how often it is asked for one then
-_ = ask("(() => { const f = frame_; window.JT = [0, 0, 0]; frame_ = ms => { const a = performance.now(), m = moving(), n = FRAMES; f(ms); if (m) { if (FRAMES > n) { JT[0] += performance.now() - a; JT[1]++ } else JT[2]++ } }; return '' })()")
+_ = ask("(() => { const f = frame_; window.JT = [0, 0, 0, 0, 0]; frame_ = ms => { const a = performance.now(), m = moving(), n = FRAMES; f(ms); const d = performance.now() - a; if (FRAMES > n) { if (m) { JT[0] += d; JT[1]++ } else { JT[3] += d; JT[4]++ } } else if (m) JT[2]++ }; return '' })()")
 if since() < seconds { RunLoop.main.run(until: Date(timeIntervalSinceNow: seconds - since())) }
 let a = shot(out), l = lit(a)
 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
@@ -113,8 +113,8 @@ if let d = ask("JSON.stringify(BAS2_TIMES.run)").data(using: .utf8), let v = (tr
     report.append(String(format: "WebKit gave it %.0f frames, and %.0f had to be asked for", own, asked))
     if ask("reduce ? 'yes' : 'no'") == "yes" { report.append("this Mac asks for less movement") }
 }
-if let d = ask("JSON.stringify(JT)").data(using: .utf8), let v = (try? JSONSerialization.jsonObject(with: d)) as? [Double], v.count == 3, v[1] > 0 {
-    report.append(String(format: "each took the page %.1f ms, and %.0f more were asked for too soon", v[0] / v[1], v[2]))
+if let d = ask("JSON.stringify(JT)").data(using: .utf8), let v = (try? JSONSerialization.jsonObject(with: d)) as? [Double], v.count == 5, v[4] > 0 {
+    report.append(String(format: "each took the page %.1f ms (%.1f at rest), and %.0f more were asked for too soon", v[0] / max(1, v[1]), v[3] / v[4], v[2]))
 }
 if view.responds(to: NSSelectorFromString("fellBack")), view.value(forKey: "fellBack") as? Bool == true { report.append("the watchdog moved it to snapshots") }
 if let n = view.value(forKey: "framesShown") as? Int, n > 0, let ms = view.value(forKey: "snapMillis") as? Double {
