@@ -21,7 +21,9 @@ final class PassiveWebView: WKWebView {
 /// Since macOS 26.4 a web view inside a screen saver goes blank a few seconds after it appears, because WebKit
 /// decides the window is covered up. On macOS 26 the saver turns WebKit's occlusion detection off and stays
 /// direct, while a watchdog compares what the view shows with a snapshot of the page every few seconds; if the
-/// view has gone black while the page hasn't, it moves to snapshot mode, and remembers that for this macOS version.
+/// view has gone black while the page hasn't, it moves to snapshot mode for the rest of that showing. Once can be bad luck
+/// (a busy Mac, one that has just woken up), so next time it starts out direct again; after three times in a row it stays
+/// with snapshots for as long as this macOS version is there. Three good minutes wipe the slate clean.
 /// Either way the screen saver host can treat the page as hidden and stop its animation frames, so the page is
 /// told it is visible, and animateOneFrame drives it through window.BAS2_TICK.
 @objc(BigAppleSam2View)
@@ -30,6 +32,9 @@ final class BigAppleSam2View: ScreenSaverView {
     private var hostWindow: NSWindow?
     private var frameImage: CGImage?
     private var snapping = false
+    private var asking = false
+    private var askedAt = 0.0
+    private var due = false
     private var lastSnapFrame = -1
     private var latestFrame = -1
     /// Fraction of full resolution snapshots are taken at. Drops to 1x pixels on a Retina screen if
@@ -67,11 +72,29 @@ final class BigAppleSam2View: ScreenSaverView {
         default: break
         }
         if #available(macOS 26.0, *) {
-            if defaults?.string(forKey: "snapshotFallbackOS") == BigAppleSam2View.osVersion { return (true, false, false) }
+            if timesBlack >= BigAppleSam2View.blackLimit { return (true, false, false) }
             return (false, true, true)
         }
         return (false, false, false)
     }
+    /// How many times in a row the web view has gone black on this macOS version.
+    private var timesBlack: Int {
+        get {
+            guard let d = defaults, d.string(forKey: "snapshotFallbackOS") == BigAppleSam2View.osVersion else { return 0 }
+            return max(1, d.integer(forKey: "snapshotFallbackCount")) // the first version of this only noted that it had happened
+        }
+        set {
+            if newValue > 0 {
+                defaults?.set(BigAppleSam2View.osVersion, forKey: "snapshotFallbackOS")
+                defaults?.set(newValue, forKey: "snapshotFallbackCount")
+            } else {
+                defaults?.removeObject(forKey: "snapshotFallbackOS")
+                defaults?.removeObject(forKey: "snapshotFallbackCount")
+            }
+            defaults?.synchronize()
+        }
+    }
+    private static let blackLimit = 3
     private static var stopObserver: NSObjectProtocol?
     private static let seeThroughScript = """
     (function () {
@@ -215,12 +238,25 @@ final class BigAppleSam2View: ScreenSaverView {
             }
             return
         }
-        // Snapshot mode: tick the page on every frame; BAS2_TICK says how many frames it has drawn, and a new one
-        // gets photographed as soon as the last snapshot is done.
+        // Snapshot mode: see nextFrame().
+        due = true
+        if asking, CACurrentMediaTime() - askedAt > 2 { asking = false } // an answer that never came
+        nextFrame()
+    }
+
+    /// Snapshot mode, one thing at a time: ask the page for a frame, photograph it if it is a new one, and only then ask for
+    /// the next. The page can't draw while it is being photographed, and asking for both at once made each wait for the other.
+    private func nextFrame() {
+        guard let wv = webView, hostWindow != nil, due, !asking, !snapping else { return }
+        due = false
+        asking = true
+        askedAt = CACurrentMediaTime()
         wv.evaluateJavaScript("window.BAS2_TICK ? window.BAS2_TICK() : -1") { [weak self] result, _ in
             guard let self = self else { return }
-            self.latestFrame = (result as? NSNumber)?.intValue ?? -1
+            self.asking = false
+            self.latestFrame = (result as? NSNumber)?.intValue ?? -1 // how many frames the page has drawn
             self.snapIfNeeded()
+            self.nextFrame()
         }
     }
 
@@ -265,7 +301,7 @@ final class BigAppleSam2View: ScreenSaverView {
             self.imageLayer.frame = self.bounds
             self.imageLayer.contents = cg
             CATransaction.commit()
-            self.snapIfNeeded()
+            self.nextFrame()
         }
     }
 
@@ -332,7 +368,8 @@ final class BigAppleSam2View: ScreenSaverView {
                   let cg = image?.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return }
             let truth = BigAppleSam2View.lit(NSBitmapImageRep(cgImage: cg))
             self.strikes = (truth > 0.02 && shown < 0.002) ? self.strikes + 1 : 0
-            if self.strikes >= 2 { self.switchToSnapshots() }
+            if self.strikes >= 2 { self.switchToSnapshots(); return }
+            if self.strikes == 0, CACurrentMediaTime() - self.startedAt > 180, self.timesBlack > 0 { self.timesBlack = 0 }
         }
     }
 
@@ -340,7 +377,7 @@ final class BigAppleSam2View: ScreenSaverView {
         guard let wv = webView, hostWindow == nil else { return }
         watching = false
         fellBack = true
-        if !isPreview { defaults?.set(BigAppleSam2View.osVersion, forKey: "snapshotFallbackOS"); defaults?.synchronize() }
+        if !isPreview { timesBlack += 1 }
         wv.removeFromSuperview()
         hostWindow = makeHostWindow(wv, size: targetSize())
         sizeWebView()
@@ -368,6 +405,8 @@ final class BigAppleSam2View: ScreenSaverView {
         stillUp = false
         liveAt = 0
         snapping = false
+        asking = false
+        due = false
         lastSnapFrame = -1
         latestFrame = -1
         snapScale = 1
@@ -416,14 +455,6 @@ final class BigAppleSam2View: ScreenSaverView {
         stillUp = true
     }
 
-    /// Switches off things in WebKit that have no public name, if this macOS has them.
-    private static func turnOff(_ setters: [String], in o: NSObject) {
-        typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
-        for sel in setters.map(NSSelectorFromString) where o.responds(to: sel) {
-            unsafeBitCast(o.method(for: sel), to: Setter.self)(o, sel, false)
-        }
-    }
-
     private func loadPage() {
         display = {
             guard let screen = window?.screen else { return 0 }
@@ -455,10 +486,6 @@ final class BigAppleSam2View: ScreenSaverView {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .nonPersistent() // what matters is kept in the defaults
         config.mediaTypesRequiringUserActionForPlayback = .all
-        // WebKit puts a page it takes for hidden half to sleep: it still draws when asked, but much more slowly.
-        if ProcessInfo.processInfo.environment["BAS2_NAP"] == nil {
-            BigAppleSam2View.turnOff(["_setPageVisibilityBasedProcessSuppressionEnabled:", "_setHiddenPageDOMTimerThrottlingEnabled:"], in: config.preferences)
-        }
         config.userContentController.addUserScript(
             WKUserScript(source: "window.BAS2_SAVER=\(json);" + BigAppleSam2View.seeThroughScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.userContentController.addUserScript(
@@ -471,7 +498,11 @@ final class BigAppleSam2View: ScreenSaverView {
         let plan = renderPlan
         if plan.noOcclusion {
             // Keep WebKit from deciding the screen saver's window is covered up and blanking the page.
-            BigAppleSam2View.turnOff(["_setWindowOcclusionDetectionEnabled:"], in: wv)
+            let sel = NSSelectorFromString("_setWindowOcclusionDetectionEnabled:")
+            if wv.responds(to: sel) {
+                typealias Setter = @convention(c) (AnyObject, Selector, Bool) -> Void
+                unsafeBitCast(wv.method(for: sel), to: Setter.self)(wv, sel, false)
+            }
         }
         if plan.snapshot {
             hostWindow = makeHostWindow(wv, size: size)
@@ -503,7 +534,7 @@ final class BigAppleSam2View: ScreenSaverView {
         captionBox.state = (defaults?.bool(forKey: "captions") ?? true) ? .on : .off
         yearBox.state = (defaults?.bool(forKey: "year") ?? true) ? .on : .off
         overBox.state = .off
-        let fell = defaults?.string(forKey: "snapshotFallbackOS") == BigAppleSam2View.osVersion
+        let fell = timesBlack >= BigAppleSam2View.blackLimit
         var newOS = false
         if #available(macOS 26.0, *) { newOS = true }
         drawLabel.isHidden = !newOS
@@ -587,8 +618,7 @@ final class BigAppleSam2View: ScreenSaverView {
     @objc private func cancelSheet() { closeSheet() }
 
     @objc private func retrySmooth() {
-        defaults?.removeObject(forKey: "snapshotFallbackOS")
-        defaults?.synchronize()
+        timesBlack = 0
         drawLabel.stringValue = "Drawing: smooth"
         retryButton.isHidden = true
         if isPreview { teardown(); loadPage() }

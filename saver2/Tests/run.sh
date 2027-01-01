@@ -15,8 +15,8 @@ run() { # name, seconds, options, [render]
 }
 defaults -currentHost delete $id 2>/dev/null
 for k in 1 2; do
-BAS2_NAP=1 run snapshot-asleep-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot
-run snapshot-awake-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot
+run snapshot-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot
+run snapshot-svga-$k 34 '{"valley":"#5.tide.steady.2115","gfx":"svga","motion":true}' snapshot
 run direct-$k 34 '{"valley":"#5.neon.steady.1990","motion":true}'
 done
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
