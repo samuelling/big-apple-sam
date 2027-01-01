@@ -5,6 +5,7 @@
 // BAS2_RENDER=direct|snapshot|direct-watch picks the way it draws (default: whatever this macOS gets).
 import AppKit
 import ScreenSaver
+import WebKit
 
 let args = CommandLine.arguments
 guard args.count >= 3, let bundle = Bundle(path: args[1]), bundle.load(),
@@ -23,7 +24,7 @@ guard let view = cls.init(frame: NSRect(origin: .zero, size: rect.size), isPrevi
 win.contentView = view
 win.makeKeyAndOrderFront(nil)
 app.activate(ignoringOtherApps: true)
-let t0 = CACurrentMediaTime()
+let t0 = CACurrentMediaTime(), wall = Date().timeIntervalSince1970 * 1000
 view.startAnimation()
 let tick = Timer.scheduledTimer(withTimeInterval: view.animationTimeInterval, repeats: true) { _ in view.animateOneFrame() }
 func since() -> Double { CACurrentMediaTime() - t0 }
@@ -63,7 +64,7 @@ func changed(_ a: NSBitmapImageRep?, _ b: NSBitmapImageRep?) -> Double {
 }
 let tmp = NSTemporaryDirectory() + "probe.png"
 var first = -1.0, moving = -1.0, last: NSBitmapImageRep?, report: [String] = ["\(Int(rect.width))x\(Int(rect.height))"]
-while since() < 9 && since() < seconds && moving < 0 {
+while since() < 25 && moving < 0 {
     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.15))
     let at = since(), now = shot(tmp)
     if first < 0, lit(now) > 0.03 {
@@ -72,6 +73,16 @@ while since() < 9 && since() < seconds && moving < 0 {
         try? FileManager.default.copyItem(atPath: tmp, toPath: out.replacingOccurrences(of: ".png", with: "-first.png"))
     } else if first >= 0, changed(last, now) > 0 { moving = at }
     last = now
+}
+// Where the time went, as the page tells it.
+if let wv = view.subviews.compactMap({ $0 as? WKWebView }).first {
+    var said = "", done = false
+    wv.evaluateJavaScript("JSON.stringify([performance.timeOrigin, BAS2_TIMES.start, BAS2_TIMES.ready])") { r, _ in said = r as? String ?? ""; done = true }
+    let until = since() + 3
+    while !done && since() < until { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05)) }
+    if let d = said.data(using: .utf8), let v = (try? JSONSerialization.jsonObject(with: d)) as? [Double], v.count == 3 {
+        report.append(String(format: "page opened at %.1f s, read by %.1f s, valley grown by %.1f s", (v[0] - wall) / 1000, (v[0] + v[1] - wall) / 1000, (v[0] + v[2] - wall) / 1000))
+    }
 }
 report.append(String(format: "something to see after %.1f s, moving by %.1f s", first, moving))
 if since() < seconds { RunLoop.main.run(until: Date(timeIntervalSinceNow: seconds - since())) }

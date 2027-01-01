@@ -73,6 +73,13 @@ final class BigAppleSam2View: ScreenSaverView {
         return (false, false, false)
     }
     private static var stopObserver: NSObjectProtocol?
+    private static let seeThroughScript = """
+    (function () {
+      var s = document.createElement('style');
+      s.textContent = 'html,body{background:transparent!important}';
+      document.documentElement.appendChild(s);
+    })();
+    """
     private static let visibleScript = """
     try {
       Object.defineProperty(Document.prototype, 'hidden', { configurable: true, get: function () { return false; } });
@@ -85,6 +92,7 @@ final class BigAppleSam2View: ScreenSaverView {
     private var lastAsked = 0.0
     private var lastSaved = 0.0
     private var unsaved = false
+    private var stillUp = false
 
     // Options sheet controls
     private var sheet: NSWindow?
@@ -153,7 +161,7 @@ final class BigAppleSam2View: ScreenSaverView {
         super.layout()
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        imageLayer.frame = bounds
+        if !stillUp { imageLayer.frame = bounds }
         CATransaction.commit()
     }
 
@@ -220,6 +228,7 @@ final class BigAppleSam2View: ScreenSaverView {
         lastAsked = t
         wv.evaluateJavaScript("window.BAS2_STATE ? window.BAS2_STATE() : ''") { [weak self] result, _ in
             guard let self = self, let state = result as? String, !state.isEmpty else { return }
+            if self.stillUp, self.hostWindow == nil { self.stillUp = false; self.imageLayer.contents = nil } // covered by now
             self.defaults?.set(state, forKey: "state\(self.display)")
             self.unsaved = true
             if t - self.lastSaved >= 12 { self.lastSaved = t; self.unsaved = false; self.defaults?.synchronize() }
@@ -229,7 +238,7 @@ final class BigAppleSam2View: ScreenSaverView {
     private func snapIfNeeded() {
         guard let wv = webView, !snapping else { return }
         let n = latestFrame
-        if n >= 0 && n == lastSnapFrame { return }
+        if n == 0 || n == lastSnapFrame { return } // 0: nothing to see yet
         snapping = true
         let cfg = WKSnapshotConfiguration()
         cfg.rect = wv.bounds
@@ -245,6 +254,7 @@ final class BigAppleSam2View: ScreenSaverView {
             self.timed((CACurrentMediaTime() - t0) * 1000)
             self.framesShown += 1
             self.frameImage = cg
+            self.stillUp = false
             CATransaction.begin()
             CATransaction.setDisableActions(true)
             self.imageLayer.frame = self.bounds
@@ -350,6 +360,7 @@ final class BigAppleSam2View: ScreenSaverView {
         hostWindow = nil
         frameImage = nil
         imageLayer.contents = nil
+        stillUp = false
         snapping = false
         lastSnapFrame = -1
         latestFrame = -1
@@ -358,6 +369,30 @@ final class BigAppleSam2View: ScreenSaverView {
         watching = false
         checking = false
         strikes = 0
+    }
+
+    /// The page takes a few seconds to start. Until then, show the picture it left off with (the page keeps one in its state,
+    /// when it imitates an old graphics card), if it is going to go on from there. The page is see-through until it has
+    /// something to draw, and then draws the very same thing over it. True if there is such a picture.
+    private func showStill(_ cfg: [String: Any]) -> Bool {
+        guard !isPreview, let text = cfg["state"] as? String, let data = text.data(using: .utf8),
+              let st = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+              (st["v"] as? String ?? "") == (cfg["valley"] as? String ?? ""), st["g"] as? String == cfg["gfx"] as? String,
+              ["", st["u"] as? String ?? ""].contains(cfg["future"] as? String ?? ""),
+              let uri = st["i"] as? String, let comma = uri.firstIndex(of: ","),
+              let png = Data(base64Encoded: String(uri[uri.index(after: comma)...])),
+              let image = NSBitmapImageRep(data: png)?.cgImage,
+              let dot = (st["e"] as? NSNumber)?.doubleValue else { return false }
+        let size = targetSize(), w = Double(image.width) * dot, h = Double(image.height) * dot
+        // The dots start at the top left, and may run over the right and bottom edges by less than one.
+        guard w >= size.width - 0.5, w < size.width + dot, h >= size.height - 0.5, h < size.height + dot else { return false }
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        imageLayer.frame = NSRect(x: 0, y: bounds.height - h, width: w, height: h)
+        imageLayer.contents = image
+        CATransaction.commit()
+        stillUp = true
+        return true
     }
 
     private func loadPage() {
@@ -377,11 +412,12 @@ final class BigAppleSam2View: ScreenSaverView {
             "preview": isPreview,
             "state": defaults?.string(forKey: "state\(display)") ?? "",
         ]
-        // For the test harness: any of the above, as JSON.
+        // For the test harness: any of these, as JSON.
         if let extra = ProcessInfo.processInfo.environment["BAS2_OPTIONS"]?.data(using: .utf8),
            let o = (try? JSONSerialization.jsonObject(with: extra)) as? [String: Any] {
             cfg.merge(o) { $1 }
         }
+        cfg["still"] = showStill(cfg)
         let json = (try? JSONSerialization.data(withJSONObject: cfg))
             .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
 
@@ -389,7 +425,7 @@ final class BigAppleSam2View: ScreenSaverView {
         config.websiteDataStore = .nonPersistent() // what matters is kept in the defaults
         config.mediaTypesRequiringUserActionForPlayback = .all
         config.userContentController.addUserScript(
-            WKUserScript(source: "window.BAS2_SAVER=\(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            WKUserScript(source: "window.BAS2_SAVER=\(json);" + BigAppleSam2View.seeThroughScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.userContentController.addUserScript(
             WKUserScript(source: BigAppleSam2View.visibleScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
 
