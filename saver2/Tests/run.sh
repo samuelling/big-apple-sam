@@ -9,7 +9,9 @@ swiftc -O sheet_test.swift -framework ScreenSaver -o "$T/sheet_test" || exit 1
 saver=$(cd .. && cd "$(dirname "$saver")" && pwd)/$(basename "$saver")
 run() { # name, seconds, options, [render]
   echo "== $1"; if [ -n "${4:-}" ]; then export BAS2_RENDER=$4; else unset BAS2_RENDER; fi
-  BAS2_OPTIONS="$3" "$T/saver_test" "$saver" "$out/$os-$1.png" "$2"
+  BAS2_OPTIONS="$3" "$T/saver_test" "$saver" "$out/$os-$1.png" "$2" | tee "$T/said"; local ok=${PIPESTATUS[0]}
+  case $1 in own*) awk -v n="$1" 'match($0,/something to see after [0-9.-]+/){v=substr($0,RSTART+23,RLENGTH-23)+0; if(v<0||v>2)print n,v"s"}' "$T/said" >> "$T/late";; esac
+  return $ok
 }
 defaults -currentHost delete $id 2>/dev/null
 run own 16 '{}' || { echo "::error::nothing was drawn on macOS $os"; bad=1; }
@@ -28,4 +30,5 @@ run 1990-snapshot 26 '{"valley":"#5.neon.steady.1990"}' snapshot || { echo "::er
 run 1990-watched 30 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
 "$T/sheet_test" "$saver" "$out/$os-options.png" || { echo "::error::the options window"; bad=1; }
 defaults -currentHost read $id 2>/dev/null | grep -v state | head -20
+grep -q . "$T/late" 2>/dev/null && { echo "::error::slow to show something: $(cat "$T/late")"; bad=1; }
 exit $bad

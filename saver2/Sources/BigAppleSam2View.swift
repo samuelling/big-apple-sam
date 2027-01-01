@@ -93,6 +93,7 @@ final class BigAppleSam2View: ScreenSaverView {
     private var lastSaved = 0.0
     private var unsaved = false
     private var stillUp = false
+    private var liveAt = 0.0
 
     // Options sheet controls
     private var sheet: NSWindow?
@@ -228,7 +229,9 @@ final class BigAppleSam2View: ScreenSaverView {
         lastAsked = t
         wv.evaluateJavaScript("window.BAS2_STATE ? window.BAS2_STATE() : ''") { [weak self] result, _ in
             guard let self = self, let state = result as? String, !state.isEmpty else { return }
-            if self.stillUp, self.hostWindow == nil { self.stillUp = false; self.imageLayer.contents = nil } // covered by now
+            if self.stillUp, self.hostWindow == nil { // covered by now, or in a moment
+                if self.liveAt == 0 { self.liveAt = t } else { self.stillUp = false; self.imageLayer.contents = nil }
+            }
             self.defaults?.set(state, forKey: "state\(self.display)")
             self.unsaved = true
             if t - self.lastSaved >= 12 { self.lastSaved = t; self.unsaved = false; self.defaults?.synchronize() }
@@ -361,6 +364,7 @@ final class BigAppleSam2View: ScreenSaverView {
         frameImage = nil
         imageLayer.contents = nil
         stillUp = false
+        liveAt = 0
         snapping = false
         lastSnapFrame = -1
         latestFrame = -1
@@ -395,6 +399,21 @@ final class BigAppleSam2View: ScreenSaverView {
         return true
     }
 
+    /// The very first time there is no such picture. But every valley starts as a forest at night, so show one of those, and the
+    /// real one comes up through it dot by dot.
+    private func showForest() {
+        guard let url = Bundle(for: BigAppleSam2View.self).url(forResource: "first", withExtension: "png"),
+              let data = try? Data(contentsOf: url), let image = NSBitmapImageRep(data: data)?.cgImage else { return }
+        let size = targetSize(), k = max(size.width / CGFloat(image.width), size.height / CGFloat(image.height))
+        let w = CGFloat(image.width) * k, h = CGFloat(image.height) * k
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        imageLayer.frame = NSRect(x: (size.width - w) / 2, y: 0, width: w, height: h) // from the ground up
+        imageLayer.contents = image
+        CATransaction.commit()
+        stillUp = true
+    }
+
     private func loadPage() {
         display = {
             guard let screen = window?.screen else { return 0 }
@@ -418,6 +437,8 @@ final class BigAppleSam2View: ScreenSaverView {
             cfg.merge(o) { $1 }
         }
         cfg["still"] = showStill(cfg)
+        if !stillUp, !isPreview, cfg["gfx"] as? String == "vga",
+           ["state", "valley"].allSatisfy({ (cfg[$0] as? String ?? "").isEmpty }) { showForest() }
         let json = (try? JSONSerialization.data(withJSONObject: cfg))
             .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
 
