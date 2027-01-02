@@ -27,6 +27,10 @@ run 1990 36 '{"valley":"#5.neon.steady.1990","motion":true}' || bad=1
 run tide-svga 36 '{"valley":"#5.tide.steady.2115","gfx":"svga","motion":true}' || bad=1
 run skyline 24 '{"valley":"#5.neon.steady.1930","people":false}' || bad=1
 run ega 9 '{"valley":"#5.neon.steady.1850","gfx":"ega"}' || bad=1
+# real time: the year stays, with this Mac's date and hour in it; the second time it goes to another age, and keeps it night
+run real 40 '{"valley":"#5.neon.steady.1926","speed":0,"motion":true}' || bad=1
+echo "remembered: $(defaults -currentHost read $id state0 2>&1 | sed -E 's/"i":"[^"]*"/"i":"(picture)"/' | cut -c1-200)"
+run real-night 34 '{"valley":"#5.neon.steady.1926","speed":0,"night":true,"go":1,"goto":"test","gfx":"svga","motion":true}' || bad=1
 run 1990-snapshot 36 '{"valley":"#5.neon.steady.1990","motion":true}' snapshot || { echo "::error::the fallback draws nothing on macOS $os"; bad=1; }
 run 1990-watched 30 '{"valley":"#5.neon.steady.1990"}' direct-watch || echo "::warning::with WebKit left to itself, it goes blank on macOS $os (the screen saver doesn't leave it to itself)"
 # Going black once is no reason to stay with snapshots: it starts out smooth again. After three times in a row it is.

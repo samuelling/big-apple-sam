@@ -122,22 +122,25 @@ final class BigAppleSam2View: ScreenSaverView {
     private var sheet: NSWindow?
     private var valleyField: NSTextField!
     private var futurePopup: NSPopUpButton!
+    private var goPopup: NSPopUpButton!
     private var speedPopup: NSPopUpButton!
     private var cardPopup: NSPopUpButton!
     private var peopleBox: NSButton!
     private var captionBox: NSButton!
     private var yearBox: NSButton!
+    private var nightBox: NSButton!
     private var overBox: NSButton!
     private var drawLabel: NSTextField!
     private var retryButton: NSButton!
     private static let futures = ["", "neon", "garden", "ash", "tide", "clockwork", "enough"]
-    private static let speeds = [0.04, 0.3, 1.5, 8.0]
+    /// Years a second; 0 is real time, a year a year, with the hour and the daylight of wherever this Mac is.
+    private static let speeds = [0.0, 0.04, 0.3, 1.5, 8.0]
     private static let cards = ["cga", "ega", "vga", "svga"]
 
     private lazy var defaults: ScreenSaverDefaults? = {
         let id = Bundle(for: BigAppleSam2View.self).bundleIdentifier ?? "com.samuelling.BigAppleSam2"
         let d = ScreenSaverDefaults(forModuleWithName: id)
-        d?.register(defaults: ["valley": "", "future": "", "speed": 0.3, "card": "vga", "people": true, "captions": true, "year": true])
+        d?.register(defaults: ["valley": "", "future": "", "speed": 0.3, "card": "vga", "people": true, "captions": true, "year": true, "night": false])
         return d
     }()
 
@@ -471,6 +474,10 @@ final class BigAppleSam2View: ScreenSaverView {
             "display": display,
             "preview": isPreview,
             "state": defaults?.string(forKey: "state\(display)") ?? "",
+            "night": defaults?.bool(forKey: "night") ?? false,
+            // An age somebody asked to see. The word is new each time they ask, so every valley goes there once.
+            "go": defaults?.integer(forKey: "go") ?? 0,
+            "goto": defaults?.string(forKey: "goto") ?? "",
         ]
         // For the test harness: any of these, as JSON.
         if let extra = ProcessInfo.processInfo.environment["BAS2_OPTIONS"]?.data(using: .utf8),
@@ -528,11 +535,13 @@ final class BigAppleSam2View: ScreenSaverView {
         valleyField.stringValue = defaults?.string(forKey: "valley") ?? ""
         futurePopup.selectItem(at: BigAppleSam2View.futures.firstIndex(of: defaults?.string(forKey: "future") ?? "") ?? 0)
         let speed = defaults?.double(forKey: "speed") ?? 0.3
-        speedPopup.selectItem(at: BigAppleSam2View.speeds.firstIndex { abs($0 - speed) < 0.001 } ?? 1)
+        speedPopup.selectItem(at: BigAppleSam2View.speeds.firstIndex { abs($0 - speed) < 0.001 } ?? 2)
+        goPopup.selectItem(at: 0) // it is something to do, not something that stays
         cardPopup.selectItem(at: BigAppleSam2View.cards.firstIndex(of: defaults?.string(forKey: "card") ?? "vga") ?? 2)
         peopleBox.state = (defaults?.bool(forKey: "people") ?? true) ? .on : .off
         captionBox.state = (defaults?.bool(forKey: "captions") ?? true) ? .on : .off
         yearBox.state = (defaults?.bool(forKey: "year") ?? true) ? .on : .off
+        nightBox.state = (defaults?.bool(forKey: "night") ?? false) ? .on : .off
         overBox.state = .off
         let fell = timesBlack >= BigAppleSam2View.blackLimit
         var newOS = false
@@ -544,7 +553,7 @@ final class BigAppleSam2View: ScreenSaverView {
     }
 
     private func buildSheet() {
-        let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 372),
+        let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 440, height: 428),
                          styleMask: [.titled], backing: .buffered, defer: false)
         w.title = "Big Apple Sam 2"
         guard let v = w.contentView else { return }
@@ -568,27 +577,30 @@ final class BigAppleSam2View: ScreenSaverView {
             return b
         }
 
-        label("Valley:", 332)
-        valleyField = NSTextField(frame: NSRect(x: 127, y: 330, width: 293, height: 22))
+        label("Valley:", 388)
+        valleyField = NSTextField(frame: NSRect(x: 127, y: 386, width: 293, height: 22))
         valleyField.placeholderString = "one of its own"
         v.addSubview(valleyField)
         let help = NSTextField(wrappingLabelWithString:
             "Leave it blank and the screen saver keeps a valley of its own, and goes on each time from where it stopped. Or paste a link from the web version to watch that one.")
-        help.frame = NSRect(x: 127, y: 278, width: 293, height: 46)
+        help.frame = NSRect(x: 127, y: 334, width: 293, height: 46)
         help.font = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize)
         help.textColor = .secondaryLabelColor
         v.addSubview(help)
 
-        label("Future:", 246)
-        futurePopup = popup(["Let it choose", "Neon", "Garden", "Ash", "Tide", "Clockwork", "Enough"], 246)
-        label("Speed:", 214)
-        speedPopup = popup(["Slow (a year in 25 seconds)", "Steady (a year in 3 seconds)", "Fast (three years in 2 seconds)", "Centuries (eight years a second)"], 214)
-        label("Graphics card:", 182)
-        cardPopup = popup(["CGA (4 colors)", "EGA (16 colors)", "VGA (256 colors)", "SVGA (every dot your screen has)"], 182)
+        label("Future:", 302)
+        futurePopup = popup(["Let it choose", "Neon", "Garden", "Ash", "Tide", "Clockwork", "Enough"], 302)
+        label("Go to:", 270)
+        goPopup = popup(["Stay where it is", "Forest", "Village", "Town", "Small city", "City", "Megacity", "The future", "When it ends", "The forest again"], 270)
+        label("Speed:", 238)
+        speedPopup = popup(["Real time (a year takes a year)", "Slow (a year in 25 seconds)", "Steady (a year in 3 seconds)", "Fast (three years in 2 seconds)", "Centuries (eight years a second)"], 238)
+        label("Graphics card:", 206)
+        cardPopup = popup(["CGA (4 colors)", "EGA (16 colors)", "VGA (256 colors)", "SVGA (every dot your screen has)"], 206)
 
-        peopleBox = box("Go in to see people", 150)
-        captionBox = box("Captions", 126)
-        yearBox = box("Show the year", 102)
+        peopleBox = box("Go in to see people", 174)
+        captionBox = box("Captions", 150)
+        yearBox = box("Show the year", 126)
+        nightBox = box("Always night, in real time too", 102)
         overBox = box("Start over with a new valley", 78)
 
         // macOS 26: says whether the screen saver had to fall back to snapshots, and lets you try smooth again.
@@ -632,6 +644,14 @@ final class BigAppleSam2View: ScreenSaverView {
         defaults?.set(peopleBox.state == .on, forKey: "people")
         defaults?.set(captionBox.state == .on, forKey: "captions")
         defaults?.set(yearBox.state == .on, forKey: "year")
+        defaults?.set(nightBox.state == .on, forKey: "night")
+        if goPopup.indexOfSelectedItem > 0 {
+            defaults?.set(goPopup.indexOfSelectedItem - 1, forKey: "go")
+            defaults?.set(UUID().uuidString, forKey: "goto")
+        } else if overBox.state == .on { // a new valley, from its beginning
+            defaults?.removeObject(forKey: "go")
+            defaults?.removeObject(forKey: "goto")
+        }
         if overBox.state == .on { for k in 0..<16 { defaults?.removeObject(forKey: "state\(k)") } }
         defaults?.synchronize()
         closeSheet()

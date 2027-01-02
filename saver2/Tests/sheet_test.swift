@@ -22,7 +22,14 @@ if !FileManager.default.fileExists(atPath: args[2]), let v = w.contentView, let 
     v.cacheDisplay(in: v.bounds, to: rep)
     try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: args[2]))
 }
-// Press OK, and see that the choices are kept.
+// Choose a few things, press OK, and see that they are kept.
+for case let m as NSPopUpButton in w.contentView?.subviews ?? [] {
+    for t in ["Real time (a year takes a year)", "City", "EGA (16 colors)"] where m.itemTitles.contains(t) { m.selectItem(withTitle: t) }
+}
+for case let b as NSButton in w.contentView?.subviews ?? [] where b.title.hasPrefix("Always night") { b.state = .on }
 for case let b as NSButton in w.contentView?.subviews ?? [] where b.title == "OK" { b.performClick(nil) }
-print("options window: \(Int(w.frame.width))x\(Int(w.frame.height)), closed after OK: \(!w.isVisible)")
-exit(w.isVisible ? 1 : 0)
+let kept = ScreenSaverDefaults(forModuleWithName: bundle.bundleIdentifier ?? "")
+let speed = kept?.object(forKey: "speed") as? Double ?? -1, go = kept?.object(forKey: "go") as? Int ?? -1, word = kept?.string(forKey: "goto") ?? ""
+let well = speed == 0 && go == 4 && !word.isEmpty && kept?.string(forKey: "card") == "ega" && kept?.bool(forKey: "night") == true
+print("options window: \(Int(w.frame.width))x\(Int(w.frame.height)), closed after OK: \(!w.isVisible), kept: speed \(speed), go to \(go), card \(kept?.string(forKey: "card") ?? "-"), night \(kept?.bool(forKey: "night") ?? false)")
+exit(w.isVisible || !well ? 1 : 0)
