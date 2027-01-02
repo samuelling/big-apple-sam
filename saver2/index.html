@@ -7,7 +7,7 @@
 <meta name="description" content="One valley, seven hundred years: a forest, a village, a city, whatever comes after, and a forest again. Everyone in it wrote something down.">
 <meta name="theme-color" content="#03040b">
 <meta property="og:title" content="Big Apple Sam 2">
-<meta property="og:description" content="One valley from forest to city to forest. Zoom into any lit window, and read what they wrote.">
+<meta property="og:description" content="One valley from forest to city to forest. Zoom into any lit window to see who lives there and what they are up to.">
 <meta property="og:image" content="https://linglab.org/bigapplesam2/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -61,7 +61,17 @@ body,button,label{cursor:default}
 #cap.up{top:calc(var(--cy,12px) + var(--sat));bottom:auto;left:var(--cl,12px);right:12px;width:auto;max-width:520px;margin:0 auto;transform:none}#cap.up.side{margin-right:0}
 #cap .cl{display:block;width:100%;box-sizing:border-box;border:0;background:none;text-align:left;font:13px/1.4 var(--font);color:var(--ink);padding:7px 11px 9px}
 #cap .cl:hover .mo,#cap .cl:focus-visible .mo{text-decoration:underline}#cap .cl:focus-visible{outline:1px dotted var(--ink);outline-offset:-3px}
-#cap b{font-variant-numeric:tabular-nums}#cap .q{display:block;margin-top:4px;font:italic 15px/1.4 Georgia,serif}#cap .by{color:var(--mute)}#cap .mo{float:right;color:#0000a8;margin-left:10px}
+#cap b{font-variant-numeric:tabular-nums}#cap .mo{float:right;color:#0000a8;margin-left:10px}#cap .ev{font-weight:bold;margin-bottom:3px}#cap .dim{color:var(--mute)}
+#cap.lft{left:calc(12px + var(--sal));right:auto;margin:0;transform:none}
+/* the window about a home, which stays */
+#apt{right:calc(12px + var(--sar));top:calc(12px + var(--sat));width:min(384px,calc(100vw - 24px));max-height:min(720px,calc(100vh - 24px));max-height:min(720px,calc(100dvh - 24px - var(--sat) - var(--sab)));display:flex;flex-direction:column;z-index:12}
+#apt .in{flex:1}#apt .cl{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 11px 9px;font:13px/1.4 var(--font);outline:none}
+#apt a{color:#0000a8;text-decoration:underline;cursor:pointer}#apt a:focus-visible{outline:1px dotted var(--ink);outline-offset:1px}
+#apt .sub,#apt .bio,#apt .then{color:var(--mute)}#apt .sec{margin:0 0 6px}#apt .who{display:flex;gap:10px;border-top:1px solid #c8c8c8;padding-top:7px;margin-bottom:8px}#apt .tx{flex:1;min-width:0}#apt .fc{width:44px;height:54px;flex:none;border:1px solid var(--shadow);margin-top:1px}
+#apt .jr{float:right;margin-left:8px}#apt .now{font-weight:bold}#apt .then{font-weight:normal}#apt .chip{display:block;border:1px solid var(--ink);background:#ffffe1;color:var(--ink);padding:3px 7px;margin:2px 0 8px;text-decoration:none}#apt .chip:hover{text-decoration:underline}
+#apt fieldset.grp{margin:3px 0 2px}#apt .lg{display:grid;grid-template-columns:auto 1fr;gap:0 9px;margin:1px 0}#apt .lg>:first-child{font-variant-numeric:tabular-nums}
+#apt .ft{display:flex;flex-wrap:wrap;gap:5px;flex:none;padding:5px 7px;background:var(--face);border-top:1px solid var(--ink)}#apt .ft .btn{font-size:12px;padding:2px 8px}#apt .ft .btn:active{padding:3px 7px 1px 9px}
+@media(max-width:640px){#apt{left:calc(8px + var(--sal));right:calc(8px + var(--sar));top:calc(8px + var(--sat));width:auto;max-height:50vh;max-height:50dvh}}
 .fld{font:13px var(--font);padding:2px 5px;background:var(--paper);color:var(--ink);border:1px solid;border-color:var(--shadow) var(--hi) var(--hi) var(--shadow);box-shadow:inset 1px 1px var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
 .chk{display:flex;align-items:center;gap:6px;font-weight:bold;user-select:none;-webkit-user-select:none}.chk input{appearance:none;-webkit-appearance:none;width:13px;height:13px;margin:0;flex:none;border:1px solid var(--ink);background:var(--paper)}.chk input:checked{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M0 0L11 11M11 0L0 11' stroke='black' stroke-width='1.3'/%3E%3C/svg%3E") center/11px 11px no-repeat}.chk input:focus-visible+span{outline:1px dotted var(--ink);outline-offset:1px}
 .lnk{background:none;border:0;padding:0;font:12px var(--font);color:#0000a8;text-decoration:underline}
@@ -210,12 +220,14 @@ body,button,label{cursor:default}
           <button class="btn" data-card="svga" aria-pressed="true" title="Every dot your screen has (G)">SVGA</button>
         </span>
       </div>
-      <div id="hint">Scroll or pinch to zoom in, drag to look around, and click anyone to read what they left behind.</div>
+      <div id="hint">Scroll or pinch to zoom in, drag to look around, and click any window to see who lives there and what they&rsquo;re up to. Their journals are one more click.</div>
     </div>
   </div>
 </div>
 
-<div id="cap" class="win" role="status" hidden><div class="in"><button class="cl" id="capb"></button></div></div>
+<div id="cap" class="win" role="status" hidden><div class="in"><div class="tb"><span class="sys" aria-hidden="true"></span><span class="tt" id="capT"></span></div><button class="cl" id="capb"></button></div></div>
+
+<div id="apt" class="win" hidden role="region" aria-label="Who lives here"><div class="in"><div class="tb" id="aTb"><button class="sys" id="aClose" aria-label="Close" title="Close"></button><span class="tt" id="aTitle"></span></div><div class="cl" id="aBody" tabindex="0"></div><div class="ft" id="aFoot"></div></div></div>
 
 <div id="web" class="win" hidden role="dialog" aria-label="The papers">
   <div class="in">
@@ -10037,7 +10049,8 @@ img,canvas,.hb{image-rendering:pixelated}
 .lcd{padding:calc(var(--u)*2) calc(var(--u)*5);border:var(--l) solid var(--ink);box-shadow:none${C?';background:'+k(0)+';color:'+k(1):''}}#clk{font:bold var(--F)/var(--LH) var(--pf);letter-spacing:0}#era{font-size:var(--f);line-height:calc(var(--f) + var(--u)*2);color:${C?k(3):'var(--mute)'}}
 #tl{height:calc(var(--u)*30);border:var(--l) solid var(--ink);background:${V?'#000':k(0)}}
 #hint{font-size:var(--f);line-height:calc(var(--f) + var(--u)*2)}
-#cap{left:0;right:0;margin:0 auto;transform:none;width:min(calc(var(--f)*${V?33:47}),calc(100vw - 24px))}#cap .cl{font:var(--f)/var(--lh) var(--pf);padding:calc(var(--u)*4) calc(var(--u)*6)}#cap .q{font:italic var(--f)/var(--lh) var(--pf)}#cap .mo{color:${C?k(0):V?'#0000a8':'#0000aa'}}
+#cap{left:0;right:0;margin:0 auto;transform:none;width:min(calc(var(--f)*${V?33:47}),calc(100vw - 24px))}#cap .cl{font:var(--f)/var(--lh) var(--pf);padding:calc(var(--u)*4) calc(var(--u)*6)}#cap .mo{color:${C?k(0):V?'#0000a8':'#0000aa'}}#cap .ev{margin-bottom:calc(var(--u)*2)}#cap.lft{left:12px;right:auto;margin:0}
+#apt{width:min(calc(var(--f)*${V?26:40}),calc(100vw - 24px))}#apt .cl{font:var(--f)/var(--lh) var(--pf);padding:calc(var(--u)*5) calc(var(--u)*7)}#apt a,#apt .jr{color:${C?k(0):V?'#0000a8':'#0000aa'}}#apt .ft .btn,#apt .ft .btn:active{font-size:var(--f);padding:calc(var(--u)*1) calc(var(--u)*${V?7:4})}#apt .chip{border:var(--l) solid var(--ink);background:${C?k(3):V?'#ffffe0':pat(15,14,4)}}
 .chk input,.rad input{appearance:none;-webkit-appearance:none;margin:0;flex:none;background:var(--paper);width:calc(var(--u)*${V?11:8});height:calc(var(--u)*${V?11:8});border:var(--l) solid var(--ink)}.chk input:checked,.rad input:checked{background:var(--ink);box-shadow:inset 0 0 0 calc(var(--u)*${V?2:1.34}) var(--paper)}.rad input{clip-path:polygon(var(--u) 0,calc(100% - var(--u)) 0,calc(100% - var(--u)) var(--u),100% var(--u),100% calc(100% - var(--u)),calc(100% - var(--u)) calc(100% - var(--u)),calc(100% - var(--u)) 100%,var(--u) 100%,var(--u) calc(100% - var(--u)),0 calc(100% - var(--u)),0 var(--u),var(--u) var(--u))}
 .fld{font:var(--f)/var(--lh) var(--pf);padding:0 calc(var(--u)*3);border:var(--l) solid var(--ink);box-shadow:none}#wQ{height:auto;font-size:var(--f)}.lnk{color:${C?k(0):V?'#0000a8':'#0000aa'}}
 #web{width:min(calc(var(--f)*${V?47:62}),calc(100vw - 24px))}.wst{gap:calc(var(--u)*7)}
@@ -10058,7 +10071,7 @@ img,canvas,.hb{image-rendering:pixelated}
 .wv{box-shadow:none;height:calc(var(--u)*2);background:linear-gradient(90deg,${V?'#3cf0ff':k(C?1:11)} 0 60%,${V?'#ff3cd8':k(C?2:13)} 60%)}
 .sh{box-shadow:none}.stone{width:calc(var(--f)*${V?10:14});${stepTop(30,30)}}.g-v{${stepTop(14,26)}}.g-s{clip-path:none}.g-1,.g-2{${stepTop(9,9)}}.g-3,.g-4,.g-5{${stepTop(5,5)}}.g-m,.g-y,.g-k,.g-w,.g-z{clip-path:none}.g-g,.g-h,.g-e{${stepTop(40,40)}}.ynav.yy{background:none!important;border:0!important;color:${V?'#b8c0b4':k(C?3:15)}!important}svg{shape-rendering:crispEdges}.b-w .wl{grid-template-columns:calc(var(--f)*${V?5.5:7.6}) calc(var(--f)*${V?3:3.6}) 1fr}.bark{box-shadow:none}.card::before{border-radius:0;width:calc(var(--u)*4);height:calc(var(--u)*4);box-shadow:none}
 .mq span{animation-timing-function:steps(600)}
-@media(max-width:640px){.tb{height:calc(var(--u)*${V?25:20})}.tt{line-height:calc(var(--u)*${V?24:19})}.sys,.mm{width:calc(var(--u)*${V?27:21})}.book{padding:calc(var(--u)*10) calc(var(--u)*9) calc(var(--u)*18)}.book .en{grid-template-columns:1fr}#wQ{font-size:16px}#web{width:100vw}.row{gap:calc(var(--u)*2)}#hud .cl{padding:calc(var(--u)*${V?5:3})}#hud .btn,#hud .btn:active,#hud .btn[aria-pressed="true"]{padding:calc(var(--u)*${V?3:2.5}) calc(var(--u)*${V?5:3})}}
+@media(max-width:640px){#apt{width:auto}.tb{height:calc(var(--u)*${V?25:20})}.tt{line-height:calc(var(--u)*${V?24:19})}.sys,.mm{width:calc(var(--u)*${V?27:21})}.book{padding:calc(var(--u)*10) calc(var(--u)*9) calc(var(--u)*18)}.book .en{grid-template-columns:1fr}#wQ{font-size:16px}#web{width:100vw}.row{gap:calc(var(--u)*2)}#hud .cl{padding:calc(var(--u)*${V?5:3})}#hud .btn,#hud .btn:active,#hud .btn[aria-pressed="true"]{padding:calc(var(--u)*${V?3:2.5}) calc(var(--u)*${V?5:3})}}
 ${C?skinCGA(k):E?skinEGA(k):''}`}
 /* sixteen colors: what the rule gets wrong, or could do better */
 function skinEGA(k){const rule=(a,c)=>`{background:repeating-linear-gradient(transparent 0 calc(var(--lh) - var(--l)),${k(c)} calc(var(--lh) - var(--l)) var(--lh)),${a.includes('url')?a.replace(/^#\w+ /,''):`linear-gradient(${a},${a})`}}`;
@@ -10596,7 +10609,7 @@ function drawB(b,t,now,f8){const vis=floorsAt(b,t),back=b.row===1;if(vis<=0)retu
       const under=sea<0&&wy+RH*.4>sea+(back?HILL:0);
       if(q){const u=q.u,occ=occNow(u,t);id=u.id;if(occ.length){const R_=roomsOf(u,t,occ);
           kind=R_[q.i].k;col=R_[q.i].c;const per=14+u.id%17;on=h1(u.id,q.i,Math.floor((now+u.id)/per))<(LIT[c]||.6);if(!FAR){if(u._lf!==f8){u._lf=f8;u._la=liveUnit(u,t,now,R_)}for(const a of u._la)if(a.i===q.i||(a.mv&&a.f===f))A.push(a);if(A.length&&A.every(a=>a.s[4]==='sleep'&&!a.mv))on=on&&h1(u.id,q.i,5)<.3;else if(A.length)on=on||h1(u.id,q.i,6)<.7}
-          /* in real time it is lit when somebody is up in it, and when it is dark out */if(REAL)on=!!(litIn(u,R_)>>q.i&1)&&(lampAtDusk(u.id,q.i)||A.some(a=>GLOWS.test(a.s[4])))}
+          /* in real time it is lit when somebody is up in it, and when it is dark out */if(REAL)on=!!(litIn(u,R_)>>q.i&1)&&(lampAtDusk(u.id,q.i)||A.some(a=>GLOWS.test(a.s[4])));else if(u.id===LOOKU&&FXS.some(f=>f.k==='focus'))on=true/* the one being looked into has its lamp lit */}
         else if(post||ru>0){kind='ruin';if(c==='x'&&t<G.EB[8]&&ru<=0){kind=['z_living','z_kitchen','z_bed'][hx(u.id,q.i)%3];on=h1(u.id,q.i,71)<.9*(1-.5*clamp((t-G.EB[7])/(G.EB[8]-G.EB[7]),0,1));robot=1}}
         else kind=null}
       else{kind=pubKind(b,f,k,c);if(post||ru>0){kind='ruin'}else if(REAL){if(!FAR)A=seated(id,kind,k*CW+4,now);on=A.length>0||HRS.seat.has(id)||h1(id,Math.floor((now+id%400)/300))<openNow(kind,id);if(on&&!'cmyzgwx'.includes(c)&&!lampAtDusk(id,2)&&!A.some(a=>GLOWS.test(a.s[4])))on=false}else{const g=b.org&&ORGP.get(b.org);const pr=/^(inn|chap|stage|forge|bake)$/.test(kind)?.95:b.k==='works'||b.k==='brickmill'?.8:/off/.test(kind)?.34:.7;on=h1(id,Math.floor((now+id%50)/31))<pr;if(on&&g&&g.length&&!FAR){const n=b.fl*b.cw,me=f*b.cw+k;for(let j=me;j<g.length;j+=n){const p=g[j],K=RM[kind],s=K&&K.s.length?K.s[(Math.floor(j/n)+hx(p.id,Math.floor(now/23)))%K.s.length]:null;if(s&&T-p.b>12&&A.length<4&&!A.some(a=>a.s===s))A.push({p,s,x:k*CW+4+s[0],face:s[2],i:0,mv:0,emo:s[4]==='music'?'note':null,pub:1})}}}
@@ -10840,11 +10853,11 @@ function pubFx(e){const k=e.x.k,d=(a,o)=>addFx(a,o);switch(k){
   case'blizzard':case'cold1':case'wolves':d('snow',{dur:11});if(k==='wolves')d('wolf',{dur:12});break;case'wolves2':d('wolf',{dur:14});break;case'rain':d('rain',{dur:10,c:'#14141c'});break;case'storm':d('rain',{dur:9,c:'#9ab0d8'});break;case'smog':d('fog',{dur:10,c:'#8a7a4a'});break;case'heat':d('fog',{dur:8,c:'#c86a3a'});break;
   case'parade':case'moonwalk':case'forgiving':case'opening':case'fair':case'regatta':case'incorporated':case'handover':case'enoughvote':d('fw',{dur:10});if(k==='parade')d('confetti',{dur:10});break;case'bigshow':d('dark',{dur:3});d('fw',{dur:8});break;case'whale':d('whale',{dur:16,d:1});break;case'bees':break;case'fruit':d('confetti',{dur:6});break;case'millfire':{const b=G.B.find(b=>b&&(b.k==='works'||b.k==='brickmill')&&b.y0<=e.t&&b.y1>e.t);if(b)d('fire',{x:b.x,y:0,w:b.w,h:b.fl*CH,dur:9});d('glow',{dur:9,c:'#ff6a2a'});break}
   case'liftfall':d('dust',{x:0,y:0,w:90,dur:5});break;case'sickness':case'pox':case'cholera':case'flu':case'hush':case'murrain':case'fever3':d('fog',{dur:7,c:'#5a6a5a'});break;case'newsky':d('newsky',{dur:9});break;case'lowwater':break;case'lights2':d('glow',{dur:9,c:'#ffe8a0'});break}
-  if(!DIR.on&&!READING&&SPD<5)say_(capHtml(e,voiced(e)),'e'+e.id,7)}
+  if(!DIR.on&&!READING&&SPD<5)eventSay(e,null,7)}
 /* ---------- drawing them ---------- */
 function drawFx(now,t){const s=cam.s,q0=Math.max(2*DPR,Math.min(s,5*DPR));FXS=FXS.filter(f=>now-f.t0<f.dur);
   for(const f of FXS){const q=(now-f.t0)/f.dur;if(q<0)continue;switch(f.k){
-    case'focus':{const a=Math.min(1,q*9,(1-q)*6),x0=Math.round((f.x-cam.x)*s),y0=Math.round((f.y-cam.y)*s),w=Math.round(f.w*s),h=Math.round(f.h*s),z=Math.max(1,Math.round(1.5*DPR)),o=Math.floor(now*6)%2;if(x0>VW||y0>VH||x0+w<0||y0+h<0)break;ctx.globalAlpha=a*.9;ctx.fillStyle='#ffffff';for(let i=-4;i<w+4;i+=z*2){ctx.fillRect(x0+i+o*z,y0-4*DPR,z,z);ctx.fillRect(x0+i+(1-o)*z,y0+h+3*DPR,z,z)}for(let i=-4;i<h+4;i+=z*2){ctx.fillRect(x0-4*DPR,y0+i+(1-o)*z,z,z);ctx.fillRect(x0+w+3*DPR,y0+i+o*z,z,z)}ctx.globalAlpha=1;break}
+    case'focus':{const a=Math.min(1,(now-f.t0)*1.1,(1-q)*6),x0=Math.round((f.x-cam.x)*s),y0=Math.round((f.y-cam.y)*s),w=Math.round(f.w*s),h=Math.round(f.h*s),z=Math.max(1,Math.round(1.5*DPR)),o=Math.floor(now*6)%2;if(x0>VW||y0>VH||x0+w<0||y0+h<0)break;ctx.globalAlpha=a*.9;ctx.fillStyle='#ffffff';for(let i=-4;i<w+4;i+=z*2){ctx.fillRect(x0+i+o*z,y0-4*DPR,z,z);ctx.fillRect(x0+i+(1-o)*z,y0+h+3*DPR,z,z)}for(let i=-4;i<h+4;i+=z*2){ctx.fillRect(x0-4*DPR,y0+i+(1-o)*z,z,z);ctx.fillRect(x0+w+3*DPR,y0+i+o*z,z,z)}ctx.globalAlpha=1;break}
     case'pop':{const X=(f.x-cam.x)*s,Y=(f.y-cam.y)*s-q*16*DPR,a=q<.1?q*10:1-Math.max(0,(q-.55)/.45);if(X<0||X>VW)break;ctx.globalAlpha=a;ctx.fillStyle=f.c;if(f.g==='soul'){ctx.fillRect(Math.round(X-q0*.5+Math.sin(now*4+f.x)*q0),Math.round(Y-q*20*DPR),q0,q0*1.5);ctx.globalAlpha=1;break}const g=GLYPH[f.g]||GLYPH['!'],z=LOW?Math.max(1,Math.round(f.big?q0*1.25:q0*.8)):f.big?q0*1.25:q0*.8;for(let y=0;y<g.length;y++)for(let x=0;x<g[y].length;x++)if(g[y][x]==='X')ctx.fillRect(Math.round(X+(x-g[0].length/2)*z),Math.round(Y+(y-g.length)*z),Math.ceil(z),Math.ceil(z));ctx.globalAlpha=1;break}
     case'fire':{const a=q<.1?q*10:1-Math.max(0,(q-.7)/.3);for(let k=0;k<f.w*.9;k+=2){const h=f.h*(.35+.65*h1(k,Math.floor(now*9)))*a;R2(f.x+k,f.y-h,2,h,k%4?'#ff7a1a':'#ffb030',.75);R2(f.x+k,f.y-h*.45,2,h*.45,'#ffe070',.7)}for(let k=0;k<8;k++){const u=(now*.5+k/8)%1;R2(f.x+f.w*h1(k,3)-u*8,f.y-f.h-u*50,4+u*8,4+u*6,'#3a3440',.4*(1-u)*a)}glowAt(f.x+f.w/2,f.y-f.h/2,f.w,'#ff8a3a',.2*a);break}
     case'dust':{for(let k=0;k<16;k++){const u=clamp(q*1.4-h1(k,5)*.3,0,1);R2(f.x+(h1(k,1)-.5)*f.w*(1+u*1.6)-6,f.y-h1(k,2)*40*(u+.1),8+u*14,6+u*10,'#8a8478',.34*(1-q))}break}
@@ -11181,6 +11194,152 @@ function realTick(now){readClock();SPDNOW=PAUSE||!G?0:RSPD;if(!SPDNOW)return;con
 function hoursStep(dt){if(REAL&&G){weatherNow(dt);refreshHours()}sunStep(dt)}
 
 /* ============================================================
+   Who somebody is, in a few lines.
+
+   What the little windows say: how old somebody is and what they do,
+   what they are like, who they belong to and who they won't speak to,
+   and what they are doing just now, which is what you can see them
+   doing. The first Big Apple Sam told you that much about everybody,
+   and so does this one. What they thought about it is in their
+   papers, one click further in.
+
+   All of it is from the record, as it stood on the day: nothing from
+   later on, and no secret told. Only, now and then, that somebody has
+   one.
+   ============================================================ */
+/* a name to follow: to their window as long as they live here, and to their papers when they don't */
+const nmLink=(W,p,t,s)=>{const n=esc(curl(s||nameAt(W,p,t)));return p.d>t&&inTown(p,t)?`<a href="#p${p.id}" data-look="${p.id}">${n}</a>`:`<a href="#p${p.id}" data-go="p${p.id}">${n}</a>`};
+/* a sentence from the record, with its names made to lead to windows */
+const recLine=(W,e,t)=>html(curl(capt(W,e))).replace(/data-go="p(\d+)"/g,(a,i)=>{const p=W.P[+i];return p&&p.d>t&&inTown(p,t)?`data-look="${i}"`:a});
+const countOf=(n,w)=>`${nwords(n)} ${w}${n===1?'':'s'}`;
+const ageWords=(p,t)=>{const a=t-p.b;return p.sam?'looks about forty-five':a>=2?String(Math.floor(a)):a*12>=1?countOf(Math.floor(a*12),'month')+' old':countOf(Math.max(1,Math.floor(a*52)),'week')+' old'};
+
+/* ---------- doors ---------- */
+const APTK=/^(walkup|apartment|slab|deco|tower|stack|hive|hq\d)$/;
+/* the house, and which door when it has several */
+function doorOf(W,u,t){const b=W.B[u.b],n=bname(W,b,Math.min(t,b.y1-.1)),L=b.us.map(i=>W.U[i]);if(L.length<2)return n;const row=L.filter(v=>v.f===u.f).sort((x,y)=>x.c-y.c),k=row.indexOf(u);if(APTK.test(b.k))return`${n}, Apt ${u.f+1}${String.fromCharCode(65+k)}`;
+  return`${n}, ${u.f?ORD(u.f+1)+' floor':'ground floor'}${row.length>1?' '+(row.length===2?['left','right'][k]:k===0?'left':k===row.length-1?'right':'middle'):''}`}
+/* where somebody is from here */
+function whereTo(W,p,q,t){if(q.d<=t)return`died in ${Math.floor(q.d)}`;if(!inTown(q,t)){const l=leftFor(q);return l&&l<=t?`left in ${Math.floor(l)}`:'away'}const v=homeAt(W,q,t);if(!v)return'';const u=homeAt(W,p,t),b=W.B[v.b],a=u&&W.B[u.b];if(u===v)return'in the same house';if(a===b)return v.f>u.f?'upstairs':v.f<u.f?'downstairs':'across the hall';
+  return a&&a.row===b.row&&Math.max(b.x-a.x-a.w,a.x-b.x-b.w)<LOTW*.9?'next door':bname(W,b,t)}
+
+/* ---------- work ---------- */
+function workOf(W,p,t){const j=jobAt(p,t),g=W.G[orgAt(p,t)],a=t-p.b,c=eraC(W,t);
+  if(j&&!/^(child|none)$/.test(j)){if(!g||g.end<=t||/ at /.test(j)||/^(rail|police|fire|library|hall)$/.test(g.k)||g.k==='bakery'&&c==='t'||g.k==='healer'&&'vt'.includes(c))return cap(j);const o=orgName(W,g,t);return orgHeadAt(W,g,t)===p&&/^(mill|inn|bakery|forge|press|bank|theater|ghost|shop)$/.test(g.k)?`Runs ${o}`:`${cap(j)} at ${o}`}
+  if(a<15){const s=W.org.school;return a>=6&&!'vk'.includes(c)&&(c!=='t'||h1(p.id,831)<.6)&&s&&s.t<=t&&s.end>t?`Goes to ${orgName(W,s,t)}`:''}
+  for(let i=p.jobs.length-1;i>=0;i--)if(p.jobs[i][2]<=t&&p.jobs[i][0]&&!/^(child|none)$/.test(p.jobs[i][0]))return`Used to be ${aan(p.jobs[i][0])}`;return''}
+
+/* ---------- what they are like ---------- */
+const NATW=[['kind','hard to warm to'],['quick-tempered','slow to anger'],['ambitious','in no hurry'],['honest','a liar when it suits'],['curious','not curious'],['devout','not a churchgoer'],['melancholy','cheerful'],['funny','not much for jokes']],
+  NATK=[['kind','shy'],['quick-tempered','quiet'],['determined','dreamy'],['honest','a teller of tall stories'],['full of questions','hard to surprise'],['',''],['serious','cheerful'],['funny','solemn']],
+  WANTW={leave:'wants to leave',own:'wants a place of {his} own',child:'wants a child',forgiven:'wants to be forgiven',remembered:'wants to be remembered',know:'wants to know how it all works',quiet:'wants some quiet',love:'looking for somebody',make:'wants to make something that lasts',god:'waiting for a sign',even:'wants to get even',home:'wants everybody at one table'};
+function natureOf(W,p,t){const a=t-p.b;if(a<3)return'';const L=a<13?NATK:NATW,A=[];p.tr.forEach((v,i)=>{const d=v-50,w=L[i][d>0?0:1];/* nothing unkind about the family */if(!w||p.cam&&(i===PIE||d<0&&i!==TEMP&&i!==AMB&&i!==GLO))return;A.push([Math.abs(d)+h1(p.id,i,901)*4,w])});A.sort((x,y)=>y[0]-x[0]);const B=A.filter(z=>z[0]>18).slice(0,2).map(z=>z[1]);
+  const w=p.want,ok=w&&!p.cam&&w.t<=t&&a<82&&!(w.k==='child'&&(p.cam||a>44||kidsAt(W,p,t).length))&&!(w.k==='love'&&(p.cam||spouseAt(W,p,t)))&&!(w.k==='own'&&/^Runs/.test(workOf(W,p,t)))?WANTW[w.k].replace('{his}',he(p,'his')):'';return cap([list(B),ok].filter(Boolean).join('; '))}
+/* how they are today: what has happened to them lately, or else the weather in their own head */
+const MOODW={tear:'low',heart:'happy',anger:'angry',sweat:'worried',sparkle:'pleased',sigh:'sad','!':'shaken',idea:'full of an idea'};
+function moodOf(W,p,t){const a=t-p.b;if(a<3)return'';const gone=q=>q&&q.d<=t&&t-q.d<.9;if(gone(widowedAt(W,p,t))||gone(W.P[p.ma])||gone(W.P[p.pa])||p.ch.some(i=>gone(W.P[i])))return'grieving';
+  for(let i=p.ev.length-1;i>=0;i--){const e=W.E[p.ev[i]];if(!e||e.t>t)continue;if(t-e.t>.5)break;if(e.ty==='contest'&&e.r.b===p.id)return'sore about it';if(EVEMO[e.ty]&&!(e.ty==='born'&&e.r.a===p.id)&&!(e.s&&!knows(e,p.id,t)))return MOODW[EVEMO[e.ty]]||''}
+  const v=h1(p.id,Math.floor(t*12),902)*.8+(100-p.tr[GLO])*.004;if(p.cam)return v<.5?'content':v<.75?'hopeful':'in good spirits';const A=a<13?[[.2,'bored'],[.38,'up to something'],[.5,'thinking about something'],[.85,'content'],[2,'in high spirits']]:[[.2,'a little blue'],[.3,'tired'],[.4,'restless'],[.48,'out of sorts'],[.57,'somewhere else'],[.76,'content'],[.86,'not bad'],[.97,'hopeful'],[2,'in good spirits']];return A.find(z=>v<z[0])[1]}
+
+/* ---------- who they have, and who they have had enough of ---------- */
+const GRUDGE={quarrel:(e,q,y)=>`Not speaking to ${q} since ${y}, over ${TOPN[e.x.topic]||'nothing much'}`,spite:(e,q,y)=>`At war with ${q} since ${y}, over ${TOPN[e.x.topic]||'nothing much'}`,fight:(e,q,y)=>`Came to blows with ${q} in ${y}`,
+  blamed:(e,q,y,a,p)=>a?`Sure that ${q} took ${e.x.what||'something'}`:`Blamed by ${q} for taking ${e.x.what||'something'}`,cheated:(e,q,y,a,p)=>a?`Has not been forgiven by ${q} for the sums at ${e.x.nm||'the shop'}`:`Was cheated by ${q} in ${y}`,rumor:(e,q,y,a)=>a?`Told tales about ${q} in ${y}, and it got back`:`Has not forgiven ${q} for what was said in ${y}`,
+  jilted:(e,q,y,a)=>a?`Was left at the church by ${q} in ${y}`:`Left ${q} at the church in ${y}`,willquarrel:(e,q,y)=>`Not speaking to ${q} since ${y}, over the will`,oldgrudge:(e,q)=>`Has a grudge against ${q} that is older than either of them`,feudstart:(e,q,y)=>`At war with ${q}’s whole family since ${y}`};
+const kinWord={mil:'mother-in-law',fil:'father-in-law'};
+/* the ones worth a line, the best first. Each is {q, e, w, s}: who, which event made it so, how much it matters, and the words */
+function tiesOf(W,p,t,o={}){const a=t-p.b,L=[],done=new Set(),home=new Set((o.home||[]).map(q=>q.id)),kid=a<13,N=q=>nmLink(W,q,t),at=q=>{const s=whereTo(W,p,q,t);return s?` (${esc(curl(s))})`:''},here=homeAt(W,p,t);
+  const near_=q=>{const v=homeAt(W,q,t);return v&&here?(v.b===here.b?.8:Math.abs(W.B[v.b].x-W.B[here.b].x)<LOTW*3?.4:0):0},add=(q,w,s,e)=>{L.push({q,e:e||0,w:w+near_(q)+h1(p.id,q.id,904)*.3,s:s.replace(/'/g,'’')})};
+  for(const z of relsAt(p,t)){const q=W.P[z.q];if(!q||done.has(q.id))continue;done.add(q.id);const r=relAt(p,q,t);if(!r)continue;const e=W.E[r.e],y=Math.floor(r.t),in_=q.d>t&&inTown(q,t),old=(t-r.t)*.035,mine=e&&e.r.a===p.id;if(e&&e.s&&!isOut(e,t))continue;if(home.has(q.id)&&r.k!=='enemy')continue;if(kid&&!/best|friend|raised/.test(r.k)||p.cam&&/enemy|rival|owe|lover|ex/.test(r.k))continue;
+    switch(r.k){
+      case'best':add(q,(in_?5:2.4)-old*.3,`Best friend: ${N(q)}${at(q)}`,r.e);break;
+      case'friend':if(in_)add(q,2+Math.min(2,(r.w||0)*.2)-old*.4,`Friend: ${N(q)}${at(q)}`,r.e);break;
+      case'enemy':if(in_){const f=e&&GRUDGE[e.ty];add(q,4.9-old,f?f(e,N(q)+(e.ty==='quarrel'||e.ty==='spite'||e.ty==='willquarrel'||e.ty==='fight'?at(q):''),y,mine,p):`Not speaking to ${N(q)}${at(q)}`,r.e)}break;
+      case'rival':if(in_)add(q,3.1-old,`Rival: ${N(q)}${at(q)}`,r.e);break;
+      case'saved':add(q,(in_?3.6:2.2)-old,`Saved ${N(q)}’s life in ${y}`,r.e);break;case'savedby':add(q,(in_?4.3:3)-old,`Owes ${he(p,'his')} life to ${N(q)}, since ${y}`,r.e);break;
+      case'owes':if(in_)add(q,3.5-old*2,`Owes ${N(q)} money`,r.e);break;case'owed':if(in_)add(q,3.2-old*2,`${N(q)} owes ${he(p,'him')} money`,r.e);break;
+      case'mentor':if(in_)add(q,2.8-old,`Taught ${N(q)} the trade`,r.e);break;case'pupil':add(q,(in_?3:1.8)-old,`Learned the trade from ${N(q)}`,r.e);break;
+      case'nod':if(in_)add(q,3.4-old*.4,`Nods to ${N(q)} every morning. They have never spoken`,r.e);break;
+      case'ex':if(in_&&e&&(e.ty==='refused'||e.ty==='jilted'))add(q,2.6-old,mine?`Once asked ${N(q)} to marry ${he(p,'him')}`:`Once said no to ${N(q)}`,r.e);else if(in_)add(q,2.9-old,`Used to be with ${N(q)}`,r.e);break;
+      case'lover':if(in_)add(q,4.4-old,`Everybody knows about ${he(p,'him')} and ${N(q)}`,r.e);break;
+      case'raised':if(q.b<p.b-12)add(q,(in_?3.4:2)-old*.3,`Brought up by ${N(q)}`,r.e);else if(in_&&p.b<q.b-12)add(q,2.8-old*.5,`Brought up ${N(q)}`,r.e)}}
+  if(a>=16){/* one of the family who lives somewhere else */let b=null,bs=-1;const fam=(i,w)=>{const q=W.P[i];if(!q||q===p||home.has(q.id)||q.b>t||q.d<=t||!inTown(q,t)||q.ad&&q.arr>t)return;const s=near_(q)+h1(p.id,q.id,905)*.5+w;if(s>bs){bs=s;b=q}};fam(p.ma,.5);fam(p.pa,.4);for(const i of p.ch)fam(i,.3);for(const i of[p.ma,p.pa])if(i)for(const j of W.P[i].ch)fam(j,0);if(b){const w=relOf(W,p,b,t);if(w&&!done.has(b.id)||w&&!L.some(z=>z.q===b))add(b,2.7,`${cap(kinWord[w]||w)}: ${N(b)}${at(b)}`)}
+    const w=widowedAt(W,p,t);if(w&&t-w.d<40)add(w,5.2-(t-w.d)*.1,`${p.g==='f'?'Widow':'Widower'} of ${N(w)}, who died in ${Math.floor(w.d)}`);const s=spouseAt(W,p,t);if(s&&!home.has(s.id)&&s.d>t)add(s,6,`Married to ${N(s)}${at(s)}`)}
+  return L.sort((x,y)=>y.w-x.w)}
+/* that there is something, and not what */
+function secretHint(W,p,t){if(p.cam||t-p.b<15)return'';let b=null,bs=0;for(const i of new Set([...(p.sec||[]),...p.ev])){const e=W.E[i];if(!e||!e.s||e.t>t||isOut(e,t)||!knows(e,p.id,t)||e.r.a!==p.id&&e.r.b!==p.id)continue;const w=(e.w||1)-(t-e.t)*.06+1;if(w>bs){bs=w;b=e}}if(!b)return'';const K=b.kn.filter((i,n)=>i!==p.id&&b.kt[n]<=t&&W.P[i]&&W.P[i].d>t&&inTown(W.P[i],t)&&!W.P[i].cam),y=Math.floor(b.t);return K.length===1?`Has kept a secret since ${y}, with ${nmLink(W,W.P[K[0]],t)}`:K.length?`Has kept a secret since ${y}, and ${nwords(K.length)} others know`:`Has kept a secret since ${y}`}
+
+/* ---------- a household ---------- */
+const unionAt=(W,p,q,t)=>{for(let i=p.sp.length-1;i>=0;i--){const u=W.N[p.sp[i]];if(u.t<=t&&u.end>t&&(u.a===q.id||u.b===q.id))return u}return null};
+/* the people behind one door: whose place it is first, then the one they share it with, then everybody else by age */
+function houseOf(W,u,t){const A=occNow(u,t).filter(p=>p.b<=t&&p.d>t),kin=p=>A.reduce((n,q)=>n+(q!==p&&relOf(W,p,q,t)?1:0),0);let h=null,bs=-1;for(const p of A){const a=t-p.b,s=(a<16?0:100)+kin(p)*10+Math.min(70,a)*.1+(jobAt(p,t)?2:0)-(a>66?8:0);if(s>bs){bs=s;h=p}}
+  /* the family: it is Sam's place, or Emma's */h=A.find(p=>p.cam==='sam')||A.find(p=>p.cam==='emma')||h;const s=h&&spouseAt(W,h,t),m=s&&A.includes(s)?s:null,big=p=>t-p.b>=16;return{head:h,mate:m,A:[h,m,...A.filter(p=>p!==h&&p!==m).sort((x,y)=>big(x)===big(y)?x.b-y.b||x.id-y.id:big(x)?-1:1)].filter(Boolean)}}
+/* what somebody is to the others in there */
+function relHere(W,H,p,t){const{head:h,mate:m,A}=H,f=p.g==='f',of=(q,w)=>`${q.f}’s ${w}`,w=(q)=>{const r=relOf(W,q,p,t);return r&&!/^(ex|late)/.test(r)?kinWord[r]||r:''};if(!h||p===h||camKid(p))return'';if(p===m){const n=unionAt(W,h,m,t);return of(h,n&&n.k!=='wed'?(can(W,t)<1950?'companion':'partner'):f?'wife':'husband')}
+  const a=w(h),b=m?w(m):'';if(a&&a===b)return`their ${a}`;if(a)return of(h,a);if(b)return of(m,b);for(const q of A)if(q!==p&&spouseAt(W,q,t)===p)return of(q,f?'wife':'husband');for(const q of A)if(q!==p&&w(q))return of(q,w(q));if(relsAt(p,t).some(z=>z.k==='raised'&&A.some(q=>q.id===z.q&&q.b<p.b)))return'taken in';return t-p.b<15?'staying here':can(W,t)<1965?'lodger':'roommate'}
+/* and how things stand there altogether */
+function homeLine(W,u,H,t){const o=[],{head:h,mate:m,A}=H;let soon=null;for(const p of A)if(p.g==='f'&&t-p.b>15&&t-p.b<54)for(const i of p.ev){const e=W.E[i];if(e&&e.ty==='born'&&e.r.ma===p.id&&e.t>t&&e.t<t+.58)soon=e}
+  if(soon){const n=Math.round((soon.t-t)*12);o.push(n>0?`expecting a baby in ${countOf(n,'month')}`:'expecting a baby any day now')}else{const b=A.find(p=>t-p.b<1);if(b)o.push(`up nights with ${b.f}`)}
+  if(m){const n=unionAt(W,h,m,t),y=n?Math.floor(t-n.t):0;if(n)o.push(y<1?(n.k==='wed'?'newlyweds':'together since this year'):`${n.k==='wed'?'married':'together'} ${y===1?'a year':y+' years'}`)}else if(A.length===1&&t-h.b>15)o.push('lives alone');
+  const s=u.occ.filter(x=>x[1]<=t&&x[2]>t).map(x=>x[1]);if(s.length&&t-Math.min(...s)<1&&t-W.B[u.b].y0>1.5)o.push('just moved in');return cap(o.join(', '))}
+
+/* ---------- what there is to read ---------- */
+/* what has happened to them lately, as far as anybody knows; the newest first */
+function latelyOf(W,A,t,n,skip=[]){const seen=new Set(skip),o=[];for(const p of A)for(const i of p.ev){if(seen.has(i))continue;const e=W.E[i];if(!e||e.t>t||t-e.t>8||!isOut(e,t)||!TX[e.ty]||e.ty==='pub')continue;seen.add(i);o.push([e,(e.w||1)+(e.sg!==undefined?1.5:0)-(t-e.t)*.7])}return o.sort((a,b)=>b[1]-a[1]).slice(0,n).map(z=>z[0]).sort((a,b)=>b.t-a.t)}
+/* what it is called, what they wrote it in */
+function paperOf(W,p){const S=shelf(W,p),s=S[S.length-1];return!s?'What others wrote':s.m[0]==='u'?(p.g==='f'?'Her story':'His story'):docName(s)}
+
+/* ---------- what they are doing ----------
+   w is the spot they are in: {u, i, s, a}, the home, which room, which of its places (see 42_rooms.js), and since when. Outside real time
+   it is always an evening. */
+const he=(p,k)=>PR[k][PGN(p)];
+function doing(p,w,R){const[,,,,act,prop]=w.s,c=eraS(T),H=HOURS[c]||HOURS.v,d=REAL?dayOf(p):null,h=REAL?RC.h2:H[1]+.8,up=d?h-d.w:11,left=d?d.b-h:2.6,y=can(G,T),K=R[w.i]&&RM[R[w.i].k],fire_=K&&K.L==='fire',v=k=>h1(p.id,Math.floor(w.a),k),pk=A=>A[Math.floor(v(1)*A.length)],
+    meal=h<11.3?(up<2.6||h<9.6?'breakfast':''):h<14.3?('vtskh'.includes(c)?'dinner':'lunch'):h>H[1]-1.4&&h<H[1]+2.2?('mygze'.includes(c)?'dinner':'supper'):'',u=w.u,
+    others=(REAL?occNow(u,T).filter(q=>q!==p&&q._w&&q._w.u===u&&q._w.i===w.i&&q._w.st!=='sleep'&&q._w.s[4]!=='dream'):Object.values(u&&u._life||{}).filter(o=>o.p&&o.p!==p&&o.i===w.i&&o.s&&!/sleep|dream/.test(o.s[4])).map(o=>o.p)).filter(q=>T-q.b>2);
+  switch(act){
+    case'sleep':return'asleep';
+    case'sit':return fire_?pk(['sitting by the fire','sitting by the fire, doing nothing']):pk(['sitting down','sitting still, for once']);
+    case'warm':return'keeping warm by the fire';
+    case'cook':return meal?`getting ${meal}`:'cooking something';
+    case'bake':return'baking';
+    case'eat':return prop==='paper'?(meal?`at ${meal}, with the paper`:'reading the paper at the table'):meal?`having ${meal}`:/cup|mug/.test(prop||'')?'having something hot':'having something to eat';
+    case'drink':return'having a drink';
+    case'kid':if(T-p.b>=13)return prop==='pad'?(y<1985?'sitting on the floor':'on the floor with a screen'):'sitting on the floor';return prop==='pad'?(y<1985?'on the floor with a toy':'on the floor with a screen'):prop==='blocks'?'building something on the floor':'playing on the floor';
+    case'talk':{const O=others.filter(q=>q.f!==p.f),L=O.length?O:others;return L.length?`talking to ${L[hx(p.id,L.length)%L.length].f}`:'standing at the window'}
+    case'sew':return fire_?pk(['mending by the fire','knitting by the fire']):pk(['mending','knitting']);
+    case'weave':return'at the loom';
+    case'pray':return`saying ${he(p,'his')} prayers`;
+    case'read':return prop==='letter'?'reading a letter again':prop==='paper'?'reading the paper':prop==='pad'?'reading off a screen':left<.6?'reading in bed':'reading';
+    case'write':return prop==='letter'?'writing a letter':'writing something down';
+    case'music':return prop==='keys'?'playing the piano':'playing the guitar';
+    case'dance':return others.length?'dancing':'dancing alone';
+    /* at the wardrobe: about the clothes in it, never about what they have on. This is a camera at a window */
+    case'dress':return up<1.5?'looking for the other shoe':left<1?'putting out clothes for tomorrow':pk(['putting the washing away','hanging up a coat']);
+    case'wash':return'doing the dishes';
+    case'phone':return y<2005?'on the telephone':'on the phone';
+    case'phone2':return y<2005?'lying awake':`in bed with ${he(p,'his')} phone`;
+    case'tv':return y<1951?'listening to the radio':prop==='popcorn'?'watching television, with popcorn':'watching television';
+    case'pc':return y<1982?'typing':'at the computer';
+    case'yoga':return'stretching';
+    case'paint':return'painting';
+    case'water':return'watering the plants';
+    case'fix':return'fixing something';
+    case'ghost':return'talking to somebody who is not there';
+    case'dream':return'having a rented dream';
+    case'work':return'working';
+    case'serve':return'behind the bar';case'preach':return'going over the sermon';case'teach':return'at the blackboard';case'nurse':return'on the ward';case'act':return'on stage';case'shop':return'looking along the shelves'}return'at home'}
+/* in real time, and not at home */
+const placeName=b=>{const g=b.org&&G.G[b.org];return g?orgName(G,g,T):b.nm||''};
+function outDoing(p,s){const q=HRS.place.get(p.id),at=q?placeName(q.b):'',m=q?[...HRS.place.values()].filter(z=>z.b===q.b).length-1:0,w=!q?'':m>1?`, with ${nwords(m)} others`:m===1?', with one other person':', and nobody else is';
+  switch(s){case'work':return`at work${at?' at '+at:''}`;case'school':return'in school';case'church':return'in church';case'inn':return at?`at ${at}${w}`:'out for the evening';case'show':return at?`at ${at}${w}`:'at a show';case'walk':{const{L}=dayOf(p),i=L.findIndex(z=>z[0]>RC.h2),n=i<0?'':L[i][1];return{work:'on the way to work',home:'on the way home',school:'on the way to school',church:'on the way to church'}[n]||'out'}}return'out'}
+/* what somebody is doing just now, for after their name: "mending by the fire" */
+function nowOf(p,u){const t=T,a=t-p.b,s=REAL?stateOf(p):'';if(REAL&&!atHome(s))return outDoing(p,s);if(a<1.4)return REAL&&s==='sleep'?'asleep':['asleep','wide awake','asleep','crying','looking at the ceiling','asleep'][Math.floor(h1(p.id,Math.floor(NOW/25),903)*6)];if(!u)return'at home';const R=roomsOf(u,t,occNow(u,t));
+  if(REAL){const w=whereIn(p,u,R);return w?(s==='up'?'awake, and ':'')+doing(p,w,R):'at home'}
+  /* nobody draws them from far away, but they go on with what they do */const f8=Math.floor(NOW*8);if(!u._life||!(Math.abs(f8-u._lf)<9)){u._lf=f8;u._la=liveUnit(u,t,NOW,R)}const o=u._life[p.id];return o&&o.s?doing(p,{u,i:o.i,s:o.s,a:o.until},R):'out of sight just now'}
+/* and after that, in real time */
+const hourAt=h=>{let m=Math.round(h*12)*5%1440;if(m<0)m+=1440;const H_=Math.floor(m/60),x=String(m%60).padStart(2,'0');return H12?`${(H_+11)%12+1}:${x} ${H_<12?'am':'pm'}`:`${H_}:${x}`};
+function thenOf(p){if(!REAL||NIGHT||T-p.b<1.4)return'';const{L}=dayOf(p),s=stateOf(p);let i=L.findIndex(z=>z[0]>RC.h2);if(i<0)return'';const z=L[i][0];while(i<L.length&&(L[i][1]==='walk'||L[i][1]===s))i++;const n=i<L.length?L[i][1]:'',w=s==='sleep'&&n==='home'?'up':{work:'off to work',school:'off to school',church:'to church',inn:'out for the evening',show:'to a show',sleep:'to bed',home:'home'}[n];return w?`then ${w} at ${hourAt(z)}`:''}
+
+/* ============================================================
    Growing a valley, and the clock that runs it.
    ============================================================ */
 const $=id=>document.getElementById(id);
@@ -11199,20 +11358,20 @@ let SPD=.3,PAUSE=false,READING=false,GROWING=null,NEXT=null,WSEED=5,WPATH='',WPA
 function grow(seed,cyc,prev,opt,onYear,done,budget=26){let stop=false;const W=newWorld(seed,cyc,prev,opt);const it=annals(W),later=SAVER?f=>after(0,f):setTimeout;if(SAVER)budget=budget>12?400:5;const step=()=>{if(stop)return;const a=performance.now();let z;do{z=it.next()}while(!z.done&&performance.now()-a<budget);if(z.done){W.ET=W.E.filter(Boolean).map(e=>e.id).sort((p,q)=>W.E[p].t-W.E[q].t);done(W);return}if(onYear)onYear(W,z.value);later(step,budget>12?0:24)};later(step,10);return{stop(){stop=true}}}
 function showLoad(W,y,before){$('ldy').textContent=Math.floor(y||W.EB[0]);$('ldb').style.width=Math.round(clamp((y-W.EB[1])/(W.EB[8]-W.EB[1]),0,1)*100)+'%';$('ldt').textContent=`${before?'The valley before this one · ':''}${ERANAME[eraK(W,y||W.EB[0])]}${W.P.length>40?` · ${W.P.length.toLocaleString('en-US')} lives so far`:''}`}
 /* put a finished valley on the screen */
-function enter_(W,t){G=W;T=t;RYEAR=null;WSEED=W.seed;WPATH=W.path;WPACE=W.pace;makeSky(W.sky);FXS=[];liveAt=-1e9;extAt=-1e9;CCOL.clear();LOOKS.clear();ARTC.clear();bufF=-1;bufBox=null;seekEvents(t);DIR.reset();tlDirty=1}
+function enter_(W,t){WIN.close();G=W;T=t;RYEAR=null;WSEED=W.seed;WPATH=W.path;WPACE=W.pace;makeSky(W.sky);FXS=[];liveAt=-1e9;extAt=-1e9;CCOL.clear();LOOKS.clear();ARTC.clear();bufF=-1;bufBox=null;seekEvents(t);DIR.reset();tlDirty=1}
 function begin(seed,o={},t,then){if(o.prev)dated(o.prev);if(GROWING)GROWING.stop();if(NEXT&&NEXT.stop)NEXT.stop();NEXT=null;$('load').classList.remove('off');$('load').hidden=false;if(o.soft)$('load').style.background='#03040bcc';const t0=performance.now();
   /* a later valley has the one before it in the ground. A link only says which one that was, so that one is grown first */
   if(o.up&&!o.prev){GROWING=grow(o.up.seed,o.cyc-1,null,{path:o.up.path,pace:o.up.pace||undefined,from:o.up.from||undefined,line:o.up.line},(W,y)=>showLoad(W,y,1),W=>begin(seed,{...o,prev:leftovers(W)},t,then));return}
   GROWING=grow(seed,o.prev?o.cyc:1,o.prev||null,{path:o.path||undefined,pace:o.pace||undefined},showLoad,W=>{GROWING=null;const first=!G;let at=t===undefined||t===null?REAL?(W.EB[4]+W.EB[5])/2/* in the city: in real time it would be an empty forest for years */:W.EB[1]-6:t;if(at<W.EB[0]&&W.sh)at+=W.sh;/* from when every valley began in 1500 again */at=clamp(at,W.EB[0],W.EB[9]-1);enter_(W,at);const a=autoCam(T);if(first||o.jump!==0){cam.s=a.s;cam.x=a.x;cam.y=a.y;fly=null;clampCam()}$('load').classList.add('off');setTimeout(()=>{$('load').hidden=true},1200);if(first&&hands.mini){/* as it was left; on a screen with no room for it, an icon */const m=store('mini');hands.mini(m===null?innerHeight<560:!!m,1)}poke();DIR.hold=NOW+16;/* the whole valley first, before anything closer */window.__ready=Math.round(performance.now()-t0);if(!first)hash_();save_();if(then)then(W)})}
 /* When the forest has come all the way back, something else is founded in it. The year goes on from where it was. */
-function nextCycle(){if(NEXT&&NEXT.W){const W=NEXT.W,q=W.prev;NEXT=null;enter_(W,Math.max(W.EB[0],T));if(location.hash)hash_();save_();if(typeof READ_!=='undefined')READ_.clear();say_(`<b>${Math.floor(T)}</b> The forest again. That was ${esc(q.town)}${q.born?`. It was here for ${q.gone-q.born} years`:''}.`,'',9);return true}return false}
+function nextCycle(){if(NEXT&&NEXT.W){const W=NEXT.W,q=W.prev;NEXT=null;enter_(W,Math.max(W.EB[0],T));if(location.hash)hash_();save_();if(typeof READ_!=='undefined')READ_.clear();say_(`The forest again. That was ${esc(q.town)}${q.born?`. It was here for ${q.gone-q.born} years`:''}.`,'',9);return true}return false}
 function prepNext(){if(NEXT||!G||T<G.EB[8]-20)return;const W0=G;NEXT={};const h=grow(nextSeed(W0.seed),W0.cyc+1,leftovers(W0),{pace:WPACE,path:SAVER&&PATHS[SAVER.future]?SAVER.future:undefined},null,W=>{if(G===W0)NEXT={W};else NEXT=null},6);NEXT.stop=h.stop}
 let tlDirty=1,lastSave=0;const save_=()=>{if(!G||SAVER)return;/* in real time: which year here goes with this one (r), so that it is the right day when somebody comes back to it */const t=(REAL?Math.floor:Math.round)(T*10)/10,r=REAL&&RYEAR!==null?RYEAR:undefined;store('last',{s:G.seed,f:G.path,p:G.pace,t,r,c:G.cyc,b:G.prev||undefined});sess('at',{h:location.hash,t,r})};
 const sameUp=(u,b)=>u.seed===b.seed&&u.path===b.path&&(!u.pace||u.pace===b.pace)&&(!u.from||u.from===b.from)&&(!u.line.length||u.line.join()===(b.line||[]).join());
 /* what was on the screen last time, if that is what the address asks for (or if it asks for nothing) */
 function last_(h){const l=store('last');if(!l||!l.s)return null;const b=l.c>1&&l.b&&Array.isArray(l.b.relics)?dated(l.b):null;if(h&&(h.seed!==l.s||h.path&&h.path!==l.f||h.pace&&h.pace!==l.p||(h.cyc||1)!==(b?l.c:1)||h.up&&b&&!sameUp(h.up,b)))return null;return{seed:l.s,path:l.f,pace:l.p,t:l.t,r:l.r,cyc:b?l.c:1,prev:b}}
 /* one frame of time */
-function tick(now,dt){if(REAL)realTick(now);else{const slow=DIR.slow();let v=PAUSE||READING||!G?0:SPD*slow;SPDNOW=v;if(v>0){const t1=T+dt*v;stepEvents(t1);T=t1;if(T>=G.EB[9]-.5){if(!nextCycle()){T=G.EB[9]-.5;SPDNOW=0}}}}prepNext();if(now-lastSave>6){lastSave=now;save_()}}
+function tick(now,dt){if(REAL)realTick(now);else{/* with somebody's window open the years go slowly, and at the faster speeds not quite so slowly */let v=PAUSE||READING||!G?0:WIN.on?Math.min(SPD,Math.max(.03,SPD*.1)):SPD*DIR.slow();SPDNOW=v;if(v>0){const t1=T+dt*v;stepEvents(t1);T=t1;if(T>=G.EB[9]-.5){if(!nextCycle()){T=G.EB[9]-.5;SPDNOW=0}}}}prepNext();if(now-lastSave>6){lastSave=now;save_()}}
 function jump(t){if(!G)return;T=clamp(t,G.EB[0],G.EB[9]-.6);if(REAL)realJump();seekEvents(T);liveAt=-1e9;extAt=-1e9;FXS=[];DIR.reset();tlDirty=1;if(READING)READ_.fresh()}
 /* ---------- the strip of years ---------- */
 const TLC={f:'#1f4a2e',v:'#6a5a34',t:'#7a4a34',s:'#5a4450',c:'#4a4a86',m:'#3a6a9a',y:'#a82a86',k:'#4a4440',g:'#3a8a52',h:'#4a6a46',w:'#1f7a92',z:'#8a86a8',x:'#3a3a44',e:'#a8743a'};
@@ -11236,80 +11395,32 @@ let hudS='',tlT=-1e9;
    What the camera does in real time.
 
    Mostly nothing: it looks at the valley. Every minute or so it goes to
-   somebody's window for a while and says what they are doing, which is
-   what you can see them doing, and then what they will write down about
-   today. Over the whole valley it says what happened lately, what
-   happened years ago this week, and who is still up.
+   somebody's window for a while and says who is in there and what they
+   are doing, which is what you can see them doing. Over the whole valley
+   it says what happened lately, what happened years ago this week, and
+   who is still up.
    ============================================================ */
-const nowLabel=()=>NIGHT?'This evening':clockText();
-const he=(p,k)=>PR[k][PGN(p)];
-/* what somebody is doing, for a sentence that begins with their name */
-function doing(p,w,R){const[,,,,act,prop]=w.s,c=eraS(T),d=dayOf(p),h=RC.h2,up=h-d.w,left=d.b-h,y=can(G,T),K=RM[R[w.i].k],fire_=K&&K.L==='fire',v=k=>h1(p.id,Math.floor(w.a),k),pk=A=>A[Math.floor(v(1)*A.length)],H=HOURS[c]||HOURS.v,
-    meal=h<11.3?(up<2.6||h<9.6?'breakfast':''):h<14.3?('vtskh'.includes(c)?'dinner':'lunch'):h>H[1]-1.4&&h<H[1]+2.2?('mygze'.includes(c)?'dinner':'supper'):'',u=w.u,others=occNow(u,T).filter(q=>q!==p&&q._w&&q._w.u===u&&q._w.i===w.i&&q._w.st!=='sleep'&&q._w.s[4]!=='dream'&&T-q.b>2);
-  switch(act){
-    case'sleep':return'is asleep';
-    case'sit':return fire_?pk(['is sitting by the fire','is sitting by the fire, doing nothing']):pk(['is sitting down','is sitting still, for once']);
-    case'warm':return'is keeping warm by the fire';
-    case'cook':return meal?`is getting ${meal}`:'is cooking something';
-    case'bake':return'is baking';
-    case'eat':return prop==='paper'?(meal?`is at ${meal}, with the paper`:'is reading the paper at the table'):meal?`is having ${meal}`:/cup|mug/.test(prop||'')?'is having something hot':'is having something to eat';
-    case'drink':return'is having a drink';
-    case'kid':return prop==='pad'?(y<1985?'is on the floor with a toy':'is on the floor with a screen'):prop==='blocks'?'is building something on the floor':'is playing on the floor';
-    case'talk':return others.length?`is talking to ${others[hx(p.id,others.length)%others.length].f}`:'is standing at the window';
-    case'sew':return fire_?pk(['is mending by the fire','is knitting by the fire']):pk(['is mending','is knitting']);
-    case'weave':return'is at the loom';
-    case'pray':return`is saying ${he(p,'his')} prayers`;
-    case'read':return prop==='letter'?'is reading a letter again':prop==='paper'?'is reading the paper':prop==='pad'?'is reading off a screen':left<.6?'is reading in bed':'is reading';
-    case'write':return prop==='letter'?'is writing a letter':'is writing something down';
-    case'music':return prop==='keys'?'is playing the piano':'is playing the guitar';
-    case'dance':return others.length?'is dancing':'is dancing alone';
-    /* at the wardrobe: about the clothes in it, never about what they have on. This is a camera at a window */
-    case'dress':return up<1.5?'is looking for the other shoe':left<1?'is putting out clothes for tomorrow':pk(['is putting the washing away','is hanging up a coat']);
-    case'wash':return'is doing the dishes';
-    case'phone':return y<2005?'is on the telephone':'is on the phone';
-    case'phone2':return y<2005?'is lying awake':`is in bed with ${he(p,'his')} phone`;
-    case'tv':return y<1951?'has the radio on':prop==='popcorn'?'is watching television, with popcorn':'is watching television';
-    case'pc':return y<1982?'is typing':'is at the computer';
-    case'yoga':return'is stretching';
-    case'paint':return'is painting';
-    case'water':return'is watering the plants';
-    case'fix':return'is fixing something';
-    case'ghost':return'is talking to somebody who is not there';
-    case'dream':return'is having a rented dream';
-    case'work':return'is working'}return'is at home'}
-/* the rest of the house */
-function theRest(p,u,R){const O=occNow(u,T).filter(q=>q!==p&&T-q.b>1.4);if(!O.length)return h1(p.id,RC.dn,61)<.3&&T-p.b>17?` ${cap(he(p,'he'))} lives alone.`:'';const S_=O.map(q=>[q,stateOf(q)]),kid=S_.filter(z=>T-z[0].b<13&&z[1]==='sleep'),big=S_.filter(z=>T-z[0].b>=13);const r=h1(p.id,Math.floor(NOW/20),62);
-  if(stateOf(p)==='sleep'&&S_.every(z=>z[1]==='sleep'))return O.length===1?` So is ${O[0].f}.`:` So is everybody else in there.`;if(kid.length>1&&(r<.6||!big.length))return' The children are asleep.';if(!big.length)return kid.length?` ${kid[0][0].f} is asleep.`:'';const[q,s]=big[Math.floor(h1(p.id,Math.floor(NOW/20),63)*big.length)];
-  if(s==='sleep')return` ${q.f} is asleep.`;if(atHome(s)){const w=whereIn(q,u,R);return w?` ${q.f} ${doing(q,w,R)}.`:''}if(s==='work')return` ${q.f} is ${RC.h2>19?'still ':''}at work.`;if(s==='school')return` ${q.f} is in school.`;return RC.h2>19?` ${q.f} is not home yet.`:` ${q.f} is out.`}
 /* where somebody is just now: at home, or wherever they have gone; nothing if they are on the way */
 function spotNow(p){const s=stateOf(p);if(atHome(s))return posOfPerson(p,T);const z=HRS.place.get(p.id);if(!z)return null;const h=z.b.row?HILL:0;return{x:z.b.x+SIDEW(z.b.cw)+(z.k+.5)*CW,y:-(z.f+.55)*CH-h,b:z.b,u:{c:z.k,w:1,f:z.f,h:1},p}}
-const placeName=b=>{const g=b.org&&G.G[b.org];return g?orgName(G,g,T):b.nm||''};
-const SIT={st:'wide',until:0,next:0,two:0,cur:null,ev:null,said:new Map(),who:[],hops:0,
+const SIT={st:'wide',until:0,next:0,cur:null,ev:null,said:new Map(),who:[],hops:0,
   reset(){this.st='wide';this.until=NOW+18;this.next=NOW+6;this.cur=null;this.ev=null;this.hops=0},
   /* something in the record that comes round while we watch. In real time that is a few times a week */
   happened(a,b){let w=2.2;for(let i=a;i<b;i++){const e=G.E[G.ET[i]],q=DIR.worth(e);if(TX[e.ty]&&q>w){w=q;this.ev=e}}},
   step(){const now=NOW,wide=!SAVER||SAVER.people;
-    if(this.ev){const e=this.ev;this.ev=null;const q=e.ty==='pub'?null:posOf(e);if(q&&wide){this.st='close';this.cur={p:null};this.until=now+30;this.hops=0;this.two=0;AUTO=0;flyTo(q.x,Math.min(q.y,-16),zoomFor(),2.2);markRoom(q,10)}after(q?2.2:0,()=>say_(capHtml(e,voiced(e),e.t,NIGHT?'Just now':clockText()),'e'+e.id,11));return}
+    if(this.ev){const e=this.ev;this.ev=null;const q=e.ty==='pub'?null:posOf(e);if(q&&wide){this.st='close';this.cur={p:null};this.until=now+30;this.hops=0;AUTO=0;flyTo(q.x,Math.min(q.y,-16),zoomFor(),2.2);markRoom(q,10)}after(q?2.2:0,()=>{if(!(q&&q.u&&homeSay(q,{e:e.id,p:q.p?q.p.id:0},15)))eventSay(e,q,11)});return}
     if(this.st==='wide'){if(this.next&&now>this.next){this.next=0;const z=this.line();if(z)say_(z[0],z[1],9.5)}if(now>=this.until){const q=wide&&!capT?this.someone():null;if(q)this.go(q);else if(!capT){/* nobody to visit: a line now and then, and otherwise the trees */this.until=now+55+Math.random()*50;this.next=now+20+Math.random()*25}}return}
-    if(this.two&&now>this.two){this.two=0;const q=this.cur,t=q&&q.p?this.words(q.p):'',o=this.said.get('q'+t);if(t&&(o===undefined||NOW-o>3000)){this.said.set('q'+t,NOW);say_(`<b>${esc(q.p.f)}</b><span class="q">&ldquo;${esc(curl(plain(t)))}&rdquo;</span>`,'p'+q.p.id,9.5);this.until=Math.max(this.until,now+12)}}
     if(now>this.until){const q=this.hops>0&&this.cur&&this.cur.b?this.someone(this.cur):null;if(q){this.hops--;this.go(q);return}this.st='wide';this.cur=null;AUTO=1;fly=null;this.until=now+40+Math.random()*26;this.next=now+8+Math.random()*9}},
-  go(q){if(this.st==='wide')this.hops=h1(Math.floor(NOW),71)<.4?1:0;this.st='close';this.cur=q;const now=NOW;this.until=now+19;this.two=this.hasWords(q.p)&&h1(q.p.id,Math.floor(now),72)<.62?now+14:0;this.who.push(q.p.id);if(this.who.length>60)this.who.shift();AUTO=0;flyTo(q.x,Math.min(q.y,-16),zoomFor(),2.4);after(2.3,()=>{if(this.cur===q)this.tell(q)})},
-  tell(q){const h=this.now(q.p);if(!h)return;markRoom(q,9);say_(`<span class="mo">Read more &rsaquo;</span><b>${nowLabel()}</b> ${h}`,'p'+q.p.id,10)},
-  /* where they are and what they are doing there, in a sentence or two */
-  now(p){const s=stateOf(p),n=`${esc(nameAt(G,p,T))}, ${Math.floor(T-p.b)}, `;if(atHome(s)){const u=homeAt(G,p,T);if(!u)return'';const R=roomsOf(u,T,occNow(u,T));const w=whereIn(p,u,R);if(!w)return'';w.z=Math.max(w.z,NOW+24);const d=doing(p,w,R);return n+esc(s==='up'?`can't sleep. ${cap(he(p,'he'))} ${d}.`:d+'.'+(RC.h2>dayOf(p).b-.7&&s!=='sleep'&&RC.h2>22.3&&!/bed|tomorrow/.test(d)?` ${cap(he(p,'he'))} ought to be in bed.`:this.rest(p,u,R)))}
-    const q=HRS.place.get(p.id),at=q?placeName(q.b):'',j=jobAt(p,T);if(s==='work')return n+esc(`is at work${at?' at '+at:''}.${j?` ${cap(he(p,'he'))} is ${aan(j)}.`:''}`);const m=q?[...HRS.place.values()].filter(z=>z.b===q.b).length-1:0,w=m>1?`, with ${nwords(m)} others`:m===1?', with one other person':', and nobody else is';if(s==='inn')return n+esc(`is ${at?'at '+at:'out'}${q?w:''}.`);if(s==='show')return n+esc(`is ${at?'at '+at:'at a show'}${q?w:''}.`);if(s==='church')return n+'is in church.';if(s==='school')return n+'is in school.';return n+'is out.'},
-  rest(p,u,R){return theRest(p,u,R)},
-  /* what they will write down tonight. Not the children of the families who were asked to be in this */
-  hasWords:p=>!!p&&T-p.b>9&&!(p.cam&&T-p.b<18),
-  words(p){if(!this.hasWords(p))return'';const d=dayLine(G,p,T,{r:mk(hx(p.id,RC.dn,9))}),s=d&&plain(d.tx);return s&&s.length<210?s:''},
+  go(q){if(this.st==='wide')this.hops=h1(Math.floor(NOW),71)<.4?1:0;this.st='close';this.cur=q;const now=NOW;this.until=now+21;this.who.push(q.p.id);if(this.who.length>60)this.who.shift();AUTO=0;flyTo(q.x,Math.min(q.y,-16),zoomFor(),2.4);after(2.3,()=>{if(this.cur===q)this.tell(q)})},
+  /* what they are doing, and who is in there with them. It stays up, and stays true, for as long as we are there */
+  tell(q){markRoom(q,18);if(q.u&&q.u.id)homeSay(q,{p:q.p.id},17);else sayAt(()=>outCap(q.p),'p'+q.p.id,17,{p:q.p.id})},
   /* somebody to look in on: awake if anybody is, at home more often than not, and not the same ones all the time */
   someone(by){if(!LIVE.length||G!==HRS.G)return null;const A=by?LIVE.filter(p=>{const u=homeAt(G,p,T);return u&&Math.abs(G.B[u.b].x-by.b.x)<70&&G.B[u.b].row===by.b.row}):LIVE;let b=null,bs=-1e9;for(let i=0;i<(by?24:70)&&A.length;i++){const p=A[Math.floor(Math.random()*A.length)];if(T-p.b<2.5||this.who.includes(p.id)&&LIVE.length>40)continue;const s=stateOf(p);if(s==='walk')continue;const q=spotNow(p);if(!q)continue;
       let v=Math.random()*1.6+(s==='sleep'?-2.2:s==='up'?2.4:s==='home'?.7:0)+Math.min(.6,starAt(G,p,T)*.06)+(p.cam?.35:0)-(T-p.b<6?.7:T-p.b<14?.35:0);if(v>bs){bs=v;b=q}}return b},
   /* ---------- a line over the whole valley ---------- */
   line(){const A=[];const old=(k,s=600)=>{const t=this.said.get(k);return t!==undefined&&NOW-t<s},add=(w,k,h,id)=>{if(h&&!old(k))A.push([[k,h,id||''],w])};
     if(!LIVE.length){const y=Math.floor(T),B=G.B&&G.EB,lo=T<B[1]?B[0]:B[7];for(let k=0;k<70&&y-k>=lo&&A.length<4;k++)for(const z of wildItems(G,y-k))if(z.t<T&&(z.k!=='fall'&&z.k!=='fall2'||k<9)&&!old('w'+plain(z.tx),2700))add(1,'w'+plain(z.tx),`<b>${k===0?'This year':k===1?'Last year':cap(nwords(k))+' years ago'}</b> ${esc(curl(plain(z.tx)))}`,'n'+(y-k))}
-    const al=this.almanac();if(al)add(LIVE.length?.8:1,'al'+al,`<b>${NIGHT?dateText():clockText()}</b> ${al}`);const w=this.sky();if(w)add(1,'sky'+w,`<b>${nowLabel()}</b> ${w}`);
-    if(LIVE.length){const e=this.lately();if(e)add(3,'e'+e.id,`<span class="mo">Read it &rsaquo;</span><b>${agoNow(e.t)}</b> ${esc(curl(plain(capt(G,e))))}`,'e'+e.id);const f=this.years();if(f)add(2.4,'e'+f.id,`<span class="mo">Read it &rsaquo;</span><b>${cap(nwords(Math.round(T-f.t)))} years ago this week</b> ${esc(curl(plain(capt(G,f))))}`,'e'+f.id);const c=this.count();if(c)add(2.2,'count',`<b>${nowLabel()}</b> ${c}`)}
+    const al=this.almanac();if(al)add(LIVE.length?.8:1,'al'+al,al);const w=this.sky();if(w)add(1,'sky'+w,w);
+    if(LIVE.length){const e=this.lately();if(e)add(3,'e'+e.id,`<span class="mo">more &rsaquo;</span><b>${agoNow(e.t)}</b> ${esc(curl(plain(capt(G,e))))}`,'e'+e.id);const f=this.years();if(f)add(2.4,'e'+f.id,`<span class="mo">more &rsaquo;</span><b>${cap(nwords(Math.round(T-f.t)))} years ago this week</b> ${esc(curl(plain(capt(G,f))))}`,'e'+f.id);const c=this.count();if(c)add(2.2,'count',c)}
     if(!A.length)return null;const z=mk(hx(Math.floor(NOW*7),73)).w(A);this.said.set(z[0],NOW);if(this.said.size>300)this.said.clear();return[z[1],z[2]]},
   /* what is in the sky today, worked out and not made up */
   almanac(){const y=eraS(T),h=RC.h0,at=sunTimes(),m=MOON?MOON.age:9,q=v=>{const a=Math.floor(v),b=String(Math.floor((v-a)*60)).padStart(2,'0');return H12?`${(a+11)%12+1}:${b}`:`${a}:${b}`};if(!SUN||y==='o')return'';if(RC.mo===11&&(RC.d===21||RC.d===22))return'It is the shortest day of the year.';if(RC.mo===5&&(RC.d===20||RC.d===21))return'It is the longest day of the year.';
@@ -11328,39 +11439,134 @@ const SIT={st:'wide',until:0,next:0,two:0,cur:null,ev:null,said:new Map(),who:[]
 const agoNow=t=>{const d=Math.floor((T-t)*365+RC.h0/24*0),h=(T-t)*8760;return h<RC.h0?(RC.h0>=18&&h<RC.h0-12?'This evening':'Today'):h<RC.h0+24?'Yesterday':d<14?cap(nwords(Math.max(2,Math.round(h/24))))+' days ago':cap(nwords(Math.round(d/7)))+' weeks ago'};
 
 /* ============================================================
+   The little windows.
+
+   There are two, and they say the same sort of thing. One comes up by
+   itself wherever the camera has gone (#cap): whose home it is, who is
+   in, and what each of them is doing. The other opens when somebody
+   clicks (#apt), and stays: what they do for a living, what they are
+   like, who they have and who they won't speak to, and what has
+   happened lately. From there it is one click to their papers, or to
+   the window of anybody they know.
+
+   While it is open the years go slowly. If it was opened for one
+   person, it goes with them when they move.
+   ============================================================ */
+const lower1=s=>s.charAt(0).toLowerCase()+s.slice(1),noTags=h=>h.replace(/<[^>]+>/g,'');
+/* when first: a long address loses its end, and not the year */
+const titled=s=>cap(whenNow())+' \u00b7 '+cap(curl(s));
+const whenNow=()=>REAL?(NIGHT?'this evening':clockText()):String(Math.floor(T));
+const townNow=()=>T<G.EB[1]||T>=G.EB[8]?'The forest':townName(G,T)||'The valley';
+const inEvent=e=>{const S=[];for(const k in e.r)for(const i of Array.isArray(e.r[k])?e.r[k].slice(0,3):[e.r[k]])if(G.P[i]&&!S.includes(i))S.push(i);return S};
+/* long enough to read it */
+const readFor=h=>clamp(4+noTags(h).split(/\s+/).length*.27,8,15);
+
+/* ---------- the one that comes up by itself ---------- */
+/* who somebody is, in a caption: a tailor, or somebody's mother */
+function capWho(H,p){const r=relHere(G,H,p,T),j=jobAt(p,T),job=j&&!/^(child|none)$/.test(j)?j:'';return p===H.head||p===H.mate||/(son|daughter)$/.test(r)?job:r||job}
+/* a line about one person, where there are others it could be about: "Otis: not speaking to ...", "Otis’s best friend: ..." */
+const tieFor=(p,z)=>esc(p.f)+(/^[A-Z][a-z]*([ -][a-z]+)*: /.test(z.s)?'’s ':': ')+lower1(noTags(z.s));
+/* a home: [title, what it says]. o: p, who it is about; e, something that has just happened there; tie, something that has happened with somebody else */
+function homeCap(u,o={}){const H=houseOf(G,u,T),e=o.e?G.E[o.e]:null,t=T;if(!H.A.length)return null;const S=e?inEvent(e):[],first=p=>(p.id===o.p?4:0)+(S.includes(p.id)?2:0)+(t-p.b>=16?1:0),A=H.A.map((p,i)=>[p,first(p)-i*.01]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]),max=e?3:4,n=A.length>max+1?max:A.length,l0=nmAt(G,A[0],t)[1];
+  let h=e?`<div class="ev">${esc(curl(plain(capt(G,e))))}</div>`:'';A.slice(0,n).forEach((p,i)=>{const[f,l]=nmAt(G,p,t),w=capWho(H,p);h+=`<div><b>${esc(curl(i&&l===l0?f:(f+' '+l).trim()))}</b>, ${ageWords(p,t)}${w?', '+esc(curl(w)):''}: ${esc(curl(nowOf(p,u)))}</div>`});if(A.length>n)h+=`<div>and ${nwords(A.length-n)} more</div>`;
+  /* and one thing more: how long they have been married, or who they aren't speaking to */let b=null;for(const p of A.slice(0,n)){if(t-p.b<14)continue;for(const z of tiesOf(G,p,t,{home:H.A})){if(e&&z.e===e.id)continue;const v=z.w+(o.tie&&(z.e===o.tie||inEvent(G.E[o.tie]).includes(z.q.id))?9:0)+(p.id===o.p?.8:0);if(!b||v>b[0])b=[v,p,z]}}
+  const L=[esc(curl(homeLine(G,u,H,t))),b&&b[0]>2.9?tieFor(b[1],b[2]):''].filter(Boolean);h+=`<div class="dim"><span class="mo">more &rsaquo;</span>${L.map(s=>s+'.').join(' ')}</div>`;
+  return[titled(doorOf(G,u,t)),h]}
+/* something that didn't happen at anybody's window, and who was in it */
+function eventCap(e,q,say){const t=T,A=inEvent(e).map(i=>G.P[i]).filter(p=>p.b<=t&&p.d>t&&inTown(p,t)).slice(0,3);return[titled(q&&q.u?doorOf(G,q.u,t):q&&q.b?bname(G,q.b,t):townNow()),`<div class="ev"><span class="mo">more &rsaquo;</span>${say||esc(curl(plain(capt(G,e))))}</div>`+(e.ty==='pub'?'':A.map(p=>{const w=workOf(G,p,t);return`<div><b>${esc(curl(nameAt(G,p,t)))}</b>, ${ageWords(p,t)}${w?': '+esc(curl(lower1(w))):''}</div>`}).join(''))]}
+/* in real time: somebody who is out, and who else is there */
+function outCap(p){const s=stateOf(p),q=HRS.place.get(p.id),t=T,at=q?placeName(q.b):'',A=[p];if(q)for(const[i,z]of HRS.place)if(z.id===q.id&&i!==p.id&&A.length<3&&G.P[i])A.push(G.P[i]);let h=A.map(x=>{const j=jobAt(x,t),d=outDoing(x,stateOf(x)).replace(/^(at work) at .*/,'$1').replace(/^at .*/,'here for the evening');return`<div><b>${esc(curl(nameAt(G,x,t)))}</b>, ${ageWords(x,t)}${j&&!/^(child|none)$/.test(j)?', '+esc(curl(j)):''}: ${esc(d)}</div>`}).join('');
+  const n=q?[...HRS.place.values()].filter(z=>z.b===q.b).length:0,b=tiesOf(G,p,t)[0];h+=`<div class="dim"><span class="mo">more &rsaquo;</span>${n>A.length?`${cap(nwords(n))} people are in there. `:''}${b?tieFor(p,b)+'.':''}</div>`;return[titled(at||{school:'the school',church:'the church'}[s]||'out'),h]}
+/* put one of them up, and keep it true while it is up */
+function sayAt(f,id,dur,q){const z=f();if(!z)return false;say_(z[1],id,dur||readFor(z[1]),{title:z[0],live:f,q});return true}
+const homeSay=(q,o={},dur)=>sayAt(()=>homeCap(q.u,o),o.e?'e'+o.e:q.p?'p'+q.p.id:'u'+q.u.id,dur,{u:q.u.id,p:o.p||0,e:o.e||0});
+const eventSay=(e,q,dur,say)=>{const z=eventCap(e,q,say);say_(z[1],'e'+e.id,dur||readFor(z[1]),{title:z[0]})};
+
+/* ---------- the one that stays ---------- */
+const WIN={on:0,u:null,b:null,p:null,tree:0,e:0,S:[],at:-9,hud:0,
+  /* o: p, a person; u, a home; b, a building; e, what just happened there; still: leave the camera where it is */
+  open(o){if(!G)return false;let{p,u,b}=o;if(p&&!(p.d>T&&inTown(p,T))){READ_.open('p'+p.id);return false}let at=null;this.tree=0;
+    if(p){const q=REAL?spotNow(p):posOfPerson(p,T);if(o.tree||!q&&p.sam){this.tree=1;at={x:APX+10,y:-10};u=b=null}else if(q&&REAL&&!atHome(stateOf(p))){b=q.b;u=null;at=q}else{const h=posOfPerson(p,T);if(!h){READ_.open('p'+p.id);return false}u=h.u;b=null;at=h}}
+    else if(u){const B=G.B[u.b];b=null;at={x:B.x+SIDEW(B.cw)+(u.c+u.w/2)*CW,y:-(u.f+.55)*CH-(B.row?HILL:0),b:B,u}}else if(b)at={x:b.x+b.w/2,y:-Math.min(3,floorsAt(b,T))*CH/2-(b.row?HILL:0),b,z:b.fl>6?.6:1};else return false;
+    if(DIR.on)setWatch(false);$('cap').classList.remove('on');capT=0;if(!$('web').hidden)READ_.close();const el=$('apt');if(!this.on){el.hidden=false;this.was=document.activeElement;if(LOW)syncPal(T,1)}this.on=1;this.p=p||null;this.u=u||null;this.b=b||null;this.e=o.e||0;this.S=[];this.draw(1);$('aBody').scrollTop=0;
+    /* room for it: the other window steps aside on a small screen */if(!$('hud').hidden&&innerWidth-el.offsetWidth-$('hud').offsetWidth<300){this.hud=1;hands.mini(true,1)}if(!o.still)this.fly(at);this.mark(at);return true},
+  close(){if(!this.on)return;this.on=0;$('apt').hidden=true;FXS=FXS.filter(f=>f.k!=='focus');if(this.hud){this.hud=0;hands.mini(false,1)}if(this.was&&this.was.focus&&document.contains(this.was))this.was.focus({preventScroll:true})},
+  /* to where it can be seen: the middle of what the window leaves free */
+  fly(q){const w=innerWidth,h=innerHeight,r=$('apt').getBoundingClientRect(),d=$('hud'),g=d.hidden?null:d.getBoundingClientRect();let x0=0,x1=w,y0=0;if(r.width>w*.66)y0=r.bottom;else if(r.left>w-r.right){x1=r.left;if(g&&g.right<x1)x0=g.right}else x0=r.right;const fw=(x1-x0)*DPR,n=q.u?q.u.w*CW:0,z0=zoomFor()*(q.z||1),z=n&&n*z0>fw?Math.max(LOW?2:3.2*DPR,fw/n*.96):z0,s=LOW?stepFor(Math.min(z,z0)):z;AUTO=0;flyTo(q.x+(VW/2-(x0+x1)/2*DPR)/s,Math.min(q.y,-12)+(VH/2-(y0+h)/2*DPR)/s,s,1.5)},
+  mark(q){if(q&&q.u)markRoom(q,36000);else FXS=FXS.filter(f=>f.k!=='focus')},
+  here(){if(!this.u)return null;const u=this.u,B=G.B[u.b];return{x:B.x+SIDEW(B.cw)+(u.c+u.w/2)*CW,y:-(u.f+.55)*CH-(B.row?HILL:0),b:B,u}},
+  step(){if(!this.on||!G||NOW-this.at<.7)return;this.at=NOW;if(READING)return;/* before their time */if(this.p&&this.p.b>T)this.p=null;const B_=this.b||this.u&&G.B[this.u.b];if(B_&&B_.y0>T||this.tree&&!this.p){this.close();return}/* they have moved, and so has the camera */const p=this.p;if(p&&!this.tree&&p.d>T){const q=inTown(p,T)&&posOfPerson(p,T);if(q&&this.u&&q.u!==this.u){this.u=q.u;this.fly(q);this.mark(q);this.draw(1);return}}if(this.u&&!FXS.some(f=>f.k==='focus'))this.mark(this.here());this.draw()},
+  /* only what has changed is written again */
+  draw(all){const[t,foot,S]=this.tree?this.treeBody():this.u?this.homeBody():this.placeBody();if($('aTitle').textContent!==t)$('aTitle').textContent=t;const B=$('aBody'),O=this.S;if(all||O.length!==S.length||S.some((s,i)=>s[0]!==O[i][0])){B.innerHTML=S.map(s=>`<div class="sec ${s[3]||''}">${s[1]}</div>`).join('');S.forEach((s,i)=>{if(s[2]!==undefined)B.children[i].querySelector('.now').innerHTML=s[2]});skinPage(B)}
+    else S.forEach((s,i)=>{const d=B.children[i];if(s[1]!==O[i][1]){d.innerHTML=s[1];if(s[2]!==undefined)d.querySelector('.now').innerHTML=s[2];skinPage(d)}else if(s[2]!==O[i][2])d.querySelector('.now').innerHTML=s[2]});this.S=S;if(this.F!==foot)$('aFoot').innerHTML=this.F=foot},
+  /* one person: [key, who they are, what they are doing] */
+  card(p,o={}){const W=G,t=T,a=t-p.b,small=a<13,job=workOf(W,p,t),rel=o.rel||'',T_=tiesOf(W,p,t,{home:o.home}).slice(0,small?1:o.n||3),bio=[natureOf(W,p,t),moodOf(W,p,t)?'mood: '+moodOf(W,p,t):''],sec=secretHint(W,p,t),line=[bio[0]&&bio[0]+'.',bio[1]&&cap(bio[1])+'.'].filter(Boolean).join(' ');
+    const then=o.now?'':thenOf(p);return['p'+p.id,`${face(p,t,'fc')}<div class="tx"><div class="nm"><b>${esc(curl(nameAt(W,p,t)))}</b>, ${ageWords(p,t)}<a class="jr" href="#p${p.id}" data-go="p${p.id}">${paperOf(W,p)}</a></div><div class="now"></div>${job||rel?`<div class="jb">${[rel,job].filter(Boolean).map(s=>esc(curl(s))).map((s,i)=>i?lower1(s):cap(s)).join('; ')}</div>`:''}${line?`<div class="bio">${esc(line)}</div>`:''}${T_.map(z=>`<div class="tie">${z.s}</div>`).join('')}${sec?`<div class="tie sec_">${sec}</div>`:''}</div>`,`&#9658; ${esc(cap(curl(o.now||nowOf(p,this.u))))}${then?`<span class="then">, ${then}</span>`:''}`,'who']},
+  /* when, and how things are */
+  sub(A){const o=[REAL?(NIGHT?`The evening of ${dateText()}`:`${clockText()}, ${DOW[weekday()]}`):String(Math.floor(T)),...A].filter(Boolean);return['sub',o.map(s=>esc(curl(s))).join(' &middot; '),undefined,'sub']},
+  late(A,skip){const E=latelyOf(G,A,T,4,skip);return E.length?[['late',`<fieldset class="grp"><legend>Lately</legend>${E.map(e=>`<div class="lg"><a href="#e${e.id}" data-go="e${e.id}">${REAL&&T-e.t<.2?agoNow(e.t):Math.floor(e.t)}</a><span>${recLine(G,e,T)}</span></div>`).join('')}</fieldset>`]]:[]},
+  homeBody(){const W=G,t=T,u=this.u,B=W.B[u.b],n=u.w*u.h,title=cap(curl(doorOf(W,u,t))),past=u.occ.some(x=>x[2]<=t),foot=`${past?`<button class="btn" data-go="u${u.id}">Who lived here before</button>`:''}<button class="btn" data-b="${B.id}">The ${B.us.length>1?'building':'house'}</button>`;if(B.y1<=t)return[title,foot,[this.sub([]),['gone',`This came down in ${Math.floor(B.y1)}.`]]];
+    const H=houseOf(W,u,t),A=H.A,rooms=n===1?'one room':`${n} rooms`;if(!A.length){const L=u.occ.filter(x=>x[2]<=t).sort((x,y)=>y[2]-x[2]),z=L[0]?L[0][2]:0,P_=L.filter(x=>z-x[2]<.2).map(x=>W.P[x[0]]);return[title,foot,[this.sub([rooms]),['none',`Nobody lives here now.${P_.length?` ${cap(list(P_.slice(0,4).map(p=>nmLink(W,p,t,nameAt(W,p,Math.min(t,p.d-.01))))))} did, until ${Math.floor(z)}.`:''}`]]]}
+    const S=[this.sub([rooms,homeLine(W,u,H,t)])];let now=this.e&&W.E[this.e];if(!now||t-now.t>.4)now=latelyOf(W,A,t,6).find(e=>t-e.t<(REAL?.012:.3)&&(e.w||0)>=2.5);if(now)S.push(['ev'+now.id,`<a class="chip" href="#e${now.id}" data-go="e${now.id}">${esc(curl(plain(capt(W,now))))}</a>`]);
+    const P_=this.p&&A.includes(this.p)?[this.p,...A.filter(p=>p!==this.p)]:A,big=A.filter(p=>t-p.b>=13).length;P_.forEach((p,i)=>S.push(this.card(p,{rel:relHere(W,H,p,t),home:A,n:!i?3:big>4?1:2})));return[title,foot,S.concat(this.late(A,now?[now.id]:[]))]},
+  /* a place nobody lives, or a whole house: who runs it, who works there, who lives behind which door */
+  placeBody(){const W=G,t=T,B=this.b,g=B.org?W.G[B.org]:null,title=cap(curl(bname(W,B,Math.min(t,B.y1-.1)))),foot=`<button class="btn" data-go="${g?'g'+g.id:'b'+B.id}">History</button>${g?`<button class="btn" data-go="b${B.id}">The ground it stands on</button>`:''}`;if(B.y1<=t)return[title,foot,[this.sub([]),['gone',`This came down in ${Math.floor(B.y1)}.`]]];
+    const fl=floorsAt(B,t),S=[this.sub([fl>1?`${nwords(fl)} floors`:'',`built in ${Math.floor(B.y0)}`])],p=this.p;if(p)S.push(this.card(p,{now:REAL?undefined:'At work'}));
+    if(g){const A=staffAt(W,g.id,t),h=orgHeadAt(W,g,t),in_=REAL?A.filter(q=>{const z=HRS.place.get(q.id);return z&&z.b===B}):null,o=[];if(h&&h.d>t&&inTown(h,t))o.push(`Run by ${nmLink(W,h,t)}, ${ageWords(h,t)}.`);if(A.length)o.push(`${cap(countOf(A.length,'person')).replace('persons','people')} work${A.length===1?'s':''} here${in_?`, and ${in_.length?nwords(in_.length)+(in_.length===1?' is':' are')+' in':'nobody is in'}`:''}.`);S.push(['org',o.join(' ')||'Nobody works here now.']);
+      const L=(in_&&in_.length?in_:A).filter(q=>q!==p&&q!==h).sort((x,y)=>x.b-y.b);if(L.length)S.push(['staff',L.slice(0,8).map(q=>`<div class="wk">${nmLink(W,q,t)}, ${ageWords(q,t)}, ${esc(curl(jobAt(q,t)||''))}</div>`).join('')+(L.length>8?`<div class="wk">and ${nwords(L.length-8)} more</div>`:'')])}
+    const U=B.us.map(i=>W.U[i]).map(u=>[u,houseOf(W,u,t)]).filter(z=>z[1].A.length);if(B.us.length){const n=U.reduce((a,z)=>a+z[1].A.length,0);S.push(['homes0',U.length?`${cap(countOf(U.length,'home'))}, ${n===1?'one person':nwords(n)+' people'}${B.us.length>U.length?`, and ${nwords(B.us.length-U.length)} standing empty`:''}.`:'Nobody lives here now.']);
+      if(U.length)S.push(['homes',U.slice(0,9).map(([u,H])=>{const k=H.A.length-(H.mate?2:1);return`<div class="wk"><a href="#u${u.id}" data-u="${u.id}">${esc(cap(curl(B.us.length>1?doorOf(W,u,t).split(', ').slice(1).join(', '):'inside')))}</a> ${esc(curl(list([H.head,H.mate].filter(Boolean).map(q=>q.f))+' '+nmAt(W,H.head,t)[1]))}${k?`, and ${nwords(k)} more`:''}</div>`}).join('')+(U.length>9?`<div class="wk">and ${nwords(U.length-9)} more homes</div>`:'')]);
+      const M=[];for(const i of B.us)for(const x of W.U[i].occ){if(x[1]<=t&&t-x[1]<3&&x[1]-B.y0>.4&&t-W.P[x[0]].b>14)M.push([x[1],x[0],'moved in']);if(x[2]<=t&&t-x[2]<3&&W.P[x[0]].d>x[2]+.05)M.push([x[2],x[0],'moved out'])}M.sort((x,y)=>y[0]-x[0]);if(M.length)S.push(['moves',`<fieldset class="grp"><legend>Comings and goings</legend>${M.slice(0,4).map(([y,i,s])=>`<div class="lg"><span>${Math.floor(y)}</span><span>${nmLink(W,W.P[i],t)} ${s}</span></div>`).join('')}</fieldset>`])}
+    if(g){const E=(g.ev||[]).map(i=>W.E[i]).filter(e=>e&&e.t<=t&&t-e.t<12&&isOut(e,t)&&TX[e.ty]).slice(-4).reverse();if(E.length)S.push(['late',`<fieldset class="grp"><legend>Lately</legend>${E.map(e=>`<div class="lg"><a href="#e${e.id}" data-go="e${e.id}">${Math.floor(e.t)}</a><span>${recLine(W,e,t)}</span></div>`).join('')}</fieldset>`])}return[title,foot,S]},
+  /* somebody under the apple tree */
+  treeBody(){const p=this.p,t=T,u=homeAt(G,p,t),A=u?occNow(u,t).filter(q=>q!==p):[];return['By the apple tree','<button class="btn" data-go="tree">The tree</button>',[this.sub([]),this.card(p,{now:['Under the tree, not doing anything','Leaning on the tree','Looking up into the tree','Counting apples'][hx(Math.floor(NOW/30),p.id)%4],home:A}),...(A.length?[['home',`Lives with ${list(A.slice(0,6).map(q=>nmLink(G,q,t,q.f)))}, in ${esc(curl(doorOf(G,u,t)))}.`]]:[]),...this.late([p],[])]]},
+  hands(){const el=$('apt');el.addEventListener('click',ev=>{const k=ev.target.closest('[data-look],[data-go],[data-u],[data-b]');if(!k)return;ev.preventDefault();const d=k.dataset;if(d.look)this.open({p:G.P[+d.look]});else if(d.u)this.open({u:G.U[+d.u]});else if(d.b)this.open({b:G.B[+d.b]});else READ_.open(d.go)});$('aClose').onclick=()=>this.close();dragWin(el,$('aTb'))}};
+
+/* ============================================================
    Somebody to hold the camera.
 
    It looks a little way ahead in the record, picks the thing most
    worth seeing, goes to the window where it happens, slows the year
-   down while it does, and says what it was in the words of somebody
-   who was there.
+   down while it does, and says what it was, who lives there, and what
+   they are all doing. Two times in five it only looks in on somebody,
+   because on most evenings nothing happens. What anybody wrote about
+   it is a click away (see 51_c_window.js).
    ============================================================ */
-let capT=0,capId='';
+let capT=0,capId='',capTt='',capTx='',capAt=0,capLive=null,capQ=null;
 /* A caption is a subtitle when the camera is close. It goes up, beside the little window or under it, when the whole valley is in view
    (so as not to stand in front of it), or when what is being looked at is down where the subtitle would be. */
 function capPlace(){const c=$('cap'),h=$('hud'),r=h.hidden?{right:0,bottom:0}:h.getBoundingClientRect(),f=parseFloat(getComputedStyle($('capb')).fontSize)||13,s1=fly?fly.s1:AUTO?0:cam.s,wide=s1<(LOW?1.5:2*DPR);
   const low=!wide&&!!fly&&(Math.min(fly.c1.y+VH/2/s1,FOOT)-fly.c1.y)*s1/DPR<c.offsetHeight+22+14*s1/DPR,side=innerWidth-r.right-24>f*22,room=side||innerHeight-r.bottom>innerHeight*.3+f*8;
-  c.classList.toggle('up',(wide||low)&&room);c.classList.toggle('side',side);c.style.setProperty('--cl',Math.round(side?r.right+12:12)+'px');c.style.setProperty('--cy',Math.round(side?12:r.bottom+10)+'px')}
-function say_(h,id,dur=7){if(SAVER&&!SAVER.captions)return;const c=$('cap');capId=id||'';$('capb').innerHTML=h;c.hidden=false;after(0,()=>{capPlace();c.classList.add('on')});capT=NOW+dur}
-function capStep(){if(capT&&NOW>capT){capT=0;$('cap').classList.remove('on')}}
-const voiced=(e,skip)=>{/* a quote from somebody in it */const W=G,o=[];for(const k in e.r){const v=e.r[k];for(const i of Array.isArray(v)?v.slice(0,2):[v]){const q=W.P[i];if(!q||skip&&skip===q.id)continue;if(linesFor(e,k).length)o.push([q,k,k==='a'?4:3])}}if(!e.s&&linesFor(e,'w').length){const a=W.P[e.r.a]||W.P[e.r.b];if(a){const N=neighborsAt(W,a,e.t).filter(q=>e.t-q.b>10&&q.id!==skip);if(N.length)o.push([N[hx(e.id,3)%N.length],'w',2])}else{const A=LIVE.filter(q=>e.t-q.b>10);if(A.length)o.push([A[hx(e.id,4)%A.length],'w',3])}}const r=mk(hx(e.id,skip||1,441));while(o.length){const z=r.w(o.map(a=>[a,a[2]]));o.splice(o.indexOf(z),1);const s=inWords(W,z[0],e,{k:z[1]});if(s&&plain(s).length<230)return{q:z[0],s}}return null};
-const capHtml=(e,v,t,when)=>`<span class="mo">Read it &rsaquo;</span><b>${when||Math.floor(t===undefined?e.t:t)}</b> ${esc(curl(plain(capt(G,e))))}${v?`<span class="q">&ldquo;${esc(curl(plain(v.s)))}&rdquo; <span class="by">${esc(v.q.f)}</span></span>`:''}`;
-const DIR={on:true,st:'wide',ev:null,until:0,last:-20,hold:0,seen:new Set(),fam:{},
-  reset(){this.st='wide';this.ev=null;this.until=0;this.last=NOW-3;AUTO=1;SIT.reset();if($('cap')){$('cap').classList.remove('on');capT=0}},
+  c.classList.toggle('up',(wide||low)&&room&&!WIN.on);c.classList.toggle('lft',!!WIN.on);c.classList.toggle('side',side);c.style.setProperty('--cl',Math.round(side?r.right+12:12)+'px');c.style.setProperty('--cy',Math.round(side?12:r.bottom+10)+'px')}
+/* h, what to say; id, the page that goes with it. o: title, where and when (or else the valley, now); q, the window it opens; live, what says it again every
+   second, so that it goes on being true */
+function say_(h,id,dur=7,o={}){if(SAVER&&!SAVER.captions)return;const c=$('cap');capId=id||'';capQ=o.q||null;capLive=o.live||null;capTx=h;capAt=NOW;$('capT').textContent=capTt=o.title||titled(townNow());$('capb').innerHTML=h;c.hidden=false;after(0,()=>{capPlace();c.classList.add('on')});capT=NOW+dur}
+function capStep(){if(!capT)return;if(NOW>capT){capT=0;capLive=null;$('cap').classList.remove('on');return}if(capLive&&NOW-capAt>.9){capAt=NOW;const z=capLive();if(!z)return;if(z[1]!==capTx)$('capb').innerHTML=capTx=z[1];if(z[0]!==capTt)$('capT').textContent=capTt=z[0]}}
+const capOpen=()=>{const q=capQ;if(q)WIN.open({p:q.p?G.P[q.p]:null,u:G.U[q.u],e:q.e});else if(capId)READ_.open(capId)};
+const DIR={on:true,st:'wide',ev:null,vis:null,until:0,last:-20,hold:0,n:0,met:[],seen:new Set(),fam:{},
+  reset(){this.st='wide';this.ev=this.vis=null;this.until=0;this.last=NOW-3;AUTO=1;SIT.reset();if($('cap')){$('cap').classList.remove('on');capT=0}},
   slow(){if(!this.on||!G)return 1;if(this.st==='go')return this.flew?this.rate:1;if(this.st==='close')return clamp(.03/SPD,.004,1);return 1},
   worth(e){if(e.ty==='pub')return e.w>3?5.5:4;let w=(e.w||0)*.42;if(e.sg!==undefined)w+=2.6;if(e.ty==='cam')w=3.2;if(e.ty==='leap')w=8;if(/^(born|died|arrived|left|ill|rumor|owed|evicted|bet)$/.test(e.ty))w*=.35;if(/^(saved|found|pined|stole|kind|madeup|camehome|vanished|secretchild|affair|confessed|deer|metsam|dream|haunted|wed)$/.test(e.ty))w+=1;w-=(this.fam[e.ty]||0)*1.3;return w+h1(e.id,451)*1.8},
   pick(){const A=G.ET,ahead=clamp(SPD*7,1.2,14),t0=T+Math.min(.5,SPD*.9);let b=null,bs=3.1;for(let i=EP;i<A.length;i++){const e=G.E[A[i]];if(e.t<t0)continue;if(e.t>T+ahead)break;if(this.seen.has(e.id))continue;const w=this.worth(e);if(w>bs&&TX[e.ty]&&(e.ty==='pub'||posOf(e))){bs=w;b=e}}return b},
+  /* somebody to look in on, whatever they are doing: a home with people in it, and nobody we have only just seen. Or a neighbor of theirs */
+  call(by){let b=null,bs=-1;const A=by?neighborsAt(G,by.p,T):LIVE;for(let i=0;i<40&&A.length;i++){const p=A[Math.floor(Math.random()*A.length)];if(T-p.b<15||this.met.includes(p.id))continue;const q=posOfPerson(p,T);if(!q||by&&(q.u===by.u||q.b.row!==by.b.row||Math.abs(q.x-by.x)>90))continue;const v=Math.random()*3+Math.min(1.5,starAt(G,p,T)*.2)+Math.min(1,occNow(q.u,T).length*.3)+(p.cam?.5:0);if(v>bs){bs=v;b=q}}return b},
+  look(q,dur){this.st='close';this.ev=null;this.vis=q;this.met.push(q.p.id);if(this.met.length>Math.min(40,LIVE.length>>1))this.met.shift();this.until=NOW+14;AUTO=0;flyTo(q.x,Math.min(q.y,-16),zoomFor(),dur||2);after(dur||2,()=>{if(this.st==='close'&&this.vis===q&&!this.ev){markRoom(q,9);if(homeSay(q,{p:q.p.id}))this.until=capT+.4;else this.until=NOW+3}})},
+  /* somebody else in it, who lives somewhere else */
+  other(e){const A=inEvent(e).map(i=>G.P[i]).filter(p=>p.d>T&&inTown(p,T)).map(p=>posOfPerson(p,T)).filter(q=>q&&(!this.vis||q.u!==this.vis.u));return A.length?A[hx(e.id,3)%A.length]:null},
   step(){if(!this.on||!G||READING||PAUSE)return;if(REAL)return SIT.step();const now=NOW;
-    if(this.st==='wide'){if(T<G.EB[1]-1||T>G.EB[7]+2&&!LIVE.length){if(now-this.last>11){this.last=now;this.wild()}return}if(SPD>3||SAVER&&!SAVER.people){/* too fast to go in, or asked not to */if(now-this.last>6){const e=this.pick();if(e&&(e.ty==='pub'||e.ty==='leap'||e.sg!==undefined)){this.last=now;this.seen.add(e.id);this.big=e}}if(this.big&&T>=this.big.t){say_(capHtml(this.big,null),'e'+this.big.id,4);this.big=null}return}
-      if(now<this.hold||now-this.last<9)return;const e=this.pick();if(!e){return}this.ev=e;this.seen.add(e.id);this.fam[e.ty]=(this.fam[e.ty]||0)+1;for(const k in this.fam)this.fam[k]*=.93;this.st='go';this.t0=now;this.flew=0;return}
-    const e=this.ev;if(this.st==='go'){/* wait for it in the wide view, set off a little before, and be there when it happens */if(!this.flew&&(e.t-T<SPD*2.5||now-this.t0>7)){this.flew=1;this.rate=clamp((e.t-T)/2.3/SPD,.05,14);const q=e.ty==='pub'?null:posOf(e,Math.max(T,e.t-.02))||posOf(e);if(q){AUTO=0;flyTo(q.x+(q.lot!==undefined?0:0),Math.min(q.y,-16),zoomFor(),2)}}if(T>=e.t||now-this.t0>12){if(T<e.t){stepEvents(e.t+.001);T=e.t+.001}this.st='close';this.v=voiced(e);say_(capHtml(e,this.v),'e'+e.id,8.5);if(e.ty!=='pub')markRoom(posOf(e)||null,8);this.until=now+(this.v?8:6);this.two=e.ty!=='pub'&&h1(e.id,452)<.5?1:0}return}
-    if(this.st==='close'&&now>this.until){if(this.two){this.two=0;const w=voiced(e,this.v&&this.v.q.id);if(w&&(!this.v||w.q!==this.v.q)){const q=posOfPerson(w.q,T);if(q){flyTo(q.x,Math.min(q.y,-16),zoomFor(),1.8);after(1.1,()=>{if(this.st==='close'&&this.ev===e)markRoom(q,7),say_(capHtml(e,w),'e'+e.id,7.5)});this.until=now+8.5;return}}}this.st='wide';this.ev=null;this.last=now;AUTO=1;fly=null}},
-  wild(){const A=wildItems(G,Math.floor(T));if(A.length){const z=A[Math.floor(NOW)%A.length];say_(`<b>${Math.floor(T)}</b> ${esc(curl(plain(z.tx)))}`,'n'+Math.floor(T),8);if(z.b&&SPD<1&&NOW>this.hold&&G.B[z.b]&&(!SAVER||SAVER.people)){const b=G.B[z.b],f=Math.max(1,Math.min(floorsAt(b,T),9)*.6);AUTO=0;flyTo(b.x+b.w/2,-f*CH-(b.row?HILL:0),clamp(zoomFor()*.55,sMin,sMax),2.4);after(8.2,()=>{if(this.st==='wide')AUTO=1})}}}};
+    if(this.st==='wide'){if(T<G.EB[1]-1||T>G.EB[7]+2&&!LIVE.length){if(now-this.last>11){this.last=now;this.wild()}return}if(SPD>3||SAVER&&!SAVER.people){/* too fast to go in, or asked not to */if(now-this.last>6){const e=this.pick();if(e&&(e.ty==='pub'||e.ty==='leap'||e.sg!==undefined)){this.last=now;this.seen.add(e.id);this.big=e}}if(this.big&&T>=this.big.t){const e=this.big;this.big=null;say_(`<div class="ev">${esc(curl(plain(capt(G,e))))}</div>`,'e'+e.id,4)}return}
+      if(now<this.hold||now-this.last<9)return;/* two times in five only to see how somebody is */const k=this.n%5,e=k===2||k===4?null:this.pick(),q=e?null:this.call();if(!e&&!q)return;this.n++;if(q){this.hops=Math.random()<.35?1:0;this.look(q);return}
+      this.ev=e;this.vis=null;this.seen.add(e.id);this.fam[e.ty]=(this.fam[e.ty]||0)+1;for(const k in this.fam)this.fam[k]*=.93;this.st='go';this.t0=now;this.flew=0;return}
+    const e=this.ev;if(this.st==='go'){/* wait for it in the wide view, set off a little before, and be there when it happens */if(!this.flew&&(e.t-T<SPD*2.5||now-this.t0>7)){this.flew=1;this.rate=clamp((e.t-T)/2.3/SPD,.05,14);const q=e.ty==='pub'?null:posOf(e,Math.max(T,e.t-.02))||posOf(e);if(q){AUTO=0;flyTo(q.x,Math.min(q.y,-16),zoomFor(),2)}}
+      if(T>=e.t||now-this.t0>12){if(T<e.t){stepEvents(e.t+.001);T=e.t+.001}this.st='close';const q=e.ty==='pub'?null:posOf(e,T)||posOf(e);this.vis=q;if(q)markRoom(q,9);if(!(q&&q.u&&homeSay(q,{e:e.id,p:q.p?q.p.id:0})))eventSay(e,q);this.until=(capT||now+6)-.4;this.two=e.ty!=='pub'&&h1(e.id,452)<.5?1:0}return}
+    if(this.st==='close'&&now>this.until){if(e&&this.two){this.two=0;const q=this.other(e);if(q){this.vis=q;this.until=now+13;flyTo(q.x,Math.min(q.y,-16),zoomFor(),1.8);after(1.8,()=>{if(this.st==='close'&&this.ev===e){markRoom(q,8);if(homeSay(q,{p:q.p.id,tie:e.id}))this.until=capT-.4}});return}}
+      if(!e&&this.hops>0){this.hops--;const q=this.call(this.vis);if(q){this.look(q,1.6);return}}this.st='wide';this.last=now+(e?0:4);this.ev=this.vis=null;AUTO=1;fly=null}},
+  wild(){const A=wildItems(G,Math.floor(T));if(A.length){const z=A[Math.floor(NOW)%A.length];say_(esc(curl(plain(z.tx))),'n'+Math.floor(T),8);if(z.b&&SPD<1&&NOW>this.hold&&G.B[z.b]&&(!SAVER||SAVER.people)){const b=G.B[z.b],f=Math.max(1,Math.min(floorsAt(b,T),9)*.6);AUTO=0;flyTo(b.x+b.w/2,-f*CH-(b.row?HILL:0),clamp(zoomFor()*.55,sMin,sMax),2.4);after(8.2,()=>{if(this.st==='wide')AUTO=1})}}}};
 /* mark the rooms of whoever is being talked about */
-const markRoom=(q,dur)=>{FXS=FXS.filter(f=>f.k!=='focus');CUT.clear();if(q&&q.u&&q.b.row===1){const x0=q.b.x+SIDEW(q.b.cw)+q.u.c*CW,x1=x0+q.u.w*CW,y=q.u.f*CH+HILL;for(const b of G.B)if(b&&b.row===0&&b.y0<=T&&b.y1>T&&b.x<x1+30&&b.x+b.w>x0-30&&floorsAt(b,T)*CH+(b.fl<4?8:3)>y)CUT.add(b.id);bufF=-1}if(q&&q.u)addFx('focus',{x:q.b.x+SIDEW(q.b.cw)+q.u.c*CW+4,y:-(q.u.f+q.u.h)*CH+4-(q.b.row?HILL:0),w:q.u.w*CW-8,h:q.u.h*CH-8,dur})};
+let LOOKU=0;const markRoom=(q,dur)=>{LOOKU=q&&q.u&&q.u.id||0;FXS=FXS.filter(f=>f.k!=='focus');CUT.clear();if(q&&q.u&&q.b.row===1){const x0=q.b.x+SIDEW(q.b.cw)+q.u.c*CW,x1=x0+q.u.w*CW,y=q.u.f*CH+HILL;for(const b of G.B)if(b&&b.row===0&&b.y0<=T&&b.y1>T&&b.x<x1+30&&b.x+b.w>x0-30&&floorsAt(b,T)*CH+(b.fl<4?8:3)>y)CUT.add(b.id);bufF=-1}if(q&&q.u)addFx('focus',{x:q.b.x+SIDEW(q.b.cw)+q.u.c*CW+4,y:-(q.u.f+q.u.h)*CH+4-(q.b.row?HILL:0),w:q.u.w*CW-8,h:q.u.h*CH-8,dur})};
 const zoomFor=()=>LOW?(VW>250?3:2):clamp(Math.min(VW/190,VH/118),3.2*DPR,9*DPR);
-/* go and find one person, at home */
-function visit(p,z){if(!p||!G)return false;let t=T,q=REAL&&p.d>T&&LIVE.includes(p)?spotNow(p)||posOfPerson(p,T):posOfPerson(p,T);if(!q&&p.d<=T){const h=p.homes[p.homes.length-1];if(h){const u=G.U[h[0]],b=G.B[u.b];if(b.y1>T)q={x:b.x+SIDEW(b.cw)+(u.c+u.w/2)*CW,y:-(u.f+.55)*CH-(b.row?HILL:0)}}}void t;if(!q)return false;AUTO=0;flyTo(q.x,Math.min(q.y,-12),z||zoomFor(),1.5);markRoom(q,9);if(REAL&&q.p&&LIVE.includes(p)){SIT.cur=q;after(1.4,()=>{if(SIT.cur===q&&!READING)SIT.tell(q)})}return true}
+/* go and find one person, without opening anything */
+function visit(p,z){if(!p||!G)return false;let q=REAL&&p.d>T&&LIVE.includes(p)?spotNow(p)||posOfPerson(p,T):posOfPerson(p,T);if(!q&&p.d<=T){const h=p.homes[p.homes.length-1];if(h){const u=G.U[h[0]],b=G.B[u.b];if(b.y1>T)q={x:b.x+SIDEW(b.cw)+(u.c+u.w/2)*CW,y:-(u.f+.55)*CH-(b.row?HILL:0)}}}if(!q)return false;AUTO=0;flyTo(q.x,Math.min(q.y,-12),z||zoomFor(),1.5);markRoom(q,9);return true}
 
 /* ============================================================
    What it sounds like from across the river, and the one tune that
@@ -11408,7 +11614,7 @@ const READ_={h:[],i:-1,cur:'',
   wire(pg){for(const c of pg.querySelectorAll('canvas.csf')){const x=c.getContext('2d'),W=c.width,H=c.height,im=x.createImageData(W,H),k=Math.log(60)/W,f0=.004;for(let j=0;j<H;j++){const con=Math.pow(10,-2.6*(1-j/H));for(let i=0;i<W;i++){const ph=2*Math.PI*f0*(Math.exp(k*i)-1)/k,v=128+127*con*Math.sin(ph),q=4*(j*W+i);im.data[q]=im.data[q+1]=im.data[q+2]=v;im.data[q+3]=255}}x.putImageData(im,0,0);dipCanvas(c)}},
   /* where on the ground is the thing being read about */
   where(){const m=/^([a-z]+)(\d+)?/.exec(this.cur||'');if(!m)return null;const n=+m[2],W=G;const bq=b=>b&&b.y1>T&&b.y0<=T?{x:b.x+b.w/2,y:-Math.min(3,b.fl)*CH/2-(b.row?HILL:0),z:b.fl>6?.6:.85}:b?{x:b.x+b.w/2,y:-20,z:.8}:null;switch(m[1]){case'p':{const p=W.P[n];if(!p)return null;const q=inTown(p,T)?REAL&&spotNow(p)||posOfPerson(p,T):null;if(q)return q;const h=p.homes[p.homes.length-1];return h&&p.homes[0][1]<=T?bq(W.B[W.U[h[0]].b]):null}case'e':{const e=W.E[n];const q=e&&posOf(e);return q||null}case'b':return bq(W.B[n]);case'g':return W.G[n]&&W.G[n].b?bq(W.B[W.G[n].b]):null;case'l':return W.lots[n]?{x:W.lots[n].x+13,y:-20,z:.8}:null;case'tree':case'sam':return{x:APX,y:-20};case'ruin':{const q=oldStumps(W)[n];return q?{x:q.x+q.w/2,y:-HILL-stumpAt(W,q,Math.min(T,q.gone-.1))*10,z:.6}:null}case'o':{const o=W.O[n];if(!o)return null;let c=null;for(const z of o.ch)if(z[0]<=T)c=z;if(!c)return null;if(c[1]&&W.P[c[1]])return posOfPerson(W.P[c[1]],T);if(c[4]>=0&&W.lots[c[4]])return{x:W.lots[c[4]].x+13,y:-10,z:.8};return null}}return null},
-  show(){const q=this.where();if(!q)return;AUTO=0;DIR.st='wide';DIR.ev=null;const wide=innerWidth>1000&&!$('web').classList.contains('maxed');if(!wide)this.close();else READING=false;DIR.on&&setWatch(false);const z=zoomFor()*(q.z||1);flyTo(q.x+(wide?VW*.24/z:0),Math.min(q.y,-16),z,1.6)}};
+  show(){/* somebody who is here: back to their window */const m=/^p(\d+)/.exec(this.cur||''),p=m&&G.P[+m[1]];if(p&&p.d>T&&inTown(p,T)&&(p.sam||posOfPerson(p,T))){this.close();WIN.open({p});return}const q=this.where();if(!q)return;WIN.close();AUTO=0;DIR.st='wide';DIR.ev=null;const wide=innerWidth>1000&&!$('web').classList.contains('maxed');if(!wide)this.close();else READING=false;DIR.on&&setWatch(false);const z=zoomFor()*(q.z||1);flyTo(q.x+(wide?VW*.24/z:0),Math.min(q.y,-16),z,1.6)}};
 /* the address of what is on the screen, to send to somebody */
 function hash_(){if(!G)return;const s=linkTo(G,T,READING&&READ_.cur?encodeURIComponent(READ_.cur):'');try{window.history.replaceState(null,'',s)}catch(e){}}
 function readHash(link=location.hash){const m=/^#(\d+)(?:\.([a-z]+))?(?:\.([a-z]+))?(?:\.(\d+))?(?:\.(\d+)\.(\d+)\.([a-z]+)\.([a-z]+)(?:\.(\d+)(?:\.(\d+)((?:\.[a-z]+\.[a-z]+)+))?)?)?(?:\/(.+))?$/.exec(link);if(!m)return null;let page='';try{page=decodeURIComponent(m[12]||'')}catch(e){}const up=+m[5]>1&&PATHS[m[7]]?{seed:+m[6],path:m[7],pace:PACES[m[8]]?m[8]:'',from:+m[9]||0,line:m[11]?lineOf(+m[10],m[11],+m[5]-2,+m[6]):[]}:null;return{seed:+m[1],path:PATHS[m[2]]?m[2]:'',pace:PACES[m[3]]?m[3]:'',t:m[4]?+m[4]+.6:null,cyc:up?+m[5]:1,up,page}}
@@ -11442,16 +11648,18 @@ function futDialog(newV){const cur=G||{path:'neon',pace:'steady',seed:5};let pa=
 /* ============================================================
    Mouse, fingers, keys; and the loop.
    ============================================================ */
-function setWatch(v){DIR.on=v;$('watch').setAttribute('aria-pressed',v?'true':'false');if(v){AUTO=1;fly=null;SIT.reset();DIR.st='wide';DIR.last=NOW-6.5;DIR.hold=0}else{DIR.st='wide';DIR.ev=null}}
+function setWatch(v){DIR.on=v;$('watch').setAttribute('aria-pressed',v?'true':'false');if(v){WIN.close();AUTO=1;fly=null;SIT.reset();DIR.st='wide';DIR.last=NOW-6.5;DIR.hold=0}else{DIR.st='wide';DIR.ev=null}}
 /* years a second, or 'real' */
 function setSpeed(v){const re=v==='real';SPD=re?RSPD:v;PAUSE=false;$('pause').setAttribute('aria-pressed','false');document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===String(v)?'true':'false'));goReal(re);$('nightL').hidden=!re}
 function keepSpeed(){store('real',REAL?1:0);if(!REAL)store('spd',SPD)}
 function setPause(v){PAUSE=v;$('pause').setAttribute('aria-pressed',v?'true':'false')}
-function zoomOut(){AUTO=1;fly=null}
-function peek(){/* in real time: whoever is up, and what they are doing just now */if(REAL){const q=G&&SIT.someone();if(!q){zoomOut();return}setWatch(false);SIT.who.push(q.p.id);AUTO=0;flyTo(q.x,Math.min(q.y,-12),zoomFor(),1.5);SIT.cur=q;after(1.2,()=>{if(SIT.cur===q)SIT.tell(q)});return}const A=LIVE.filter(p=>T-p.b>9&&posOfPerson(p,T));if(!A.length){zoomOut();return}let b=null,bs=-1;for(let i=0;i<24;i++){const p=A[Math.floor(Math.random()*A.length)],s=starAt(G,p,T)+Math.random()*7;if(s>bs){bs=s;b=p}}setWatch(false);visit(b);const E=entries(G,b,Math.max(b.b,T-2.5),T,{days:2,kin:3,seen:2,glimpse:0}).filter(n=>!n.sec),n=E[E.length-1];after(.9,()=>say_(`<span class="mo">Read more &rsaquo;</span><b>${esc(nameAt(G,b,T))}</b>, ${Math.floor(T-b.b)}${jobAt(b,T)?', '+esc(jobAt(b,T)):''}${n?`<span class="q">&ldquo;${esc(curl(plain(n.tx)))}&rdquo;</span>`:''}`,'p'+b.id,11))}
+function zoomOut(){WIN.close();AUTO=1;fly=null}
+/* look in on somebody: in real time whoever is up, and otherwise somebody things happen to */
+function peek(){if(!G)return;const q=REAL?SIT.someone():DIR.call();if(!q){zoomOut();return}(REAL?SIT.who:DIR.met).push(q.p.id);WIN.open({p:q.p})}
 function hitAt(x,y){return G?pick(x*DPR,y*DPR):null}
-function clickAt(x,y){const h=hitAt(x,y);$('hint').classList.add('gone');if(!h){return}setWatch(false);const near=cam.s/DPR>3;if(h.k==='person'){if(near){READ_.open('p'+h.p.id)}else visit(h.p);return}if(h.k==='tree'){if(cam.s/DPR<2.4)flyTo(APX,-24,zoomFor(),1.2);else READ_.open('tree');return}if(h.k==='ruin'){READ_.open('ruin'+h.i);return}
-  if(near){READ_.open(h.u?'u'+h.u.id:'b'+h.b.id);return}AUTO=0;const wx=cam.x+x*DPR/cam.s,wy=cam.y+y*DPR/cam.s;flyTo(wx,Math.min(wy,-16),zoomFor(),1.3)}
+/* anybody, or any window: who they are. A wall: the house. The sky: never mind */
+function clickAt(x,y){const h=hitAt(x,y);$('hint').classList.add('gone');if(!h){WIN.close();return}setWatch(false);const near=cam.s/DPR>3;if(h.k==='tree'){if(cam.s/DPR<2.4)flyTo(APX,-24,zoomFor(),1.2);else READ_.open('tree');return}if(h.k==='ruin'){READ_.open('ruin'+h.i);return}
+  if(h.k==='person'){WIN.open({p:h.p,tree:!h.b,still:near&&innerWidth>900});return}if(h.u){WIN.open({u:h.u});return}if(near){WIN.open({b:h.b});return}AUTO=0;const wx=cam.x+x*DPR/cam.s,wy=cam.y+y*DPR/cam.s;flyTo(wx,Math.min(wy,-16),zoomFor(),1.3)}
 /* slide the picture by so many dots, also in the middle of a zoom */
 function slide(dx,dy){const a=dx/cam.s,b=dy/cam.s;cam.x-=a;cam.y-=b;if(ZG){ZG.wx-=a;ZG.wy-=b}clampCam()}
 function hands(){const c=$('c'),P=new Map();let moved=0,pd=0,pm=null,t0=0;const pt=ev=>({x:ev.clientX,y:ev.clientY});const user=()=>{if(DIR.on)setWatch(false);AUTO=0;fly=null;poke()};
@@ -11461,15 +11669,15 @@ function hands(){const c=$('c'),P=new Map();let moved=0,pd=0,pm=null,t0=0;const 
   c.addEventListener('wheel',ev=>{ev.preventDefault();user();const f=Math.exp(-clamp(ev.deltaY*(ev.deltaMode?16:1),-240,240)*(ev.ctrlKey?.011:.0022));zoomAt(f,ev.clientX*DPR,ev.clientY*DPR)},{passive:false});for(const g of['gesturestart','gesturechange'])document.addEventListener(g,ev=>ev.preventDefault());
   /* the strip of years */
   const tl=$('tl');let td=0,was=0;const at=ev=>{const r=tl.getBoundingClientRect();return G.EB[0]+clamp((ev.clientX-r.left)/r.width,0,1)*(G.EB[9]-G.EB[0])};tl.addEventListener('pointerdown',ev=>{if(!G)return;td=1;was=PAUSE;PAUSE=true;tl.setPointerCapture(ev.pointerId);jump(at(ev));AUTO=1;fly=null});tl.addEventListener('pointermove',ev=>{if(td){jump(at(ev));poke()}});const te=()=>{if(td){td=0;PAUSE=was;hash_()}};tl.addEventListener('pointerup',te);tl.addEventListener('pointercancel',te);tl.addEventListener('keydown',ev=>{const d={ArrowLeft:-1,ArrowRight:1,PageDown:-25,PageUp:25}[ev.key];if(d){ev.preventDefault();ev.stopPropagation();jump(T+d*(ev.shiftKey?10:1))}});
-  $('pause').onclick=()=>setPause(!PAUSE);document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{setSpeed(b.dataset.sp==='real'?'real':+b.dataset.sp);keepSpeed()});$('night').onchange=ev=>{goNight(ev.target.checked);store('night',NIGHT?1:0)};$('watch').onclick=()=>setWatch(!DIR.on);$('peek').onclick=peek;$('out').onclick=()=>{zoomOut()};$('desk').onclick=()=>READ_.open('desk');$('fut').onclick=()=>futDialog(false);$('new').onclick=()=>futDialog(true);$('snd').onclick=()=>{sndOn(!SND);store('snd',SND)};document.querySelectorAll('button[data-card]').forEach(b=>b.onclick=()=>pickCard(b.dataset.card));$('capb').onclick=()=>{if(capId)READ_.open(capId)};$('dX').onclick=dlgClose;
+  $('pause').onclick=()=>setPause(!PAUSE);document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{setSpeed(b.dataset.sp==='real'?'real':+b.dataset.sp);keepSpeed()});$('night').onchange=ev=>{goNight(ev.target.checked);store('night',NIGHT?1:0)};$('watch').onclick=()=>setWatch(!DIR.on);$('peek').onclick=peek;$('out').onclick=()=>{zoomOut()};$('desk').onclick=()=>READ_.open('desk');$('fut').onclick=()=>futDialog(false);$('new').onclick=()=>futDialog(true);$('snd').onclick=()=>{sndOn(!SND);store('snd',SND)};document.querySelectorAll('button[data-card]').forEach(b=>b.onclick=()=>pickCard(b.dataset.card));$('capb').onclick=capOpen;WIN.hands();$('dX').onclick=dlgClose;
   const mini=(v,q)=>{$('hud').hidden=v;$('hudIco').hidden=!v;if(!q)store('mini',v?1:0)};$('hudMin').onclick=()=>mini(true);$('hudIco').onclick=()=>mini(false);dragWin($('hud'),$('hudTb'));hands.mini=mini;
-  addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key,inp=/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName);if(k==='Escape'){if(!$('dlg').hidden)dlgClose();else if(!$('web').hidden)READ_.close();else zoomOut();return}if(inp)return;if(!$('web').hidden){if(k==='Backspace'||k==='ArrowLeft'&&ev.shiftKey){ev.preventDefault();READ_.go(-1)}return}if(!$('dlg').hidden)return;poke();if(k===' '){if(/BUTTON/.test(ev.target.tagName))return;ev.preventDefault();setPause(!PAUSE);return}const s={0:'real',1:.04,2:.3,3:1.5,4:8}[k];if(s){setSpeed(s);store('real',REAL?1:0);return}switch(k.toLowerCase()){case'w':setWatch(!DIR.on);break;case'p':peek();break;case'r':READ_.open('desk');break;case'm':sndOn(!SND);break;case'g':{const A=Object.keys(CARDS);pickCard(A[(A.indexOf(CARD.k)+1)%A.length]);break}case'arrowleft':case'arrowright':case'arrowup':case'arrowdown':{ev.preventDefault();user();const d=VW*.09;slide(k==='ArrowLeft'?d:k==='ArrowRight'?-d:0,k==='ArrowUp'?d:k==='ArrowDown'?-d:0);break}case'+':case'=':user();zoomAt(1.25,VW/2,VH/2);break;case'-':user();zoomAt(.8,VW/2,VH/2);break}});
+  addEventListener('keydown',ev=>{if(ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key,inp=/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName);if(k==='Escape'){if(!$('dlg').hidden)dlgClose();else if(!$('web').hidden)READ_.close();else if(WIN.on)WIN.close();else zoomOut();return}if(inp)return;if(!$('web').hidden){if(k==='Backspace'||k==='ArrowLeft'&&ev.shiftKey){ev.preventDefault();READ_.go(-1)}return}if(!$('dlg').hidden)return;poke();if(k===' '){if(/BUTTON/.test(ev.target.tagName))return;ev.preventDefault();setPause(!PAUSE);return}const s={0:'real',1:.04,2:.3,3:1.5,4:8}[k];if(s){setSpeed(s);store('real',REAL?1:0);return}switch(k.toLowerCase()){case'w':setWatch(!DIR.on);break;case'p':peek();break;case'r':READ_.open('desk');break;case'm':sndOn(!SND);break;case'g':{const A=Object.keys(CARDS);pickCard(A[(A.indexOf(CARD.k)+1)%A.length]);break}case'arrowleft':case'arrowright':case'arrowup':case'arrowdown':{ev.preventDefault();user();const d=VW*.09;slide(k==='ArrowLeft'?d:k==='ArrowRight'?-d:0,k==='ArrowUp'?d:k==='ArrowDown'?-d:0);break}case'+':case'=':user();zoomAt(1.25,VW/2,VH/2);break;case'-':user();zoomAt(.8,VW/2,VH/2);break}});
   addEventListener('hashchange',()=>{const h=readHash();if(!h||!G)return;if(h.seed!==G.seed||h.path&&h.path!==G.path||h.pace&&h.pace!==G.pace||h.cyc!==(G.prev?G.cyc:1)||h.up&&G.prev&&!sameUp(h.up,G.prev))begin(h.seed,h,h.t,()=>{if(h.page)READ_.open(h.page)});else{if(h.t&&Math.abs(h.t-T)>1.5)jump(h.t);if(h.page&&h.page!==READ_.cur)READ_.open(h.page)}});addEventListener('pagehide',save_)}
 let hov=null,hovAt=0,pokeT=0;function poke(){pokeT=NOW;document.body.classList.remove('idle')}
 /* One frame, and the loop that asks for them. The screen saver draws every other one, 30 a second, and all of them while the camera
    moves. */
 let lastF=0,FRAMES=0,rafAt=-1e9;
-function frame_(ms){const now=ms/1000+saverOff,dt=clamp(now-lastF,0,.1);if(SAVER){if(now>=lastF&&now-lastF<(moving()?.012:.028))return;saverCount(now-lastF)}lastF=NOW=now;FRAMES++;const off=saverOff;runWaiting();if(!G||off!==saverOff)return;tick(now,dt);hoursStep(dt);seasonStep(dt,T);DIR.step();unsnap();stepCam(dt,T);snapCam();drawScene(T,now);capStep();if(SAVER){saverStep();return}drawHud(now);soundStep(now);
+function frame_(ms){const now=ms/1000+saverOff,dt=clamp(now-lastF,0,.1);if(SAVER){if(now>=lastF&&now-lastF<(moving()?.012:.028))return;saverCount(now-lastF)}lastF=NOW=now;FRAMES++;const off=saverOff;runWaiting();if(!G||off!==saverOff)return;tick(now,dt);hoursStep(dt);seasonStep(dt,T);DIR.step();unsnap();stepCam(dt,T);snapCam();drawScene(T,now);capStep();WIN.step();if(SAVER){saverStep();return}drawHud(now);soundStep(now);
   if(hov&&now-hovAt>.08){hovAt=now;const z=hitAt(hov.x,hov.y);scr.classList.toggle('hit',!!z)}if(now-pokeT>14&&DIR.on&&!READING&&$('dlg').hidden&&document.hasFocus())document.body.classList.add('idle')}
 function run_(){const loop=ms=>{requestAnimationFrame(loop);rafAt=performance.now();saverRun.own++;frame_(ms)};requestAnimationFrame(loop)}
 function start(){scr=cv=$('c');scrX=ctx=cv.getContext('2d');bufCv=document.createElement('canvas');resize();if(SAVER){saverStart();return}const q=new URLSearchParams(location.search),cd=q.get('card')||store('gfx'),ck=CARDS[cd]?cd:'vga';if(ck!=='svga')setCard(ck);cardMarks();addEventListener('resize',()=>{resize();if(LOW){skinOn();tlDirty=1}});hands();readerEvents();const h=readHash(),l=last_(h),at=sess('at');if(h&&l)h.prev=l.prev;if(h&&at&&at.h===location.hash&&at.t){h.t=at.t;h.r=at.r}MARG=store('marg')===0?0:1;$('cMarg').checked=!!MARG;const sp=store('spd');if(sp)setSpeed(sp);NIGHT=!!store('night');$('night').checked=NIGHT;if(q.get('speed')===null?store('real'):q.get('speed')==='real')setSpeed('real');
